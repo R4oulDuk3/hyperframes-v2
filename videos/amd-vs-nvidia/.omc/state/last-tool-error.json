@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"cd \\\"C:\\\\Users\\\\User\\\\git\\\\bloom-hyperframes-v2\\\\videos\\\\amd-vs-nvidia\\\" && cp index.html .tmp/index.backup.html && node scripts/rewrite-index-act3.mjs\",\"description\":\"Back up index.html a...",
+  "error": "Exit code 1\nfile:///C:/Users/User/git/bloom-hyperframes-v2/videos/amd-vs-nvidia/scripts/rewrite-index-act3.mjs:10\r\n  if (i === -1) throw new Error(`[${label}] start anchor not found`);\r\n                      ^\r\n\r\nError: [act3-vars] start anchor not found\r\n    at replaceOnce (file:///C:/Users/User/git/bloom-hyperframes-v2/videos/amd-vs-nvidia/scripts/rewrite-index-act3.mjs:10:23)\r\n    at file:///C:/Users/User/git/bloom-hyperframes-v2/videos/amd-vs-nvidia/scripts/rewrite-index-act3.mjs:34:8\r\n    a...",
+  "timestamp": "2026-05-25T17:55:44.526Z",
+  "retry_count": 1
+}

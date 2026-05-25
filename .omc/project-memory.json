@@ -87,15 +87,99 @@
   },
   "hotPaths": [
     {
+      "path": "videos\\amd-vs-nvidia\\index.html",
+      "accessCount": 20,
+      "lastAccessed": 1779733636561,
+      "type": "directory"
+    },
+    {
       "path": "CLAUDE.md",
-      "accessCount": 3,
-      "lastAccessed": 1779728083868,
+      "accessCount": 7,
+      "lastAccessed": 1779731416859,
       "type": "file"
     },
     {
       "path": "AGENTS.md",
+      "accessCount": 3,
+      "lastAccessed": 1779729058729,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\scripts\\rewrite-index-act3.mjs",
+      "accessCount": 3,
+      "lastAccessed": 1779731816728,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\scripts\\split-act-css.mjs",
+      "accessCount": 3,
+      "lastAccessed": 1779733300558,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\scripts\\assemble-act3.mjs",
       "accessCount": 2,
-      "lastAccessed": 1779728106345,
+      "lastAccessed": 1779732286474,
+      "type": "file"
+    },
+    {
+      "path": ".agents\\skills\\infinitetalk\\scripts\\generate-infinitetalk.mjs",
+      "accessCount": 1,
+      "lastAccessed": 1779731309902,
+      "type": "file"
+    },
+    {
+      "path": ".agents\\skills\\infinitetalk\\SKILL.md",
+      "accessCount": 1,
+      "lastAccessed": 1779731371119,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\compositions\\app-showcase.html",
+      "accessCount": 1,
+      "lastAccessed": 1779731373418,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\scripts\\extract-act3-markup.mjs",
+      "accessCount": 1,
+      "lastAccessed": 1779731598283,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\.tmp\\act3.script.js",
+      "accessCount": 1,
+      "lastAccessed": 1779731652309,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\.tmp\\act2.script.js",
+      "accessCount": 1,
+      "lastAccessed": 1779733372997,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\scripts\\assemble-act.mjs",
+      "accessCount": 1,
+      "lastAccessed": 1779733384126,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\scripts\\rewrite-index-act2.mjs",
+      "accessCount": 1,
+      "lastAccessed": 1779733429569,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\.tmp\\act1.script.js",
+      "accessCount": 1,
+      "lastAccessed": 1779733741202,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\scripts\\rewrite-index-act1.mjs",
+      "accessCount": 1,
+      "lastAccessed": 1779733786740,
       "type": "file"
     }
   ],

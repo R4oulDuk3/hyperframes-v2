@@ -13,6 +13,7 @@ Compositions target **1080×1920 @ 30fps** (vertical).
 | **hyperframes-registry**   | `/hyperframes-registry`   | Installing blocks and components via `hyperframes add`                                            |
 | **website-to-hyperframes** | `/website-to-hyperframes` | Capturing a URL and turning it into a video — full website-to-video pipeline                      |
 | **gsap**                   | `/gsap`                   | GSAP animations for HyperFrames — tweens, timelines, easing, performance                          |
+| **infinitetalk**           | `/infinitetalk`           | Lip-synced talking-head/avatar video from a still image + audio (RunPod InfiniteTalk)             |
 
 > **Skills not available?** Ask the user to run `npx hyperframes skills` and restart their
 > agent session, or install manually: `npx skills add heygen-com/hyperframes`.
@@ -45,6 +46,7 @@ npx hyperframes docs <topic>      # reference docs in terminal
 node --strip-types --env-file=.env generate-vo.mts <id>  # ElevenLabs TTS + word timing
 node scripts/build-timeline.mjs                          # regenerate timeline-offsets.json
 node scripts/build-catalog-index.mjs                     # regenerate CATALOG.md from the registry
+node --env-file=.env .agents/skills/infinitetalk/scripts/generate-infinitetalk.mjs --image <url> --audio <url>  # talking-head video (RunPod InfiniteTalk)
 ```
 
 ## Documentation
