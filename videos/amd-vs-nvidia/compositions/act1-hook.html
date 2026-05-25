@@ -1041,26 +1041,21 @@
 [data-composition-id="act1-hook"] #cut-10b .bloom-glass-card {
       width: 100%;
       height: 100%;
-      background: rgba(255, 255, 255, 0.45);
-      border: 2px solid rgba(255, 255, 255, 0.8);
-      border-radius: 40px;
-      backdrop-filter: url(#liquid-glass) blur(30px) saturate(180%);
-      -webkit-backdrop-filter: blur(30px) saturate(180%);
+      background: transparent;
+      border: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 60px;
-      box-shadow: 
-        0 30px 80px rgba(14, 9, 5, 0.05),
-        inset 0 1px 3px rgba(255, 255, 255, 0.3);
+      padding: 0;
+      box-shadow: none;
       opacity: 0;
       transform: scale(0.9) translateY(40px);
     }
 
 [data-composition-id="act1-hook"] #cut-10b .bloom-logo-svg {
-      width: 480px;
+      width: 660px;
       height: auto;
-      filter: drop-shadow(0 10px 25px rgba(22, 88, 255, 0.15));
+      filter: drop-shadow(0 12px 30px rgba(22, 88, 255, 0.18));
     }
 
 /* ============================================================
@@ -1110,6 +1105,7 @@
     }
 
 [data-composition-id="act1-hook"] #cut-11 .c11-screen {
+      position: relative;
       width: 100%;
       height: 100%;
       border-radius: 64px;
@@ -1194,313 +1190,106 @@
     [data-composition-id="act1-hook"] #cut-11 #c11-stage2 {
       position: absolute;
       inset: 0;
-      display: flex;
-      flex-direction: column;
-      opacity: 0;
-    }
-
-[data-composition-id="act1-hook"] #cut-11 #c11-mini-stat {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      padding: 14px 4px 12px;
-      flex-shrink: 0;
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-mini-num {
-      font-family: "Inter Tight", sans-serif;
-      font-weight: 800;
-      font-size: 34px;
-      color: #1658FF;
-      letter-spacing: -0.03em;
-      font-variant-numeric: tabular-nums;
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-mini-plus {
-      font-family: "Inter Tight", sans-serif;
-      font-weight: 800;
-      font-size: 24px;
-      color: #b07d00;
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-mini-label {
-      font-family: "Inter", sans-serif;
-      font-weight: 500;
-      font-size: 17px;
-      color: rgba(14,9,5,0.75);
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-chat-divider {
-      height: 1px;
-      background: rgba(14,9,5,0.08);
-      margin-bottom: 24px;
-      flex-shrink: 0;
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-chat-scroll {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 30px;
+      margin: -64px -40px -44px -40px;
+      border-radius: 64px;
       overflow: hidden;
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-msg {
+      background: #0b0c10;
       display: flex;
-      align-items: flex-end;
-      gap: 12px;
+      flex-direction: column;
       opacity: 0;
-      visibility: hidden;
-      transform: translateY(18px);
+      z-index: 10;
     }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-msg-user { justify-content: flex-end; }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-msg-ai { justify-content: flex-start; }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-ai-dot {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: #1658FF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+    [data-composition-id="act1-hook"] #cut-11 .bl-glow {
+      position: absolute; top: 0; left: 0; right: 0; height: 440px;
+      background:
+        radial-gradient(120% 80% at 18% 0%, rgba(124,77,255,0.6) 0%, rgba(124,77,255,0) 60%),
+        radial-gradient(120% 80% at 55% 0%, rgba(0,190,130,0.5) 0%, rgba(0,190,130,0) 55%),
+        radial-gradient(120% 80% at 92% 0%, rgba(255,70,90,0.5) 0%, rgba(255,70,90,0) 60%);
+      filter: blur(26px); opacity: 0.9; pointer-events: none;
     }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-ai-dot svg { width: 26px; height: 26px; display: block; }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-bubble {
-      max-width: 86%;
-      border-radius: 26px;
-      font-family: "Inter", system-ui, sans-serif;
-      font-size: 23px;
-      line-height: 1.5;
-      padding: 18px 24px;
-      box-sizing: border-box;
+    [data-composition-id="act1-hook"] #cut-11 .bl-statusbar {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 92px 72px 0;
+      font-family: "Inter", system-ui, sans-serif; font-weight: 600; font-size: 32px; color: #fff;
     }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-bubble-user {
-      background-color: #1658FF;
-      color: #ffffff;
-      border-bottom-right-radius: 6px;
+    [data-composition-id="act1-hook"] #cut-11 .bl-status-icons { display: flex; align-items: center; gap: 12px; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-status-icons svg { display: block; transform: scale(1.25); transform-origin: center; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-header {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+      padding: 30px 24px 24px; min-height: 76px;
     }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-bubble-ai {
-      background: rgba(14,9,5,0.06);
-      color: #0e0905;
-      border: 1px solid rgba(14,9,5,0.07);
-      border-bottom-left-radius: 6px;
+    [data-composition-id="act1-hook"] #cut-11 .bl-back {
+      position: absolute; left: 40px; top: 50%; transform: translateY(-50%);
+      width: 72px; height: 72px; border-radius: 50%;
+      background: #1658FF; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 46px; font-weight: 700; line-height: 1; padding-bottom: 6px;
     }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-bubble-ai strong { color: #ED1C24; font-weight: 700; }
-
-/* New premium portfolio card CSS */
-    [data-composition-id="act1-hook"] #cut-11 .c11-portfolio-card {
-      width: 100%;
-      background-color: #100f0d;
-      border: 1.5px solid rgba(255, 255, 255, 0.08);
-      border-radius: 28px;
-      padding: 22px;
-      box-shadow: 
-        0 24px 48px rgba(0, 0, 0, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      box-sizing: border-box;
-      border-bottom-left-radius: 6px;
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-card-header {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-card-title {
-      font-family: "Inter Tight", sans-serif;
-      font-weight: 700;
-      font-size: 21px;
-      color: #F5F1EC;
+    [data-composition-id="act1-hook"] #cut-11 .bl-title {
+      font-family: "Inter Tight", sans-serif; font-weight: 700; font-size: 44px; color: #fff;
       letter-spacing: -0.01em;
     }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-card-subtitle {
-      font-family: "Inter", sans-serif;
-      font-weight: 500;
-      font-size: 14px;
-      color: rgba(245, 241, 236, 0.5);
+    [data-composition-id="act1-hook"] #cut-11 .bl-body {
+      position: relative; z-index: 2; flex: 1;
+      padding: 12px 38px 0; display: flex; flex-direction: column; gap: 30px; overflow: hidden;
     }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-card-graph-container {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      border-radius: 18px;
-      padding: 12px;
-      box-sizing: border-box;
-      position: relative;
-      overflow: hidden;
+    [data-composition-id="act1-hook"] #cut-11 .bl-userbubble {
+      align-self: flex-end; max-width: 82%;
+      background: #1e7d3c; color: #fff;
+      font-family: "Inter", sans-serif; font-weight: 500; font-size: 30px; line-height: 1.4;
+      padding: 22px 30px; border-radius: 30px; border-bottom-right-radius: 9px;
+      box-shadow: 0 10px 26px rgba(30,125,60,0.32);
     }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-card-svg {
-      width: 100%;
-      height: auto;
-      display: block;
+    [data-composition-id="act1-hook"] #cut-11 .bl-card {
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 32px; padding: 32px 30px 28px;
+      display: flex; flex-direction: column; gap: 22px;
     }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-card-metrics {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    [data-composition-id="act1-hook"] #cut-11 .bl-card-title {
+      font-family: "Inter Tight", sans-serif; font-weight: 700; font-size: 38px; color: #F5F1EC;
     }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-metric-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      border-radius: 16px;
-      padding: 12px 16px;
+    [data-composition-id="act1-hook"] #cut-11 .bl-chart { width: 100%; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-chart svg { width: 100%; height: 280px; display: block; overflow: visible; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-chart-path { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-legend {
+      display: flex; gap: 24px; flex-wrap: nowrap; white-space: nowrap;
+      font-family: "Inter", sans-serif; font-size: 20px; color: rgba(245,241,236,0.7);
     }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-row-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    [data-composition-id="act1-hook"] #cut-11 .bl-leg { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-logo-dark { background: #16181d; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-leg i { width: 15px; height: 15px; border-radius: 4px; flex-shrink: 0; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-leg b { font-weight: 700; color: #35d07f; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-stocks { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 6px; border-top: 1px solid rgba(255,255,255,0.08);
     }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-row-logo-container {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
+    [data-composition-id="act1-hook"] #cut-11 .bl-row:first-child { border-top: none; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-row-l { display: flex; align-items: center; gap: 20px; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-logo {
+      width: 80px; height: 80px; border-radius: 50%; flex-shrink: 0;
+      background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-row-logo-container.bg-amd {
-      background: rgba(237, 28, 36, 0.1);
-      border: 1px solid rgba(237, 28, 36, 0.2);
+    [data-composition-id="act1-hook"] #cut-11 .bl-logo img { width: 54px; height: 54px; object-fit: contain; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-tick { display: flex; flex-direction: column; gap: 5px; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-tick-sym { font-family: "Inter Tight", sans-serif; font-weight: 700; font-size: 36px; color: #fff; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-tick-perf { font-family: "Inter", sans-serif; font-weight: 500; font-size: 25px; color: #35d07f; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-row-r { display: flex; align-items: center; gap: 18px; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-alloc { font-family: "Inter Tight", sans-serif; font-weight: 600; font-size: 30px; color: rgba(245,241,236,0.9); }
+    [data-composition-id="act1-hook"] #cut-11 .bl-ring { width: 58px; height: 58px; transform: rotate(-90deg); }
+    [data-composition-id="act1-hook"] #cut-11 .bl-ring-bg { fill: none; stroke: rgba(255,255,255,0.14); stroke-width: 3.2; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-ring-fill { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-inputbar {
+      position: relative; z-index: 2; margin: 16px 38px 44px;
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px; padding: 28px 34px;
+      font-family: "Inter", sans-serif; font-size: 28px; color: rgba(245,241,236,0.55);
     }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-row-logo-container.bg-nvda {
-      background: rgba(118, 185, 0, 0.1);
-      border: 1px solid rgba(118, 185, 0, 0.2);
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-row-logo {
-      width: 24px;
-      height: 24px;
-      object-fit: contain;
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-row-info {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-row-ticker {
-      font-family: "Inter Tight", sans-serif;
-      font-weight: 700;
-      font-size: 17px;
-      color: #F5F1EC;
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-row-name {
-      font-family: "Inter", sans-serif;
-      font-weight: 500;
-      font-size: 13px;
-      color: rgba(245, 241, 236, 0.65);
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-row-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 3px;
-      flex-shrink: 0;
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-row-perf {
-      font-family: "Inter Tight", sans-serif;
-      font-weight: 700;
-      font-size: 19px;
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-row-perf.perf-up {
-      color: #FF5A5F;
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-row-perf.perf-mod {
-      color: #76B900;
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-allocation-wheel-container {
-      position: relative;
-      width: 38px;
-      height: 38px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-wheel-svg {
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-wheel-bg {
-      stroke: rgba(255, 255, 255, 0.08);
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-wheel-fill {
-      stroke-dasharray: 100;
-      stroke-dashoffset: 100;
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-wheel-label {
-      position: absolute;
-      font-family: "Inter", sans-serif;
-      font-weight: 600;
-      font-size: 10px;
-      color: rgba(245, 241, 236, 0.8);
-      text-align: center;
-    }
-
-[data-composition-id="act1-hook"] #c11-amd-path {
-      stroke-dasharray: 500;
-      stroke-dashoffset: 500;
-    }
-
-[data-composition-id="act1-hook"] #c11-nvda-path {
-      stroke-dasharray: 500;
-      stroke-dashoffset: 500;
-    }
-
-[data-composition-id="act1-hook"] #cut-11 .c11-free-pill {
-      margin-top: 18px;
-      align-self: center;
-      background: #0c8a3b;
-      color: #ffffff;
-      font-family: "Inter Tight", sans-serif;
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.1em;
-      padding: 13px 36px;
-      border-radius: 999px;
-      border: 1.5px solid #b4ff8a;
-      box-shadow: 0 8px 20px rgba(12,138,59,0.25);
-      opacity: 0;
-      visibility: hidden;
-    }
+    [data-composition-id="act1-hook"] #cut-11 .bl-inputbar .bl-spark { color: #7c4dff; font-size: 28px; }
 
 [data-composition-id="act1-hook"] #cut-5 .c5-spotlight {
       position: absolute;
@@ -1948,131 +1737,106 @@
                   <div class="c11-screen-counter-sub">Gen-Z investors learning</div>
                 </div>
 
-                <!-- Stage 2: AI chat (hidden until transition) -->
-                <div id="c11-stage2">
-                  <div id="c11-mini-stat">
-                    <span class="c11-mini-num">1,000,000</span><span class="c11-mini-plus">+</span>
-                    <span class="c11-mini-label">investors learning</span>
-                  </div>
-                  <div class="c11-chat-divider"></div>
-                  <div class="c11-chat-scroll">
-                    <div class="c11-msg c11-msg-user" id="c11MsgUser">
-                      <div class="c11-bubble c11-bubble-user" style="background-color: #1658FF; color: #ffffff;"><span style="color: #ffffff; display: inline-block;">Why AMD over NVIDIA in 2026?</span></div>
-                    </div>
-                    <div class="c11-msg c11-msg-ai" id="c11MsgAi1">
-                      <div class="c11-ai-dot">
-                        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <rect width="20" height="20" rx="6" fill="white" fill-opacity="0.9" />
-                          <path d="M10.6 4.1C11 4.15 13.7 5.5 13.9 6.95C14.1 8.4 12.4 15.6 9.1 17.1C5.75 14.1 5.9 7.9 7.8 6C9.65 4.1 10.2 4.05 10.6 4.1Z" fill="#1658FF" />
-                        </svg>
-                      </div>
-                      <div class="c11-bubble c11-bubble-ai">AMD is up <strong>+115%</strong> vs NVIDIA's +18% — 6× more. Here's why Wall St. missed it:</div>
-                    </div>
-                    <div class="c11-msg c11-msg-ai" id="c11MsgAi2">
-                      <div class="c11-ai-dot" style="visibility:hidden;flex-shrink:0"></div>
-                      <div class="c11-portfolio-card">
-                        <!-- Card Header -->
-                        <div class="c11-card-header">
-                          <div class="c11-card-title">AI Growth Portfolio</div>
-                          <div class="c11-card-subtitle">Active Divergence · 2026 YTD</div>
-                        </div>
+              </div>
 
-                        <!-- SVG Graph -->
-                        <div class="c11-card-graph-container" style="background-color: #100f0d; position: relative;">
-                          <!-- HTML Text Overlay for Axe contrast calculation compatibility -->
-                          <div style="position: absolute; left: 45px; top: 22px; z-index: 5; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; line-height: 1;"><span style="color: #ffffff;">YTD Growth</span></div>
-                          <svg class="c11-card-svg" style="background-color: #100f0d;" viewBox="0 0 460 210" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Solid background for Axe contrast calculation compatibility -->
-                            <rect width="460" height="210" fill="#100f0d" rx="28" />
-                            <!-- Gridlines -->
-                            <line x1="20" y1="30" x2="440" y2="30" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
-                            <line x1="20" y1="90" x2="440" y2="90" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
-                            <line x1="20" y1="150" x2="440" y2="150" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
-                            
-                            <!-- Gradients -->
-                            <defs>
-                              <lineargradient id="c11-amd-grad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#ED1C24" stop-opacity="0.25" />
-                                <stop offset="100%" stop-color="#ED1C24" stop-opacity="0.0" />
-                              </lineargradient>
-                              <lineargradient id="c11-nvda-grad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#76B900" stop-opacity="0.2" />
-                                <stop offset="100%" stop-color="#76B900" stop-opacity="0.0" />
-                              </lineargradient>
-                            </defs>
-
-                            <!-- Fill Areas under paths -->
-                            <path id="c11-amd-fill" d="M 20 150 Q 120 140, 220 90 T 440 30 L 440 150 Z" fill="url(#c11-amd-grad)" opacity="0" />
-                            <path id="c11-nvda-fill" d="M 20 150 Q 120 145, 220 135 T 440 100 L 440 150 Z" fill="url(#c11-nvda-grad)" opacity="0" />
-
-                            <!-- Soaring Curves -->
-                            <path id="c11-amd-path" d="M 20 150 Q 120 140, 220 90 T 440 30" stroke="#ED1C24" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-                            <path id="c11-nvda-path" d="M 20 150 Q 120 145, 220 135 T 440 100" stroke="#76B900" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-
-                            <!-- Glowing Endpoints -->
-                            <circle id="c11-amd-dot" cx="440" cy="30" r="6" fill="#ED1C24" opacity="0" />
-                            <circle id="c11-amd-glow" cx="440" cy="30" r="14" fill="#ED1C24" opacity="0" style="mix-blend-mode: screen;" />
-                            <circle id="c11-nvda-dot" cx="440" cy="100" r="6" fill="#76B900" opacity="0" />
-                            <circle id="c11-nvda-glow" cx="440" cy="100" r="14" fill="#76B900" opacity="0" style="mix-blend-mode: screen;" />
-                          </svg>
-                        </div>
-
-                        <!-- Rows and Allocation Indicators -->
-                        <div class="c11-card-metrics">
-                          <!-- AMD Row -->
-                          <div class="c11-metric-row">
-                            <div class="c11-row-left">
-                              <div class="c11-row-logo-container bg-amd">
-                                <img src="../assets/AMD.svg" class="c11-row-logo" alt="AMD">
-                              </div>
-                              <div class="c11-row-info">
-                                <div class="c11-row-ticker">AMD</div>
-                                <div class="c11-row-name">Advanced Micro Devices</div>
-                              </div>
-                            </div>
-                            <div class="c11-row-right">
-                              <div class="c11-row-perf perf-up">+115.0%</div>
-                              <!-- Circular Allocation Wheel (50%) -->
-                              <div class="c11-allocation-wheel-container">
-                                <svg class="c11-wheel-svg" viewBox="0 0 36 36">
-                                  <path class="c11-wheel-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke="rgba(255,255,255,0.06)" stroke-width="3" fill="none" />
-                                  <path id="c11-amd-wheel-fill" class="c11-wheel-fill stroke-amd" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke="#ED1C24" stroke-width="3.2" stroke-linecap="round" fill="none" />
-                                </svg>
-                                <span class="c11-wheel-label">50%</span>
-                              </div>
-                            </div>
-                          </div>
-
-                          <!-- NVDA Row -->
-                          <div class="c11-metric-row">
-                            <div class="c11-row-left">
-                              <div class="c11-row-logo-container bg-nvda">
-                                <img src="../assets/NVDA.png" class="c11-row-logo" alt="NVDA">
-                              </div>
-                              <div class="c11-row-info">
-                                <div class="c11-row-ticker">NVDA</div>
-                                <div class="c11-row-name">NVIDIA Corp.</div>
-                              </div>
-                            </div>
-                            <div class="c11-row-right">
-                              <div class="c11-row-perf perf-mod">+18.4%</div>
-                              <!-- Circular Allocation Wheel (50%) -->
-                              <div class="c11-allocation-wheel-container">
-                                <svg class="c11-wheel-svg" viewBox="0 0 36 36">
-                                  <path class="c11-wheel-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke="rgba(255,255,255,0.06)" stroke-width="3" fill="none" />
-                                  <path id="c11-nvda-wheel-fill" class="c11-wheel-fill stroke-nvda" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke="#76B900" stroke-width="3.2" stroke-linecap="round" fill="none" />
-                                </svg>
-                                <span class="c11-wheel-label">50%</span>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="c11-free-pill" id="c11FreePill">FREE FOREVER</div>
+              <!-- Stage 2: Bloomie AI chat (full-bleed dark Bloomie screen) -->
+              <div id="c11-stage2">
+                <div class="bl-glow"></div>
+                <div class="bl-statusbar">
+                  <span>9:47</span>
+                  <span class="bl-status-icons">
+                    <svg width="26" height="16" viewBox="0 0 26 16"><rect x="0" y="9" width="4" height="7" rx="1" fill="#fff"/><rect x="6" y="6" width="4" height="10" rx="1" fill="#fff"/><rect x="12" y="3" width="4" height="13" rx="1" fill="#fff"/><rect x="18" y="0" width="4" height="16" rx="1" fill="#fff"/></svg>
+                    <svg width="22" height="16" viewBox="0 0 22 16"><path d="M11 3.5c3 0 5.7 1.1 7.7 3l-2 2c-1.5-1.4-3.5-2.2-5.7-2.2S6.8 7.1 5.3 8.5l-2-2C5.3 4.6 8 3.5 11 3.5z" fill="#fff"/><circle cx="11" cy="12.5" r="2.4" fill="#fff"/></svg>
+                    <svg width="30" height="16" viewBox="0 0 30 16"><rect x="0.5" y="1.5" width="25" height="13" rx="3.5" fill="none" stroke="#fff" stroke-opacity="0.6"/><rect x="2.5" y="3.5" width="19" height="9" rx="1.5" fill="#fff"/><rect x="27" y="5" width="2.5" height="6" rx="1.2" fill="#fff" fill-opacity="0.6"/></svg>
+                  </span>
                 </div>
-
+                <div class="bl-header">
+                  <div class="bl-back">&#8249;</div>
+                  <div class="bl-title">Bloomie</div>
+                </div>
+                <div class="bl-body">
+                  <div class="bl-userbubble" id="c11-user-bubble">Build me a beginner-friendly tech portfolio</div>
+                  <div class="bl-card" id="c11-card">
+                    <div class="bl-card-title">Chill Tech Starter Pack</div>
+                    <div class="bl-chart">
+                      <svg viewBox="0 0 460 180" fill="none">
+                        <path class="bl-chart-path" id="c11-chart-sp" d="M 12 162 C 110 156, 220 148, 330 130 S 410 110, 448 96" stroke="#3b82f6" />
+                        <path class="bl-chart-path" id="c11-chart-cc" d="M 12 158 C 90 150, 150 128, 210 118 S 330 76, 448 22" stroke="#8b5cf6" />
+                      </svg>
+                    </div>
+                    <div class="bl-legend">
+                      <span class="bl-leg"><i style="background:#8b5cf6"></i>CC Playlist (5Y) <b>+238.42%</b></span>
+                      <span class="bl-leg"><i style="background:#3b82f6"></i>S&amp;P 500 (5Y) <b>+96.18%</b></span>
+                    </div>
+                  </div>
+                  <div class="bl-stocks" id="c11-stocks">
+                  <div class="bl-row">
+                    <div class="bl-row-l">
+                      <div class="bl-logo"><img src="../assets/MSFT.png" alt="MSFT"></div>
+                      <div class="bl-tick">
+                        <span class="bl-tick-sym">MSFT</span>
+                        <span class="bl-tick-perf">&#8593; 137.79% past 5Y</span>
+                      </div>
+                    </div>
+                    <div class="bl-row-r">
+                      <span class="bl-alloc">20%</span>
+                      <svg class="bl-ring" viewBox="0 0 36 36">
+                        <path class="bl-ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="bl-ring-fill" id="c11-ring-1" style="stroke:#4f8ef7" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="bl-row">
+                    <div class="bl-row-l">
+                      <div class="bl-logo"><img src="../assets/GOOGL.png" alt="GOOG"></div>
+                      <div class="bl-tick">
+                        <span class="bl-tick-sym">GOOG</span>
+                        <span class="bl-tick-perf">&#8593; 229.97% past 5Y</span>
+                      </div>
+                    </div>
+                    <div class="bl-row-r">
+                      <span class="bl-alloc">20%</span>
+                      <svg class="bl-ring" viewBox="0 0 36 36">
+                        <path class="bl-ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="bl-ring-fill" id="c11-ring-2" style="stroke:#34a853" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="bl-row">
+                    <div class="bl-row-l">
+                      <div class="bl-logo bl-logo-dark"><img src="../assets/AAPL.png" alt="AAPL"></div>
+                      <div class="bl-tick">
+                        <span class="bl-tick-sym">AAPL</span>
+                        <span class="bl-tick-perf">&#8593; 369.37% past 5Y</span>
+                      </div>
+                    </div>
+                    <div class="bl-row-r">
+                      <span class="bl-alloc">20%</span>
+                      <svg class="bl-ring" viewBox="0 0 36 36">
+                        <path class="bl-ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="bl-ring-fill" id="c11-ring-3" style="stroke:#c9ccce" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="bl-row">
+                    <div class="bl-row-l">
+                      <div class="bl-logo bl-logo-dark"><img src="../assets/AMZN.png" alt="AMZN"></div>
+                      <div class="bl-tick">
+                        <span class="bl-tick-sym">AMZN</span>
+                        <span class="bl-tick-perf">&#8593; 40.67% past 5Y</span>
+                      </div>
+                    </div>
+                    <div class="bl-row-r">
+                      <span class="bl-alloc">20%</span>
+                      <svg class="bl-ring" viewBox="0 0 36 36">
+                        <path class="bl-ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="bl-ring-fill" id="c11-ring-4" style="stroke:#ff9900" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      </svg>
+                    </div>
+                  </div>
+                  </div>
+                </div>
+                <div class="bl-inputbar"><span class="bl-spark">&#10022;</span><span>Ask Bloomie anything&#8230;</span></div>
               </div>
             </div>
           </div>
@@ -2088,6 +1852,35 @@
 
     <!-- Grid Pixelate Wipe Transition Overlay -->
     <div id="grid-pixelate-overlay"></div>
+
+    <!-- Act 1 Voiceover & Narrative Audio -->
+    <audio id="jae-audio" class="clip" data-start="0" data-duration="17.46" data-track-index="8" src="../assets/voiceover/scene-01.mp3"></audio>
+    <audio id="scene-02-vo-pt1" class="clip" data-start="17.46" data-duration="6.73" data-track-index="8" src="../assets/voiceover/scene-02.mp3" data-volume="1"></audio>
+    
+    <!-- Act 1 Base Atmospheric SFX -->
+    <audio id="sfx-subdrop" class="clip" data-start="0" data-duration="7.50" data-track-index="3" src="../assets/sfx/Subdrop Low 02.wav" data-volume="0.4"></audio>
+    <audio id="sfx-riser" class="clip" data-start="1.50" data-duration="2.00" data-track-index="6" src="../assets/sfx/Riser.wav" data-volume="0.4"></audio>
+
+    <!-- Act 1 Cut-by-Cut Transition SFX -->
+    <audio id="sfx-whoosh-c1" class="clip" data-start="3.30" data-duration="0.64" data-track-index="4" src="../assets/sfx/Whoosh Fast 01.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c3" class="clip" data-start="6.60" data-duration="0.66" data-track-index="4" src="../assets/sfx/Whoosh Fast 02.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c7" class="clip" data-start="14.25" data-duration="0.64" data-track-index="4" src="../assets/sfx/Whoosh Fast 01.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c8" class="clip" data-start="15.25" data-duration="0.66" data-track-index="4" src="../assets/sfx/Whoosh Fast 02.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c9" class="clip" data-start="16.20" data-duration="0.64" data-track-index="4" src="../assets/sfx/Whoosh Fast 01.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c10" class="clip" data-start="17.46" data-duration="0.66" data-track-index="4" src="../assets/sfx/Whoosh Fast 02.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c11" class="clip" data-start="19.20" data-duration="0.64" data-track-index="4" src="../assets/sfx/Whoosh Fast 01.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c12" class="clip" data-start="24.00" data-duration="0.64" data-track-index="4" src="../assets/sfx/Whoosh Fast 01.wav" data-volume="0.5"></audio>
+    
+    <!-- Act 1 Animation & Interaction SFX Highlights -->
+    <audio id="sfx-bell-c1" class="clip" data-start="4.70" data-duration="1.10" data-track-index="5" src="../assets/sfx/digital-bell-ding-demo-309885.mp3" data-volume="0.35"></audio>
+    <audio id="sfx-stamp-decent" class="clip" data-start="5.75" data-duration="1.02" data-track-index="7" src="../assets/sfx/bounce.mp3" data-volume="0.6"></audio>
+    <audio id="sfx-glass-c5" class="clip" data-start="10.94" data-duration="1.65" data-track-index="7" src="../assets/sfx/glass-macos-sound-fx-glass.wav" data-volume="0.6"></audio>
+    <audio id="sfx-data-c6" class="clip" data-start="13.00" data-duration="2.38" data-track-index="5" src="../assets/sfx/data-reveal-sound-6460.mp3" data-volume="0.4"></audio>
+    <audio id="sfx-glass-c10b" class="clip" data-start="18.568" data-duration="1.65" data-track-index="7" src="../assets/sfx/glass-macos-sound-fx-glass.wav" data-volume="0.6"></audio>
+    <audio id="sfx-data-c11" class="clip" data-start="20.074" data-duration="2.38" data-track-index="5" src="../assets/sfx/data-reveal-sound-6460.mp3" data-volume="0.4"></audio>
+    <audio id="sfx-bell-c11" class="clip" data-start="21.32" data-duration="1.10" data-track-index="6" src="../assets/sfx/digital-bell-ding-demo-309885.mp3" data-volume="0.35"></audio>
+    <audio id="sfx-stamp-c11" class="clip" data-start="23.25" data-duration="1.02" data-track-index="7" src="../assets/sfx/bounce.mp3" data-volume="0.6"></audio>
+
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/CustomEase.min.js"></script>
     <script>
@@ -2312,17 +2105,19 @@
 
         tl.to(S + "#c11-stage1", { y: -80, autoAlpha: 0, duration: 0.38, ease: "power2.in" }, 21.1);
         tl.to(S + "#c11-stage2", { autoAlpha: 1, duration: 0.30, ease: "power1.out" }, 21.32);
-        tl.to(S + "#c11MsgUser", { autoAlpha: 1, y: 0, duration: 0.38, ease: "springSettle" }, 21.50);
-        tl.to(S + "#c11MsgAi1", { autoAlpha: 1, y: 0, duration: 0.42, ease: "springSettle" }, 21.90);
-        tl.to(S + "#c11MsgAi2", { autoAlpha: 1, y: 0, duration: 0.45, ease: "springSettle" }, 22.40);
-        tl.to(S + "#c11-amd-path", { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 22.45);
-        tl.to(S + "#c11-nvda-path", { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 22.45);
-        tl.to(S + "#c11-amd-wheel-fill", { strokeDashoffset: 50, duration: 0.4, ease: "power2.out" }, 23.10);
-        tl.to(S + "#c11-nvda-wheel-fill", { strokeDashoffset: 50, duration: 0.4, ease: "power2.out" }, 23.10);
-        tl.to(S + "#c11-amd-fill", { opacity: 1, duration: 0.3, ease: "power1.out" }, 23.15);
-        tl.to(S + "#c11-nvda-fill", { opacity: 1, duration: 0.3, ease: "power1.out" }, 23.15);
-        tl.to([S + "#c11-amd-dot", S + "#c11-amd-glow", S + "#c11-nvda-dot", S + "#c11-nvda-glow"], { opacity: 1, duration: 0.2, ease: "power1.out" }, 23.15);
-        tl.fromTo(S + "#c11FreePill", { scale: 0.5, autoAlpha: 0, rotate: 8 }, { scale: 1.0, autoAlpha: 1, rotate: -3, duration: 0.50, ease: "springSettle" }, 23.25);
+        // ── Bloomie chat reveal (stage 2) ──
+        var spPath = document.querySelector(S + "#c11-chart-sp");
+        var ccPath = document.querySelector(S + "#c11-chart-cc");
+        gsap.set(S + "#c11-chart-sp", { strokeDasharray: spPath.getTotalLength(), strokeDashoffset: spPath.getTotalLength() });
+        gsap.set(S + "#c11-chart-cc", { strokeDasharray: ccPath.getTotalLength(), strokeDashoffset: ccPath.getTotalLength() });
+        gsap.set([S + "#c11-user-bubble", S + "#c11-card", S + ".bl-row", S + ".bl-inputbar"], { autoAlpha: 0, y: 22 });
+        tl.to(S + "#c11-user-bubble", { autoAlpha: 1, y: 0, duration: 0.4, ease: "springSettle" }, 21.55);
+        tl.to(S + "#c11-card", { autoAlpha: 1, y: 0, duration: 0.45, ease: "springSettle" }, 21.95);
+        tl.to(S + "#c11-chart-sp", { strokeDashoffset: 0, duration: 0.7, ease: "power2.out" }, 22.15);
+        tl.to(S + "#c11-chart-cc", { strokeDashoffset: 0, duration: 0.8, ease: "power2.out" }, 22.20);
+        tl.to(S + ".bl-row", { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.12, ease: "springSettle" }, 22.35);
+        tl.to([S + "#c11-ring-1", S + "#c11-ring-2", S + "#c11-ring-3", S + "#c11-ring-4"], { strokeDashoffset: 80, duration: 0.5, stagger: 0.1, ease: "power2.out" }, 22.60);
+        tl.to(S + ".bl-inputbar", { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 23.00);
 
         window.__timelines["act1-hook"] = tl;
       })();
