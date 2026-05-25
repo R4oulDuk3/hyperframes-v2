@@ -22,6 +22,8 @@ npx hyperframes catalog --human-friendly   # interactive browse + install
 
 Refresh CATALOG.md with `node scripts/build-catalog-index.mjs`.
 
+`.catalog/` holds the full source of every registry item (reference only, excluded from the build) — read it to understand how an item is built before installing or customizing. Do not copy from it to use an item; still run `npx hyperframes add <name>` for correct wiring. Refresh with `node scripts/build-catalog-mirror.mjs`.
+
 ## Commands
 
 ```bash

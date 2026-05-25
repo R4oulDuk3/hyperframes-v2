@@ -29,6 +29,8 @@ npx hyperframes catalog --human-friendly     # interactive browse + install
 
 Installed items are vendored into `compositions/` (blocks) and `compositions/components/` (components) and committed — no runtime fetch. See the **hyperframes-registry** skill for wiring details. Refresh CATALOG.md with `node scripts/build-catalog-index.mjs` after the registry updates.
 
+**Reading the source:** [`.catalog/`](.catalog/) holds the full source of every registry item (reference only, excluded from the build). Read it to understand *how* an item is built — shader code, GSAP timelines, structure — before installing or customizing. **Do not copy from `.catalog/` to use an item** — still run `hyperframes add <name>`, which handles component snippet merging and dependency wiring a raw copy would miss. Refresh with `node scripts/build-catalog-mirror.mjs`.
+
 ## Commands
 
 ```bash
