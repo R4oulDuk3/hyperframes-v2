@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"node scripts/build-catalog-index.mjs 2>&1; echo \\\"---preview---\\\"; head -30 CATALOG.md\",\"description\":\"Generate CATALOG.md and preview it\"}",
+  "error": "Exit code 1\nnode:internal/child_process:1104\r\n    result.error = new ErrnoException(result.error, 'spawnSync ' + options.file);\r\n                   ^\r\n\r\n<ref *1> Error: spawnSync npx.cmd EINVAL\r\n    at Object.spawnSync (node:internal/child_process:1104:20)\r\n    at spawnSync (node:child_process:911:24)\r\n    at execFileSync (node:child_process:954:15)\r\n    at file:///C:/Users/User/git/bloom-hyperframes-v2/scripts/build-catalog-index.mjs:8:13\r\n    at ModuleJob.run (node:internal/modules/esm/module_...",
+  "timestamp": "2026-05-25T16:54:09.389Z",
+  "retry_count": 1
+}

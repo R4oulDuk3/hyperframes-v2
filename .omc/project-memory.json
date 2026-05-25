@@ -1,0 +1,103 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1779727470726,
+  "projectRoot": "C:\\Users\\User\\git\\bloom-hyperframes-v2",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      }
+    ],
+    "frameworks": [],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": "npm test",
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {
+      "test": "echo \"Error: no test specified\" && exit 1"
+    }
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "assets"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "assets": {
+      "path": "assets",
+      "purpose": "Static assets",
+      "fileCount": 30,
+      "lastAccessed": 1779727470693,
+      "keyFiles": [
+        "AAPL.png",
+        "ai-bubble-tablets.png",
+        "ai-bubble-thumb.jpg",
+        "amd-mascot-cyan.png",
+        "AMD.svg"
+      ]
+    },
+    "compositions": {
+      "path": "compositions",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1779727470693,
+      "keyFiles": [
+        "app-showcase.html",
+        "vfx-iphone-device.html"
+      ]
+    },
+    "models": {
+      "path": "models",
+      "purpose": "Data models",
+      "fileCount": 4,
+      "lastAccessed": 1779727470700,
+      "keyFiles": [
+        "hyperframes-desktop.png",
+        "hyperframes-mobile.png",
+        "iphone.glb",
+        "macbook.glb"
+      ]
+    },
+    "skills": {
+      "path": "skills",
+      "purpose": null,
+      "fileCount": 0,
+      "lastAccessed": 1779727470701,
+      "keyFiles": []
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "CLAUDE.md",
+      "accessCount": 3,
+      "lastAccessed": 1779728083868,
+      "type": "file"
+    },
+    {
+      "path": "AGENTS.md",
+      "accessCount": 2,
+      "lastAccessed": 1779728106345,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

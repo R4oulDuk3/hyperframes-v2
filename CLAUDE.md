@@ -17,6 +17,18 @@ Compositions target **1080×1920 @ 30fps** (vertical).
 > **Skills not available?** Ask the user to run `npx hyperframes skills` and restart their
 > agent session, or install manually: `npx skills add heygen-com/hyperframes`.
 
+## Registry Catalog — REUSE BEFORE BUILDING
+
+**[CATALOG.md](CATALOG.md) lists every block and component available in the registry** (caption styles, transitions, text effects, charts, overlays, VFX, lower thirds, etc.). Before hand-building any of these, check CATALOG.md — if a matching item exists, install it instead of reimplementing:
+
+```bash
+npx hyperframes add <name>                  # install one item by name
+npx hyperframes add <tag>                    # install all blocks with a tag (e.g. captions)
+npx hyperframes catalog --human-friendly     # interactive browse + install
+```
+
+Installed items are vendored into `compositions/` (blocks) and `compositions/components/` (components) and committed — no runtime fetch. See the **hyperframes-registry** skill for wiring details. Refresh CATALOG.md with `node scripts/build-catalog-index.mjs` after the registry updates.
+
 ## Commands
 
 ```bash
@@ -30,6 +42,7 @@ npx hyperframes docs <topic>      # reference docs in terminal
 # Project helpers (not part of the framework CLI)
 node --strip-types --env-file=.env generate-vo.mts <id>  # ElevenLabs TTS + word timing
 node scripts/build-timeline.mjs                          # regenerate timeline-offsets.json
+node scripts/build-catalog-index.mjs                     # regenerate CATALOG.md from the registry
 ```
 
 ## Documentation

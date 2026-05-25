@@ -10,6 +10,18 @@ npx skills add heygen-com/hyperframes
 
 Skills encode patterns like `window.__timelines` registration, `data-*` attribute semantics, and shader-compatible CSS rules that are not in generic web docs. Using them produces correct compositions from the start.
 
+## Registry Catalog — reuse before building
+
+[CATALOG.md](CATALOG.md) lists every block and component in the registry (caption styles, transitions, text effects, charts, overlays, VFX). Before hand-building any of these, check CATALOG.md and install the match instead of reimplementing:
+
+```bash
+npx hyperframes add <name>                # install one item by name
+npx hyperframes add <tag>                  # install all blocks with a tag
+npx hyperframes catalog --human-friendly   # interactive browse + install
+```
+
+Refresh CATALOG.md with `node scripts/build-catalog-index.mjs`.
+
 ## Commands
 
 ```bash
