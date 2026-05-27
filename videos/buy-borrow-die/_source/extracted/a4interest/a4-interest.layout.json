@@ -1,0 +1,18 @@
+{
+  "source": "_source/sheets/a4-interest.png",
+  "frame": [
+    1152,
+    2048
+  ],
+  "elements": [
+    {
+      "file": "a4-interest_01.png",
+      "x": 149,
+      "y": 367,
+      "w": 890,
+      "h": 1132,
+      "cx": 593,
+      "cy": 932
+    }
+  ]
+}

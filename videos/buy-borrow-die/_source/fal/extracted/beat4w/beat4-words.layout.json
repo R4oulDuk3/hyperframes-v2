@@ -1,0 +1,36 @@
+{
+  "source": "assets/fal/storyboard/cyan/beat4-words.png",
+  "frame": [
+    1152,
+    2048
+  ],
+  "elements": [
+    {
+      "file": "beat4-words_01.png",
+      "x": 70,
+      "y": 789,
+      "w": 1034,
+      "h": 448,
+      "cx": 586,
+      "cy": 1012
+    },
+    {
+      "file": "beat4-words_02.png",
+      "x": 234,
+      "y": 1417,
+      "w": 709,
+      "h": 461,
+      "cx": 588,
+      "cy": 1647
+    },
+    {
+      "file": "beat4-words_03.png",
+      "x": 245,
+      "y": 190,
+      "w": 688,
+      "h": 444,
+      "cx": 588,
+      "cy": 411
+    }
+  ]
+}

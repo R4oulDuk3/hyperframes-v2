@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/CustomEase.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
+        background: #04050a;
+        font-family: "Space Grotesk", system-ui, sans-serif;
+        color: #f4f1ea;
+      }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+      #flow-canvas {
+        position: absolute; inset: 0;
+        width: 1080px; height: 1920px;
+        display: block;
+        z-index: 1;
+      }
+
+      /* Cinematic scrim — darkens top & bottom bands for text legibility */
+      #scrim {
+        position: absolute; inset: 0; z-index: 2;
+        pointer-events: none;
+        background:
+          linear-gradient(180deg, rgba(4,5,10,0.58) 0%, rgba(4,5,10,0) 24%),
+          linear-gradient(0deg, rgba(4,5,10,0.82) 0%, rgba(4,5,10,0.18) 34%, rgba(4,5,10,0) 52%);
+      }
+
+      /* Typographic frame (premium, restrained) */
+      #overlay {
+        position: absolute; inset: 0; z-index: 3;
+        pointer-events: none;
+      }
+      .kicker {
+        position: absolute; left: 90px; top: 150px;
+        font-size: 30px; font-weight: 500;
+        letter-spacing: 0.42em; text-transform: uppercase;
+        color: rgba(244, 241, 234, 0.62);
+      }
+      .kicker .dot { color: #ffcf5c; }
+
+      .title-block {
+        position: absolute; left: 90px; bottom: 360px;
+        width: 900px;
+      }
+      .title {
+        font-size: 156px; font-weight: 700; line-height: 0.92;
+        letter-spacing: -0.035em;
+        color: #ffffff;
+        text-shadow: 0 8px 60px rgba(91, 140, 255, 0.25);
+      }
+      .title em {
+        font-style: normal;
+        background: linear-gradient(96deg, #4be3d0 0%, #5b8cff 42%, #c66bff 72%, #ffcf5c 100%);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent; color: transparent;
+      }
+      .rule {
+        margin-top: 44px;
+        width: 760px; height: 2px;
+        background: linear-gradient(90deg, rgba(244,241,234,0.0), rgba(244,241,234,0.55) 12%, rgba(244,241,234,0.55) 88%, rgba(244,241,234,0.0));
+        transform-origin: left center;
+      }
+      .sub {
+        margin-top: 34px;
+        font-size: 31px; font-weight: 400; letter-spacing: 0.06em;
+        color: rgba(244, 241, 234, 0.72);
+      }
+      .sub b { color: #4be3d0; font-weight: 500; }
+
+      /* Final grade / fade-out veil */
+      #grade {
+        position: absolute; inset: 0; z-index: 4;
+        background: radial-gradient(ellipse 80% 60% at 50% 48%, rgba(4,5,10,0) 0%, rgba(4,5,10,0.55) 100%);
+        opacity: 0; pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="10"
+      data-width="1080"
+      data-height="1920"
+    >
+      <canvas id="flow-canvas" width="1080" height="1920"></canvas>
+
+      <div id="scrim"></div>
+
+      <div id="overlay">
+        <div class="kicker">GPU <span class="dot">·</span> CURL NOISE FIELD</div>
+        <div class="title-block">
+          <div class="title"><em>Flow</em><br />Field</div>
+          <div class="rule"></div>
+          <div class="sub">deterministic <b>·</b> seek-driven <b>·</b> motion-blurred</div>
+        </div>
+      </div>
+
+      <div id="grade"></div>
+    </div>
+
+    <!-- ============================================================
+         GPU FLOW FIELD — instanced light-streaks advected along a
+         divergence-free (curl) noise field. Pure function of time,
+         rendered on hf-seek. Custom post: ACES + bloom + CA + grain.
+         ============================================================ -->
+    <script>
+      const THREE = window.THREE;
+
+      const W = 1080, H = 1920;
+      const COUNT = 11000;
+
+      // ---- Tunables ----
+      const U = {
+        freq: 0.95,        // noise frequency (swirl scale)
+        flow: 0.10,        // how fast the field morphs through time
+        drift: 0.08,       // positional drift along the field (bounded)
+        baseLen: 0.016,    // minimum streak length (view units)
+        stretch: 0.075,    // extra length per (normalized) speed
+        width: 0.0072,     // streak thickness
+        soft: 16.0,        // cross-section falloff sharpness
+        intensity: 1.15,   // per-streak emissive strength
+        opacity: 0.95,
+        colorFreq: 0.62,   // scale of the color-region noise
+        colorFlow: 0.06,   // how fast color regions drift
+        stagger: 1.3,      // reveal stagger window (s)
+        // post
+        exposure: 1.05,
+        bloom: 1.3,
+        bloomRadius: 0.028,
+        bloomThresh: 0.38,
+        ca: 1.5,           // chromatic aberration strength
+        vignette: 0.95,
+        grain: 0.05,
+      };
+
+      // ---- deterministic PRNG (mulberry32) ----
+      function mulberry32(a) {
+        return function () {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rng = mulberry32(1337);
+
+      // ---- renderer ----
+      const canvas = document.getElementById("flow-canvas");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false });
+      renderer.setSize(W, H, false);
+      renderer.setPixelRatio(1);
+      renderer.setClearColor(0x04050a, 1.0);
+      renderer.toneMapping = THREE.NoToneMapping;
+      renderer.outputColorSpace = THREE.LinearSRGBColorSpace; // we encode sRGB manually in post
+
+      // HDR target so additive glow can exceed 1.0 before tonemapping
+      const target = new THREE.WebGLRenderTarget(W, H, {
+        type: THREE.HalfFloatType,
+        minFilter: THREE.LinearFilter,
+        magFilter: THREE.LinearFilter,
+        colorSpace: THREE.LinearSRGBColorSpace,
+        depthBuffer: false,
+      });
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, W / H, 0.1, 100);
+      camera.position.set(0, 0, 3.5);
+
+      // ---- instanced streak geometry (a unit quad per particle) ----
+      const quad = new THREE.InstancedBufferGeometry();
+      // position.x = "along" param [-0.5,0.5], position.y = "across" param [-0.5,0.5]
+      const corners = new Float32Array([
+        -0.5, -0.5, 0,  0.5, -0.5, 0,  0.5, 0.5, 0,  -0.5, 0.5, 0,
+      ]);
+      quad.setAttribute("position", new THREE.BufferAttribute(corners, 3));
+      quad.setIndex([0, 1, 2, 2, 3, 0]);
+
+      const seeds = new Float32Array(COUNT * 3);
+      const rands = new Float32Array(COUNT);
+      const RX = 1.05, RY = 1.78, RZ = 0.8; // spread half-extents (portrait)
+      for (let i = 0; i < COUNT; i++) {
+        seeds[i * 3 + 0] = (rng() * 2 - 1) * RX;
+        seeds[i * 3 + 1] = (rng() * 2 - 1) * RY;
+        seeds[i * 3 + 2] = (rng() * 2 - 1) * RZ;
+        rands[i] = rng();
+      }
+      quad.setAttribute("aSeed", new THREE.InstancedBufferAttribute(seeds, 3));
+      quad.setAttribute("aRand", new THREE.InstancedBufferAttribute(rands, 1));
+      quad.instanceCount = COUNT;
+
+      const vert = /* glsl */ `
+        precision highp float;
+        attribute vec3 aSeed;
+        attribute float aRand;
+        uniform float uTime;
+        uniform float uFreq, uFlow, uDrift, uBaseLen, uStretch, uWidth;
+        uniform float uColorFreq, uColorFlow, uStagger;
+        varying float vAlong, vAcross, vReveal, vSpeed;
+        varying vec3 vColor;
+
+        // ---- Ashima simplex noise 3D ----
+        vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
+        vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
+        vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}
+        vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+        float snoise(vec3 v){
+          const vec2 C=vec2(1.0/6.0,1.0/3.0); const vec4 D=vec4(0.0,0.5,1.0,2.0);
+          vec3 i=floor(v+dot(v,C.yyy)); vec3 x0=v-i+dot(i,C.xxx);
+          vec3 g=step(x0.yzx,x0.xyz); vec3 l=1.0-g; vec3 i1=min(g.xyz,l.zxy); vec3 i2=max(g.xyz,l.zxy);
+          vec3 x1=x0-i1+C.xxx; vec3 x2=x0-i2+C.yyy; vec3 x3=x0-D.yyy;
+          i=mod289(i);
+          vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
+          float n_=0.142857142857; vec3 ns=n_*D.wyz-D.xzx;
+          vec4 j=p-49.0*floor(p*ns.z*ns.z);
+          vec4 x_=floor(j*ns.z); vec4 y_=floor(j-7.0*x_);
+          vec4 x=x_*ns.x+ns.yyyy; vec4 y=y_*ns.x+ns.yyyy; vec4 h=1.0-abs(x)-abs(y);
+          vec4 b0=vec4(x.xy,y.xy); vec4 b1=vec4(x.zw,y.zw);
+          vec4 s0=floor(b0)*2.0+1.0; vec4 s1=floor(b1)*2.0+1.0; vec4 sh=-step(h,vec4(0.0));
+          vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy; vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+          vec3 p0=vec3(a0.xy,h.x); vec3 p1=vec3(a0.zw,h.y); vec3 p2=vec3(a1.xy,h.z); vec3 p3=vec3(a1.zw,h.w);
+          vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+          p0*=norm.x; p1*=norm.y; p2*=norm.z; p3*=norm.w;
+          vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0); m=m*m;
+          return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+        }
+        vec3 potential(vec3 p){
+          return vec3(snoise(p), snoise(p+vec3(31.4,17.2,9.1)), snoise(p+vec3(7.3,42.1,23.7)));
+        }
+        vec3 curl(vec3 p){
+          float e=0.12;
+          vec3 dx=vec3(e,0.,0.), dy=vec3(0.,e,0.), dz=vec3(0.,0.,e);
+          float x=(potential(p+dy).z-potential(p-dy).z)-(potential(p+dz).y-potential(p-dz).y);
+          float y=(potential(p+dz).x-potential(p-dz).x)-(potential(p+dx).z-potential(p-dx).z);
+          float z=(potential(p+dx).y-potential(p-dx).y)-(potential(p+dy).x-potential(p-dy).x);
+          return vec3(x,y,z)/(2.0*e);
+        }
+        // cosine gradient palette (Inigo Quilez)
+        vec3 palette(float t){
+          vec3 a=vec3(0.46,0.42,0.52);
+          vec3 b=vec3(0.46,0.46,0.55);
+          vec3 c=vec3(1.0,1.0,0.85);
+          vec3 d=vec3(0.08,0.33,0.62);
+          return a+b*cos(6.28318*(c*t+d));
+        }
+
+        void main(){
+          vec3 base=aSeed;
+          vec3 fp=base*uFreq+vec3(0.0,0.0,uTime*uFlow);
+          vec3 v=curl(fp);
+          float speed=length(v);
+          vec3 dirW=v/(speed+1e-4);
+          // normalized, soft-clamped speed so streaks stay short & elegant
+          float sN=tanh(speed*0.26);
+          vec3 p=base+dirW*(sN*uDrift);
+
+          // to view space
+          vec4 cView=modelViewMatrix*vec4(p,1.0);
+          vec3 vView=(modelViewMatrix*vec4(dirW,0.0)).xyz;
+          vec2 dir2=normalize(vView.xy+vec2(1e-5));
+          vec2 perp2=vec2(-dir2.y,dir2.x);
+
+          float along=position.x;   // -0.5..0.5
+          float across=position.y;  // -0.5..0.5
+          float len=uBaseLen+sN*uStretch;
+          float wid=uWidth;
+          cView.xy+=dir2*(along*len)+perp2*(across*wid);
+          gl_Position=projectionMatrix*cView;
+
+          // staggered reveal from time
+          float delay=aRand*uStagger;
+          float reveal=smoothstep(delay,delay+0.7,uTime);
+
+          // color from a smooth, slowly drifting noise region (full palette sweep)
+          float region=snoise(base*uColorFreq+vec3(0.0,0.0,uTime*uColorFlow))*0.5+0.5;
+          float depth=base.z*0.5+0.5;
+          // low-frequency brightness mask -> glowing "rivers" of energy
+          float hot=snoise(base*0.32+vec3(11.0,0.0,uTime*0.04))*0.5+0.5;
+          hot=smoothstep(0.34,0.92,hot);
+          float bright=(0.40+0.70*sN)*(0.55+1.15*hot);
+          vColor=palette(region)*bright*(0.72+0.28*depth);
+
+          vAlong=along; vAcross=across; vReveal=reveal; vSpeed=sN;
+        }
+      `;
+
+      const frag = /* glsl */ `
+        precision highp float;
+        uniform float uIntensity, uOpacity, uSoft;
+        varying float vAlong, vAcross, vReveal, vSpeed;
+        varying vec3 vColor;
+        void main(){
+          float across=exp(-(vAcross*vAcross)*uSoft*4.0);
+          float along=smoothstep(0.5,0.04,abs(vAlong));
+          float a=across*along*vReveal*uOpacity;
+          gl_FragColor=vec4(vColor*uIntensity, a);
+        }
+      `;
+
+      const mat = new THREE.ShaderMaterial({
+        vertexShader: vert,
+        fragmentShader: frag,
+        transparent: true,
+        depthTest: false,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: {
+          uTime: { value: 0 },
+          uFreq: { value: U.freq }, uFlow: { value: U.flow }, uDrift: { value: U.drift },
+          uBaseLen: { value: U.baseLen }, uStretch: { value: U.stretch }, uWidth: { value: U.width },
+          uColorFreq: { value: U.colorFreq }, uColorFlow: { value: U.colorFlow }, uStagger: { value: U.stagger },
+          uIntensity: { value: U.intensity }, uOpacity: { value: U.opacity }, uSoft: { value: U.soft },
+        },
+      });
+
+      const mesh = new THREE.Mesh(quad, mat);
+      mesh.frustumCulled = false;
+      scene.add(mesh);
+
+      // ---- post pass (fullscreen) ----
+      const postScene = new THREE.Scene();
+      const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      const postMat = new THREE.ShaderMaterial({
+        uniforms: {
+          tDiffuse: { value: target.texture },
+          uTime: { value: 0 },
+          uRes: { value: new THREE.Vector2(W, H) },
+          uExposure: { value: U.exposure },
+          uBloom: { value: U.bloom }, uBloomRadius: { value: U.bloomRadius }, uBloomThresh: { value: U.bloomThresh },
+          uCA: { value: U.ca }, uVignette: { value: U.vignette }, uGrain: { value: U.grain },
+        },
+        vertexShader: /* glsl */ `
+          varying vec2 vUv;
+          void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }
+        `,
+        fragmentShader: /* glsl */ `
+          precision highp float;
+          varying vec2 vUv;
+          uniform sampler2D tDiffuse;
+          uniform float uTime, uExposure, uBloom, uBloomRadius, uBloomThresh, uCA, uVignette, uGrain;
+          uniform vec2 uRes;
+
+          vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0); }
+          float hash(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
+
+          void main(){
+            vec2 uv=vUv;
+            vec2 dir=uv-0.5;
+            float r2=dot(dir,dir);
+
+            // chromatic aberration (scales toward edges)
+            float caAmt=uCA*0.004*r2;
+            vec3 col;
+            col.r=texture2D(tDiffuse, uv-dir*caAmt).r;
+            col.g=texture2D(tDiffuse, uv).g;
+            col.b=texture2D(tDiffuse, uv+dir*caAmt).b;
+
+            // cheap bloom: golden-angle spiral taps of bright energy
+            vec3 bloom=vec3(0.0);
+            float ang=2.39996323;
+            for(int i=0;i<24;i++){
+              float fi=float(i);
+              float rad=uBloomRadius*sqrt(fi/24.0);
+              float a=ang*fi;
+              vec2 off=vec2(cos(a),sin(a))*rad;
+              off.y*=uRes.x/uRes.y;
+              vec3 s=texture2D(tDiffuse, uv+off).rgb;
+              bloom+=max(s-uBloomThresh,0.0);
+            }
+            bloom/=24.0;
+            col+=bloom*uBloom;
+
+            // tonemap
+            col=aces(col*uExposure);
+
+            // vignette
+            col*=1.0-r2*uVignette*1.6;
+
+            // film grain (deterministic in time)
+            float g=(hash(uv*uRes+floor(uTime*30.0)*1.7)-0.5)*uGrain;
+            col+=g;
+
+            // sRGB encode (renderer set to LinearSRGB so no double-encode)
+            col=pow(clamp(col,0.0,1.0), vec3(1.0/2.2));
+            gl_FragColor=vec4(col,1.0);
+          }
+        `,
+      });
+      const postQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat);
+      postScene.add(postQuad);
+
+      // ---- seek-driven render ----
+      function renderAt(time) {
+        const t = time || 0;
+        mat.uniforms.uTime.value = t;
+        postMat.uniforms.uTime.value = t;
+
+        // slow parallax + dolly derived from time (deterministic)
+        camera.position.x = Math.sin(t * 0.12) * 0.18;
+        camera.position.y = Math.cos(t * 0.10) * 0.12;
+        camera.position.z = 3.6 - 0.28 * Math.min(1.0, t / 6.0);
+        camera.lookAt(0, 0, 0);
+        scene.rotation.z = Math.sin(t * 0.05) * 0.05;
+
+        renderer.setRenderTarget(target);
+        renderer.clear();
+        renderer.render(scene, camera);
+
+        renderer.setRenderTarget(null);
+        renderer.render(postScene, postCam);
+      }
+
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      renderAt(window.__hfThreeTime || 0);
+    </script>
+
+    <!-- Declarative overlay choreography (GSAP) -->
+    <script>
+      gsap.registerPlugin(CustomEase);
+      CustomEase.create("settle", "0.16, 1, 0.3, 1");
+      CustomEase.create("soft", "0.25, 1, 0.5, 1");
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Entrances (each element animates IN; varied eases)
+      tl.from(".kicker", { y: -24, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.3);
+      tl.from(".title", { y: 70, opacity: 0, duration: 0.9, ease: "settle" }, 0.55);
+      tl.from(".rule", { scaleX: 0, opacity: 0, duration: 0.8, ease: "expo.out" }, 1.05);
+      tl.from(".sub", { y: 24, opacity: 0, duration: 0.7, ease: "soft" }, 1.3);
+
+      // Final-scene fade-out (only the end may exit)
+      tl.to(".title-block", { opacity: 0, y: -26, duration: 0.8, ease: "power2.in" }, 8.7);
+      tl.to(".kicker", { opacity: 0, duration: 0.6, ease: "power2.in" }, 8.7);
+      tl.to("#grade", { opacity: 1, duration: 1.1, ease: "power2.inOut" }, 8.9);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

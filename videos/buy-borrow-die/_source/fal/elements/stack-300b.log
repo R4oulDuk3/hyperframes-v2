@@ -1,0 +1,9 @@
+Local file detected: assets/fal/cast/prop-stockpile.png. Uploading to fal CDN...
+  Uploaded successfully -> https://v3b.fal.media/files/b/0a9beb21/InwEJ6kIrSpKydlAvK_Ct_prop-stockpile.png
+Submitting image editing task to openai/gpt-image-2/edit...
+Prompt: "Hand-drawn doodle cartoon in the EXACT rough style of the reference images: thick UNEVEN wobbly hand-drawn black outlines (deliberately imperfect and sketchy, NOT clean), flat solid color fills, no shading, no gradients. Faces use SIMPLE small SOLID BLACK DOT eyes — never detailed or realistic eyes. ONE single subject, isolated and centered on a completely plain EMPTY pure-white background, generous white margin all around, nothing else in frame. No comic panel border, no box, no frame. No monkeys, apes, or animals — humans only. Subject: a tall neat stack of green stock share certificates, with a big bold hand-drawn black marker label reading "$300B" floating just above the stack. Object only, NO people."
+
+[32mSuccess![0m Generated image URL: https://v3b.fal.media/files/b/0a9beb22/Iz8_IuBU9hEmJS2j1nml9_MAr7whJa.png
+Downloading output to: assets/fal/elements/stack-300b.png...
+[32mSaved successfully -> assets/fal/elements/stack-300b.png[0m
+

@@ -1,0 +1,27 @@
+{
+  "source": "_source/sheets/a2b4-crude.png",
+  "frame": [
+    1152,
+    2048
+  ],
+  "elements": [
+    {
+      "file": "a2b4-crude_01.png",
+      "x": 115,
+      "y": 412,
+      "w": 443,
+      "h": 1169,
+      "cx": 336,
+      "cy": 996
+    },
+    {
+      "file": "a2b4-crude_02.png",
+      "x": 738,
+      "y": 1427,
+      "w": 344,
+      "h": 242,
+      "cx": 909,
+      "cy": 1547
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Local file detected: assets/fal/cast/char-billionaire.png. Uploading to fal CDN...
+  Uploaded successfully -> https://v3b.fal.media/files/b/0a9beb21/QwAn5i9Xsd-Tkpr49kWcn_char-billionaire.png
+Submitting image editing task to openai/gpt-image-2/edit...
+Prompt: "Hand-drawn doodle cartoon in the EXACT rough style of the reference images: thick UNEVEN wobbly hand-drawn black outlines (deliberately imperfect and sketchy, NOT clean), flat solid color fills, no shading, no gradients. Faces use SIMPLE small SOLID BLACK DOT eyes — never detailed or realistic eyes. ONE single subject, isolated and centered on a completely plain EMPTY pure-white background, generous white margin all around, nothing else in frame. No comic panel border, no box, no frame. No monkeys, apes, or animals — humans only. Subject: a regular everyday young man in a grey t-shirt and blue jeans, standing, looking UP anxiously with a worried frightened face and SIMPLE DOT eyes, big cartoon sweat droplets flying off his head. Match the rough uneven hand-drawn line style of the reference exactly. He is the average worried taxpayer."
+
+[32mSuccess![0m Generated image URL: https://v3b.fal.media/files/b/0a9beb22/f9wVv71Mu4PYhQ4CTsJnt_wyzEAeOu.png
+Downloading output to: assets/fal/elements/investor-worried.png...
+[32mSaved successfully -> assets/fal/elements/investor-worried.png[0m
+

@@ -1,0 +1,18 @@
+{
+  "source": "_source/sheets/a6-legal.png",
+  "frame": [
+    1152,
+    2048
+  ],
+  "elements": [
+    {
+      "file": "a6-legal_01.png",
+      "x": 72,
+      "y": 518,
+      "w": 1027,
+      "h": 951,
+      "cx": 585,
+      "cy": 993
+    }
+  ]
+}

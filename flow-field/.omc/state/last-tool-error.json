@@ -1,0 +1,7 @@
+{
+  "tool_name": "PowerShell",
+  "tool_input_preview": "{\"command\":\"cd flow-field; npx hyperframes lint 2>&1 | Out-String\",\"description\":\"Lint the flow-field composition\"}",
+  "error": "Exit code 1\n◆  Linting flow-field/index.html\r\n\r\n  ⚠ composition_file_too_large: This HTML composition file has 365 lines. Smaller sub-compositions are easier to read, iterate on, and diff.\r\n    Fix: Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently.\r\n  ✗ missing_three_script: Composition uses Three.js but no Three.js script is loade...",
+  "timestamp": "2026-05-26T18:02:26.682Z",
+  "retry_count": 1
+}

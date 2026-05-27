@@ -1,0 +1,20 @@
+{
+  "name": "motion-canvas-amd",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@motion-canvas/2d": "^3",
+    "@motion-canvas/core": "^3"
+  },
+  "devDependencies": {
+    "@motion-canvas/ui": "^3",
+    "@motion-canvas/vite-plugin": "^3",
+    "typescript": "^5.4.0",
+    "vite": "^5.0.0"
+  }
+}

@@ -12,6 +12,8 @@
   "type": "commonjs",
   "devDependencies": {
     "@elevenlabs/elevenlabs-js": "^2.44.0",
-    "hyperframes": "^0.6.33"
+    "@fal-ai/client": "^1.10.1",
+    "hyperframes": "^0.6.33",
+    "shadcn": "^4.8.0"
   }
 }

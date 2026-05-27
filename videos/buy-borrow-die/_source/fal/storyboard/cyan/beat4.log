@@ -1,0 +1,9 @@
+Local file detected: assets/fal/cast/char-billionaire.png. Uploading to fal CDN...
+  Uploaded successfully -> https://v3b.fal.media/files/b/0a9beb67/V1PFpmTk8HjDyEftfTbsn_char-billionaire.png
+Submitting image editing task to openai/gpt-image-2/edit...
+Prompt: "Hand-drawn doodle cartoon in the EXACT rough style of the reference images: thick uneven wobbly black outlines, flat solid color fills, no shading, no gradients, simple small black DOT eyes. The ENTIRE background must be one solid uniform bright CYAN color (hex #00FFFF) filling the whole frame — absolutely NOT white. Vertical 9:16. No monkeys, apes, or animals — humans only. Title card ONLY — no people, no characters, no objects, just text on the solid cyan background. Three giant bold hand-drawn black marker words stacked and centered: "BUY", "BORROW", "DIE", each underlined with a rough ink stroke. The word "DIE" is red with a small ink splatter."
+
+[32mSuccess![0m Generated image URL: https://v3b.fal.media/files/b/0a9beb67/wYKK_C6ysXI-REr4CMyzH_W9QwYadM.png
+Downloading output to: assets/fal/storyboard/cyan/beat4.png...
+[32mSaved successfully -> assets/fal/storyboard/cyan/beat4.png[0m
+

@@ -1,0 +1,18 @@
+{
+  "source": "_source/sheets/a3-chart.png",
+  "frame": [
+    1152,
+    2048
+  ],
+  "elements": [
+    {
+      "file": "a3-chart_01.png",
+      "x": 81,
+      "y": 197,
+      "w": 1014,
+      "h": 1605,
+      "cx": 587,
+      "cy": 999
+    }
+  ]
+}

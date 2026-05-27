@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>Bloom Brief — The Dividend Illusion</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/CustomEase.min.js"></script>
+  <script src="js/words.js"></script>
+</head>
+<body>
+  <div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-start="0" data-duration="97.385">
+    
+    <!-- SVG assets / Gradients / Filters -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="chart-gradient" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#00C853" />
+          <stop offset="100%" stop-color="#00C853" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- Global Sound Effects & Music tracks -->
+    <audio id="bg-music" class="clip" data-start="0" data-duration="97.385" data-track-index="2" src="assets/sfx/radiohead.mp3" data-volume="0.18"></audio>
+    
+    <!-- Audio voiceover tracks scheduled dynamically -->
+    <audio id="scene-01-vo" class="clip" data-start="0" data-duration="14.633" data-track-index="8" src="assets/voiceover/scene-01.mp3" data-volume="1"></audio>
+    <audio id="scene-02-vo" class="clip" data-start="14.633" data-duration="37.900" data-track-index="8" src="assets/voiceover/scene-02.mp3" data-volume="1"></audio>
+    <audio id="scene-03-vo" class="clip" data-start="52.533" data-duration="44.867" data-track-index="8" src="assets/voiceover/scene-03.mp3" data-volume="1"></audio>
+
+    <!-- Visual Presenter Overlay (Jae Hwang CEO video) -->
+    <video id="jae-presenter-video" class="clip" data-start="0" data-duration="18.000" data-track-index="9" src="jae-muted.mp4" muted playsinline></video>
+
+    <!-- Background Blueprint Canvas -->
+    <div class="technical-grid-bg clip"></div>
+    <div class="ambient-glow glow-orange"></div>
+    <div class="ambient-glow glow-blue"></div>
+
+    <!-- SCENE 1: THE FOUNDER HOOK (0s - 14.63s) -->
+    <div id="scene-01" class="scene" data-layout-allow-overflow="true">
+      <div id="s1-webcam-ring" class="webcam-ring-container">
+        <svg class="webcam-ring" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#D84B16" stroke-dasharray="6 4" stroke-width="1.2" />
+          <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(14,9,5,0.06)" stroke-width="0.5" />
+          <text x="50" y="8" fill="#D84B16" font-family="monospace" font-weight="700" font-size="4.5" text-anchor="middle" letter-spacing="0.5">● CEO BRIEF ACTIVE</text>
+        </svg>
+      </div>
+      <div class="scene-content">
+        <div id="s1-eyebrow" class="eyebrow">Bloom CEO Brief</div>
+        <h1 id="s1-heading" class="title-large">The <em>Dividend</em><br>Illusion</h1>
+        <div class="split-grid" style="margin-top: 120px;">
+          <div id="s1-card-left" class="outer-shell"><div class="inner-core" style="border-left: 6px solid #00C853;"><img src="assets/dollar-coin.png" style="width: 90px; height: 90px;" alt="Payout"><h3 style="font-size: 34px; font-weight: 700; color: #346538;">+$1,000 PAYOUT</h3><p style="font-size: 20px; color: rgba(14, 9, 5, 0.55);">"Free cash payment"</p></div></div>
+          <div id="s1-card-right" class="outer-shell"><div class="inner-core" style="border-left: 6px solid #D32F2F;"><img src="assets/icon-oink.svg" style="width: 90px; height: 90px;" alt="Tax drag"><h3 style="font-size: 34px; font-weight: 700; color: #D32F2F;">-$200 TAX DRAG</h3><p style="font-size: 20px; color: rgba(14, 9, 5, 0.55);">"Hidden erosion"</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 2: THE MATH & TAX PENALTY (14.63s - 52.53s) -->
+    <div id="scene-02" class="scene" data-layout-allow-overflow="true">
+      <div id="s2-watermark" class="typographic-watermark">MATH</div>
+      <div id="s2-pulse-border" class="alert-pulse-border"></div>
+      
+      <!-- Side floating labels in margins to fill empty spaces creatively -->
+      <div id="s2-spec-left" class="floating-spec-label dark-ui" style="left: 60px; top: 320px; opacity: 0;">EX-DIV DATE // 09:30 AM</div>
+      <div id="s2-spec-right" class="floating-spec-label dark-ui" style="right: 60px; top: 680px; opacity: 0;">DIVYIELD // 5.0%</div>
+      <div id="s2-spec-tax" class="floating-spec-label" style="left: 60px; top: 920px; opacity: 0; color: #D32F2F; border-color: rgba(211,47,47,0.2); background: rgba(211,47,47,0.03);">IRS TAX CLASS</div>
+      <div id="s2-spec-drag" class="floating-spec-label" style="right: 60px; top: 1240px; opacity: 0; color: #D84B16; border-color: rgba(216,75,22,0.2); background: rgba(216,75,22,0.03);">FORCED DRAG</div>
+
+      <div class="scene-content">
+        <div id="s2-iphone" class="iphone-frame">
+          <div style="font-size: 24px; font-weight: 700; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; text-transform: uppercase;">Ex-Dividend Adjustment</div>
+          <h2 style="font-size: 58px; font-weight: 700; color: #FFFFFF; margin-top: 15px; letter-spacing: -0.02em;">$DIVD Stock</h2>
+          <div style="width: 100%; height: 480px; margin-top: 60px; position: relative;">
+            <svg viewBox="0 0 500 300" style="width: 100%; height: 100%; overflow: visible;"><line x1="250" y1="0" x2="250" y2="300" stroke="#FFD54F" stroke-width="3" stroke-dasharray="8 6" /><text x="250" y="30" fill="#FFD54F" font-family="sans-serif" font-weight="700" font-size="20" text-anchor="middle">EX-DIVIDEND DATE</text><path class="chart-area" d="M 0 100 L 120 80 L 250 80 L 250 180 L 380 180 L 500 160 L 500 300 L 0 300 Z" /><path id="s2-chart-stroke" class="chart-line" d="M 0 100 L 120 80 L 250 80 L 250 180 L 380 180 L 500 160" /><circle cx="250" cy="80" r="10" fill="#D32F2F" /><text x="230" y="85" fill="#FFFFFF" font-family="sans-serif" font-weight="700" font-size="22" text-anchor="end">$100.00</text><circle cx="250" cy="180" r="10" fill="#00C853" /><text x="270" y="185" fill="#FFFFFF" font-family="sans-serif" font-weight="700" font-size="22" text-anchor="start">$95.00</text></svg>
+          </div>
+          <div id="s2-dotted-alert" class="attention-dotted-box" style="margin-top: 60px; width: 100%;"><div style="display: flex; justify-content: space-between; align-items: center;"><div><h4 style="font-size: 32px; font-weight: 700; color: #FFFFFF;">+$5.00 CASH</h4><p style="font-size: 20px; color: rgba(255,255,255,0.4); margin-top: 5px;">"Forced payout balance"</p></div><div style="font-size: 40px; font-weight: 700; color: #00C853;">-$5 SHARE VALUE</div></div></div>
+        </div>
+        <div id="s2-equation-card" class="outer-shell" style="position: absolute; top: 400px; left: 80px; width: 920px; display: none;"><div class="inner-core" style="display: flex; flex-direction: column; align-items: center; gap: 30px;"><div class="eyebrow">The Valuation Math</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 46px; font-weight: 700; text-align: center; color: #0E0905; line-height: 1.4;"><span style="color: #D84B16;">$100.00</span> SHARE<br><span style="color: #D32F2F;">- $5.00</span> DIVIDEND<br><hr style="border: 0; border-top: 2px dashed rgba(14,9,5,0.15); margin: 20px 0;"><span style="color: #00C853;">= $95.00</span> SHARE + <span style="color: #D84B16;">$5.00</span> CASH</div><div class="approved-stamp" style="border-color: #D32F2F; color: #D32F2F; padding: 10px 24px;"><div class="stamp-text" style="color: #D32F2F; font-size: 38px;">FORCED LIQUIDATION</div></div></div></div>
+        <div id="s2-tax-card" class="outer-shell" style="position: absolute; top: 400px; left: 80px; width: 920px; display: none;"><div class="inner-core" style="display: flex; flex-direction: column; align-items: center; gap: 24px; border-top: 8px solid #D32F2F;"><div class="eyebrow" style="color: #D32F2F;">IRS Capital Gains Penalty</div><h2 style="font-size: 58px; font-weight: 700; color: #0E0905; text-align: center;">Mandatory Tax Triggered</h2><div style="width: 100%; height: 16px; background: rgba(14, 9, 5, 0.05); border-radius: 999px; overflow: hidden; margin-top: 20px;"><div id="s2-tax-progress" style="width: 0%; height: 100%; background: #D32F2F; border-radius: 999px;"></div></div><div style="font-family: 'JetBrains Mono', monospace; font-size: 40px; font-weight: 700; color: #D32F2F; margin-top: 10px;">TAX PENALTY RATE: 20.0%</div><p style="font-size: 20px; color: rgba(14, 9, 5, 0.5); text-align: center;">You pay taxes on cash you didn't choose to sell.</p></div></div>
+        <div id="s2-comparison-split" style="position: absolute; top: 380px; left: 80px; width: 920px; display: none;"><div class="split-grid"><div class="outer-shell"><div class="inner-core" style="border-top: 6px solid #D32F2F;"><h4 style="font-size: 34px; font-weight: 700; color: #D32F2F;">Dividend Yield</h4><p style="font-size: 20px; color: rgba(14,9,5,0.5); margin-top: 10px;">Forced Liquidation</p><div style="font-family: 'JetBrains Mono', monospace; font-size: 36px; font-weight: 700; color: #D32F2F; margin-top: 20px;">TAXED AT 20%</div></div></div><div class="outer-shell"><div class="inner-core" style="border-top: 6px solid #00C853;"><h4 style="font-size: 34px; font-weight: 700; color: #00C853;">Selling 5% Shares</h4><p style="font-size: 20px; color: rgba(14,9,5,0.5); margin-top: 10px;">Voluntary Liquidation</p><div style="font-family: 'JetBrains Mono', monospace; font-size: 36px; font-weight: 700; color: #00C853; margin-top: 20px;">TAXED AT 20%</div></div></div></div><div id="s2-equal-badge" style="width: 140px; height: 140px; border-radius: 50%; background: #0E0905; border: 4px solid #FFFFFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 80px; font-weight: 700; position: absolute; left: 50%; top: 38%; box-shadow: 0 15px 35px rgba(0,0,0,0.15);">=</div><div id="s2-equal-label" class="eyebrow" style="text-align: center; margin-top: 60px; color: #D84B16; opacity: 0;">IDENTICAL MATHEMATICS</div></div>
+      </div>
+    </div>
+
+    <!-- SCENE 3: THE BLOOM SOLUTION (52.53s - 97.38s) -->
+    <div id="scene-03" class="scene" data-layout-allow-overflow="true">
+      <div id="s3-watermark" class="typographic-watermark dark-ui">BLOOM</div>
+      
+      <!-- Side floating labels in margins to fill empty spaces creatively -->
+      <div id="s3-spec-academy" class="floating-spec-label dark-ui" style="left: 60px; top: 340px; opacity: 0;">ACADEMY // LESSON 10</div>
+      <div id="s3-spec-taxfree" class="floating-spec-label dark-ui" style="right: 60px; top: 580px; opacity: 0; color: #00C853; border-color: rgba(0,200,83,0.2); background: rgba(0,200,83,0.03);">TAX DEFERRED</div>
+      <div id="s3-spec-invest" class="floating-spec-label dark-ui" style="left: 60px; top: 820px; opacity: 0; color: #FF7A00; border-color: rgba(255,122,0,0.2); background: rgba(255,122,0,0.03);">FRAC INVEST // VOO</div>
+      <div id="s3-spec-secure" class="floating-spec-label dark-ui" style="right: 60px; top: 1100px; opacity: 0;">SECURE CUSTODIAL</div>
+
+      <div class="scene-content">
+        <div id="s3-iphone-academy" class="iphone-frame"><div style="display: flex; align-items: center; gap: 15px; margin-bottom: 40px; width: 100%;"><img src="assets/bloom-logo-with-name-white.svg" style="height: 48px;" alt="Bloom App"></div><div class="outer-shell" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.08);"><div class="inner-core" style="background: #1A1D24; box-shadow: none;"><div class="eyebrow" style="color: #FF7A00; text-align: left; margin-bottom: 10px;">Bloom Academy</div><h3 style="font-size: 40px; font-weight: 700; color: #FFFFFF; text-align: left;">The Dividend Myth</h3><p style="font-size: 20px; color: rgba(255,255,255,0.4); text-align: left; margin-top: 10px; line-height: 1.4;">Exposing forced tax drag and retail pitfalls early.</p><div id="s3-badge-passed" style="margin-top: 30px; display: inline-flex; align-items: center; gap: 10px; background: rgba(0,200,83,0.15); border: 2px solid #00C853; border-radius: 999px; padding: 10px 24px; color: #00C853; font-weight: 700; font-size: 22px;">✓ LESSON COMPLETED</div></div></div><div style="margin-top: 40px; text-align: center; color: rgba(255,255,255,0.4); font-size: 22px;">Learn the rules of money. Build long-term wealth.</div></div>
+        <div id="s3-iphone-fractional" class="iphone-frame" style="display: none;"><div style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 40px;"><h3 style="font-size: 36px; font-weight: 700; color: #FFFFFF;">Buy VOO</h3><span style="font-size: 20px; font-weight: 700; color: #00C853; background: rgba(0,200,83,0.1); padding: 8px 18px; border-radius: 999px;">Fractional</span></div><div class="outer-shell" style="background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.06);"><div class="inner-core" style="background: #161A22; box-shadow: none; border-left: 6px solid #FF7A00; text-align: left;"><h2 style="font-size: 58px; font-weight: 700; color: #FFFFFF;">$1.00</h2><p style="font-size: 20px; color: rgba(255,255,255,0.4); margin-top: 5px;">Invest amount in VOO ETF</p></div></div><div id="s3-dotted-confirm" class="attention-dotted-box" style="margin-top: 50px; width: 100%;"><div style="display: flex; justify-content: space-between; align-items: center; padding: 5px;"><div><h4 style="font-size: 32px; font-weight: 700; color: #FFFFFF;">99.9% TAX DEFERRED</h4><p style="font-size: 20px; color: rgba(255,255,255,0.4); margin-top: 5px;">Fractional shares compound tax-free</p></div></div></div><div style="width: 100%; padding: 25px; border-radius: 999px; background: #00C853; color: #FFFFFF; font-weight: 700; font-size: 30px; text-align: center; margin-top: 80px; box-shadow: 0 15px 35px rgba(0, 200, 83, 0.3);">Slide to Invest</div></div>
+        <div id="s3-iphone-sparkline" class="iphone-frame" style="display: none;"><div style="font-size: 24px; font-weight: 700; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; text-transform: uppercase;">Compounding Velocity</div><h3 style="font-size: 40px; font-weight: 700; color: #FFFFFF; margin-top: 10px;">VOO vs. Dividend Drag</h3><div style="width: 100%; height: 480px; margin-top: 50px;"><svg viewBox="0 0 500 300" style="width: 100%; height: 100%; overflow: visible;"><path d="M 0 250 Q 150 230 300 130 T 500 30" fill="none" stroke="#00C853" stroke-width="6" stroke-linecap="round" /><path d="M 0 250 Q 150 240 300 200 T 500 140" fill="none" stroke="#D32F2F" stroke-width="6" stroke-linecap="round" /><text x="350" y="60" fill="#00C853" font-family="sans-serif" font-weight="700" font-size="20">100% DEFERRED</text><text x="370" y="195" fill="#D32F2F" font-family="sans-serif" font-weight="700" font-size="20">DIVIDEND DRAG</text></svg></div><div style="margin-top: 40px; text-align: center; color: rgba(255,255,255,0.45); font-size: 22px;">Defer taxes. Grow exponentially.</div></div>
+        <div id="s3-iphone-custodial" class="iphone-frame" style="display: none;"><div style="font-size: 24px; font-weight: 700; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; text-transform: uppercase;">Institutional Safety</div><h2 style="font-size: 58px; font-weight: 700; color: #FFFFFF; margin-top: 15px; letter-spacing: -0.02em;">Custodial Controls</h2><div style="width: 100%; display: flex; flex-direction: column; gap: 24px; margin-top: 60px;"><div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 25px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05);"><div><h4 style="font-size: 28px; font-weight: 700; color: #FFFFFF;">Parent Custodial Lock</h4><p style="font-size: 18px; color: rgba(255,255,255,0.4); margin-top: 5px;">Parent oversight on every trade</p></div><div style="width: 80px; height: 44px; background: #00C853; border-radius: 999px; padding: 4px; display: flex; justify-content: flex-end; align-items: center;"><div style="width: 36px; height: 36px; background: #FFFFFF; border-radius: 50%;"></div></div></div><div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 25px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05);"><div><h4 style="font-size: 28px; font-weight: 700; color: #FFFFFF;">Institutional Guardrails</h4><p style="font-size: 18px; color: rgba(255,255,255,0.4); margin-top: 5px;">Prevents high-risk options trading</p></div><div style="width: 80px; height: 44px; background: #00C853; border-radius: 999px; padding: 4px; display: flex; justify-content: flex-end; align-items: center;"><div style="width: 36px; height: 36px; background: #FFFFFF; border-radius: 50%;"></div></div></div></div><div style="margin-top: 60px; display: inline-flex; align-items: center; gap: 15px; border: 2px solid rgba(255,122,0,0.3); background: rgba(255,122,0,0.08); padding: 12px 28px; border-radius: 999px; color: #FF7A00; font-weight: 700; font-size: 22px;">Y-COMBINATOR BACKED</div></div>
+        <div id="s3-final-cta" class="outer-shell" style="position: absolute; top: 440px; left: 80px; width: 920px; display: none;"><div class="inner-core" style="display: flex; flex-direction: column; align-items: center; gap: 35px; border-top: 10px solid #FF7A00;"><img src="assets/bloom-logo-with-name.svg" style="height: 72px;" alt="Bloom Logo"><h2 style="font-size: 58px; font-weight: 700; color: #0E0905; text-align: center; line-height: 1.1;">Start Investing &<br>Build Real Wealth</h2><div style="display: flex; gap: 20px; width: 100%; justify-content: center; margin-top: 10px;"><div style="background: #000000; color: #FFFFFF; font-weight: 700; font-size: 28px; padding: 16px 40px; border-radius: 999px; display: flex; align-items: center; gap: 10px; box-shadow: 0 15px 30px rgba(0,0,0,0.15);">App Store ↗</div></div><p style="font-size: 18px; color: rgba(14, 9, 5, 0.4); text-align: center;">Fractional index investing from $1. Safe custodial setup.</p></div></div>
+      </div>
+    </div>
+
+    <!-- Centered subtitle stage at the bottom -->
+    <div id="caption-stage" data-layout-allow-overflow="true"></div>
+    
+    <!-- Film tactile grain and grid transition elements -->
+    <div id="grain"></div>
+    <div id="grid-wipe-overlay" class="clip"></div>
+  </div>
+
+  <script>
+    gsap.registerPlugin(CustomEase);
+    CustomEase.create("snapIn", "0.22, 1, 0.36, 1");
+    CustomEase.create("springSettle", "0.175, 0.885, 0.32, 1.15");
+    CustomEase.create("softSettle", "0.25, 1, 0.5, 1");
+
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    window.__timelines["root"] = tl;
+
+    // Timeline segments
+    const dScene1 = 14.633, dScene2 = 37.900, dScene3 = 44.867, tEnd = dScene1 + dScene2 + dScene3;
+
+    // Grid transition setup
+    const gridWipe = document.getElementById("grid-wipe-overlay");
+    if (gridWipe) {
+      for (let i = 0; i < 144; i++) {
+        const cell = document.createElement("div");
+        cell.className = "grid-cell";
+        gridWipe.appendChild(cell);
+      }
+    }
+
+    // Statically declared transitions
+    tl.set(".grid-cell", { scale: 0 }, 14.13);
+    tl.to(".grid-cell", { scale: 1, duration: 0.45, stagger: { grid: [12, 12], amount: 0.45 }, ease: "power2.inOut" }, 14.13);
+    tl.to(".grid-cell", { scale: 0, duration: 0.45, stagger: { grid: [12, 12], amount: 0.45 }, ease: "power2.inOut" }, 14.73);
+
+    tl.set(".grid-cell", { scale: 0 }, 52.03);
+    tl.to(".grid-cell", { scale: 1, duration: 0.45, stagger: { grid: [12, 12], amount: 0.45 }, ease: "power2.inOut" }, 52.03);
+    tl.to(".grid-cell", { scale: 0, duration: 0.45, stagger: { grid: [12, 12], amount: 0.45 }, ease: "power2.inOut" }, 52.63);
+
+    // Caption engine
+    const captionStage = document.getElementById("caption-stage");
+    if (captionStage && window.WORDS) {
+      let currentLineEl = null, wordSpans = [];
+      window.WORDS.forEach((wordObj, idx) => {
+        const prevWord = idx > 0 ? window.WORDS[idx - 1] : null;
+        const isSentenceEnd = prevWord && (prevWord.t.endsWith(".") || prevWord.t.endsWith(",") || prevWord.t.endsWith("?"));
+        const isLargeGap = prevWord && (wordObj.s - prevWord.e > 0.7);
+
+        if (!currentLineEl || isSentenceEnd || isLargeGap || wordSpans.length >= 8) {
+          currentLineEl = document.createElement("div");
+          currentLineEl.className = "caption-line";
+          currentLineEl.setAttribute("data-layout-allow-overflow", "true");
+          captionStage.appendChild(currentLineEl);
+          wordSpans = [];
+        }
+
+        const span = document.createElement("span");
+        span.className = "cap-word";
+        span.textContent = wordObj.t + " ";
+        span.id = "cap-w-" + idx;
+
+        const emphasisKeywords = ["scam", "trap", "stolen", "steals", "eaten", "alive", "liquidation", "IRS", "penalty", "identical", "forced", "drag", "velocity", "Bloom", "fractional", "VOO", "compounds", "gains", "Y-Combinator", "buybacks", "shell", "compounding", "yield", "losses", "wealth"];
+        const cleanWord = wordObj.t.replace(/[.,'":;?()]/g, "").toLowerCase();
+        span.classList.add(emphasisKeywords.some(k => k.toLowerCase() === cleanWord) ? "e" : "n");
+
+        currentLineEl.appendChild(span);
+        wordSpans.push(span);
+
+        tl.set(span, { className: span.className + " active" }, wordObj.s);
+        const nextWord = idx < window.WORDS.length - 1 ? window.WORDS[idx + 1] : null;
+        tl.set(span, { className: span.className.replace(" active", "") }, nextWord ? nextWord.s : wordObj.e);
+      });
+
+      document.querySelectorAll(".caption-line").forEach(line => {
+        const spans = line.querySelectorAll(".cap-word");
+        if (spans.length === 0) return;
+        const firstWordIdx = parseInt(spans[0].id.replace("cap-w-", ""));
+        const lastWordIdx = parseInt(spans[spans.length - 1].id.replace("cap-w-", ""));
+        tl.set(line, { display: "none", opacity: 0 }, 0);
+        tl.set(line, { display: "flex", opacity: 1 }, window.WORDS[firstWordIdx].s);
+        tl.set(line, { display: "none", opacity: 0 }, window.WORDS[lastWordIdx].e + 0.3);
+      });
+    }
+
+    // Scenic Orchestration
+    tl.set(".grid-cell", { scale: 0 }, 0);
+    tl.set("#jae-presenter-video", { xPercent: -50, yPercent: -50 }, 0);
+    tl.set("#s2-equal-badge", { xPercent: -50, yPercent: -50, scale: 0 }, 0);
+    tl.set("#s1-webcam-ring", { scale: 0.8, opacity: 0 }, 0);
+    tl.set([
+      "#s2-spec-left", "#s2-spec-right", "#s2-spec-tax", "#s2-spec-drag",
+      "#s3-spec-academy", "#s3-spec-taxfree", "#s3-spec-invest", "#s3-spec-secure"
+    ], { scale: 0.8 }, 0);
+
+    // Act 1
+    tl.set("#scene-01", { display: "flex", opacity: 1 }, 0);
+    tl.fromTo("#jae-presenter-video", { scale: 1.0, y: 0, x: 0 }, { scale: 1.05, duration: 3.0, ease: "none" }, 0);
+    tl.from("#s1-eyebrow", { y: -30, opacity: 0, duration: 0.8, ease: "snapIn" }, 0.2);
+    tl.from("#s1-heading", { y: 40, opacity: 0, duration: 0.9, ease: "snapIn" }, 0.4);
+    tl.to("#jae-presenter-video", { left: "80px", top: "80px", width: "240px", height: "240px", borderWidth: "4px", xPercent: 0, yPercent: 0, borderRadius: "50%", duration: 1.0, ease: "springSettle" }, 3.0);
+    tl.to("#s1-webcam-ring", { display: "block", scale: 1.0, opacity: 1, duration: 1.0, ease: "springSettle" }, 3.0);
+    tl.to("#s1-eyebrow", { y: -30, opacity: 0, duration: 0.8, ease: "snapIn" }, 3.0);
+    tl.to("#s1-heading", { y: -80, scale: 0.8, duration: 0.8, ease: "snapIn" }, 3.0);
+    tl.from("#s1-card-left", { x: -600, opacity: 0, duration: 0.8, ease: "springSettle" }, 4.2);
+    tl.from("#s1-card-right", { x: 600, opacity: 0, duration: 0.8, ease: "springSettle" }, 4.4);
+    tl.to("#scene-01", { opacity: 0, duration: 0.5 }, 14.13);
+    tl.set("#scene-01", { display: "none", opacity: 0 }, 14.63);
+
+    // Act 2
+    tl.set("#scene-02", { display: "flex", opacity: 1 }, 14.63);
+    tl.to("#s2-watermark", { opacity: 0.5, scale: 1, duration: 2.0, ease: "power2.out" }, 15.0);
+    tl.to("#s2-watermark", { yPercent: 12, duration: 37.0, ease: "none" }, 15.0);
+    tl.from("#s2-iphone", { y: 1920, scale: 0.8, duration: 0.9, ease: "springSettle" }, 15.0);
+    
+    // Float side specs in Act 2 to fill empty space
+    tl.to("#s2-spec-left", { display: "flex", opacity: 1, scale: 1.0, x: 20, duration: 0.8, ease: "springSettle" }, 15.8);
+    tl.to("#s2-spec-right", { display: "flex", opacity: 1, scale: 1.0, x: -20, duration: 0.8, ease: "springSettle" }, 16.2);
+
+    const chartStroke = document.getElementById("s2-chart-stroke");
+    if (chartStroke) {
+      const length = chartStroke.getTotalLength ? chartStroke.getTotalLength() : 1500;
+      tl.set("#s2-chart-stroke", { strokeDasharray: length, strokeDashoffset: length }, 15.0);
+      tl.to("#s2-chart-stroke", { strokeDashoffset: 0, duration: 1.8, ease: "linear" }, 16.5);
+    }
+    tl.to("#s2-dotted-alert", { opacity: 1, scale: 1, duration: 0.6, ease: "springSettle" }, 18.5);
+    // Pulse warning border
+    tl.set("#s2-pulse-border", { className: "alert-pulse-border active" }, 18.5);
+
+    // Act 2 Transition 2.1 (Exit iPhone screen)
+    tl.to("#s2-iphone", { y: 1920, scale: 0.8, opacity: 0, duration: 0.7, ease: "power2.in" }, 22.0);
+    tl.to(["#s2-spec-left", "#s2-spec-right"], { opacity: 0, scale: 0.8, duration: 0.5 }, 21.5);
+    tl.set("#s2-pulse-border", { className: "alert-pulse-border" }, 22.0);
+    
+    // Act 2 Equation Card (22.8s)
+    tl.set("#s2-equation-card", { display: "block" }, 22.8);
+    tl.from("#s2-equation-card", { y: 200, opacity: 0, duration: 0.8, ease: "springSettle" }, 22.8);
+    
+    // AE Creative Factor: Camera Shake / Screen Slam when Stamp Hits
+    tl.set(".approved-stamp", { scale: 1.8, opacity: 0 }, 0);
+    tl.to(".approved-stamp", { scale: 1.0, opacity: 1, duration: 0.25, ease: "power2.in" }, 25.5);
+    tl.set("#scene-02", { className: "scene camera-shake-active" }, 25.5);
+    tl.set("#scene-02", { className: "scene" }, 25.75); // Shake for 250ms
+    
+    // Exit Equation Card
+    tl.to("#s2-equation-card", { y: -200, opacity: 0, duration: 0.6, ease: "power2.in" }, 30.5);
+    
+    // Act 2 IRS Tax Card (31.0s)
+    tl.set("#s2-tax-card", { display: "block" }, 31.0);
+    tl.from("#s2-tax-card", { y: 200, opacity: 0, duration: 0.8, ease: "springSettle" }, 31.0);
+    tl.to("#s2-tax-progress", { width: "100%", duration: 1.8, ease: "power1.inOut" }, 32.0);
+    
+    // Float Tax/Drag spec labels
+    tl.to("#s2-spec-tax", { display: "flex", opacity: 1, scale: 1.0, x: 20, duration: 0.8, ease: "springSettle" }, 31.2);
+    tl.to("#s2-spec-drag", { display: "flex", opacity: 1, scale: 1.0, x: -20, duration: 0.8, ease: "springSettle" }, 31.6);
+    tl.set("#s2-pulse-border", { className: "alert-pulse-border active" }, 31.0);
+
+    // Exit IRS Tax Card
+    tl.to("#s2-tax-card", { y: -200, opacity: 0, duration: 0.6, ease: "power2.in" }, 36.0);
+    tl.to(["#s2-spec-tax", "#s2-spec-drag"], { opacity: 0, scale: 0.8, duration: 0.5 }, 35.5);
+    tl.set("#s2-pulse-border", { className: "alert-pulse-border" }, 36.0);
+
+    // Act 2 Comparison Split Grid (36.5s)
+    tl.set("#s2-comparison-split", { display: "block" }, 36.5);
+    tl.from("#s2-comparison-split .split-grid", { scale: 0.9, opacity: 0, duration: 0.8, ease: "springSettle" }, 36.5);
+    
+    // Re-float standard specs to fill margins
+    tl.to("#s2-spec-left", { display: "flex", opacity: 1, scale: 1.0, x: 20, duration: 0.8, ease: "springSettle" }, 37.0);
+    tl.to("#s2-spec-right", { display: "flex", opacity: 1, scale: 1.0, x: -20, duration: 0.8, ease: "springSettle" }, 37.4);
+
+    tl.to("#s2-equal-badge", { scale: 1, duration: 0.6, ease: "springSettle" }, 37.8);
+    tl.to("#s2-equal-label", { opacity: 1, duration: 0.5 }, 38.2);
+    
+    // Exit Scene 2
+    tl.to("#scene-02", { opacity: 0, duration: 0.5 }, 52.03);
+    tl.set("#scene-02", { display: "none", opacity: 0 }, 52.53);
+
+    // Act 3
+    tl.to("#jae-presenter-video", { opacity: 0, duration: 0.5 }, 52.53);
+    tl.set("#scene-03", { display: "flex", opacity: 1 }, 52.53);
+    tl.to("#s3-watermark", { opacity: 0.4, scale: 1, duration: 2.0, ease: "power2.out" }, 52.8);
+    tl.to("#s3-watermark", { yPercent: 12, duration: 44.0, ease: "none" }, 52.8);
+
+    // Academy Screen (52.8s)
+    tl.from("#s3-iphone-academy", { y: 1920, scale: 0.8, duration: 0.9, ease: "springSettle" }, 52.8);
+    tl.from("#s3-badge-passed", { scale: 0, opacity: 0, duration: 0.6, ease: "springSettle" }, 54.0);
+    tl.to("#s3-spec-academy", { display: "flex", opacity: 1, scale: 1.0, x: 20, duration: 0.8, ease: "springSettle" }, 53.2);
+
+    // Exit Academy Screen
+    tl.to("#s3-iphone-academy", { y: 1920, scale: 0.8, opacity: 0, duration: 0.7, ease: "power2.in" }, 59.8);
+    tl.to("#s3-spec-academy", { opacity: 0, scale: 0.8, duration: 0.5 }, 59.3);
+
+    // Fractional Share Buying Screen (60.5s)
+    tl.set("#s3-iphone-fractional", { display: "flex" }, 60.5);
+    tl.from("#s3-iphone-fractional", { y: 1920, scale: 0.8, duration: 0.9, ease: "springSettle" }, 60.5);
+    tl.to("#s3-iphone-fractional #s3-dotted-confirm", { opacity: 1, scale: 1, duration: 0.6, ease: "springSettle" }, 61.8);
+    
+    // Float Fractional specs
+    tl.to("#s3-spec-taxfree", { display: "flex", opacity: 1, scale: 1.0, x: -20, duration: 0.8, ease: "springSettle" }, 60.8);
+    tl.to("#s3-spec-invest", { display: "flex", opacity: 1, scale: 1.0, x: 20, duration: 0.8, ease: "springSettle" }, 61.2);
+
+    // Exit Fractional Screen
+    tl.to("#s3-iphone-fractional", { y: 1920, scale: 0.8, opacity: 0, duration: 0.7, ease: "power2.in" }, 71.3);
+    tl.to(["#s3-spec-taxfree", "#s3-spec-invest"], { opacity: 0, scale: 0.8, duration: 0.5 }, 70.8);
+
+    // Sparkline Graph Screen (72.0s)
+    tl.set("#s3-iphone-sparkline", { display: "flex" }, 72.0);
+    tl.from("#s3-iphone-sparkline", { y: 1920, scale: 0.8, duration: 0.9, ease: "springSettle" }, 72.0);
+    tl.to("#s3-spec-taxfree", { display: "flex", opacity: 1, scale: 1.0, x: -20, duration: 0.8, ease: "springSettle" }, 72.5);
+
+    // Exit Sparkline Screen
+    tl.to("#s3-iphone-sparkline", { y: 1920, scale: 0.8, opacity: 0, duration: 0.7, ease: "power2.in" }, 80.3);
+    tl.to("#s3-spec-taxfree", { opacity: 0, scale: 0.8, duration: 0.5 }, 79.8);
+
+    // Custodial Lock Screen (81.0s)
+    tl.set("#s3-iphone-custodial", { display: "flex" }, 81.0);
+    tl.from("#s3-iphone-custodial", { y: 1920, scale: 0.8, duration: 0.9, ease: "springSettle" }, 81.0);
+    tl.to("#s3-spec-secure", { display: "flex", opacity: 1, scale: 1.0, x: -20, duration: 0.8, ease: "springSettle" }, 81.5);
+
+    // Exit Custodial Screen
+    tl.to("#s3-iphone-custodial", { y: 1920, scale: 0.8, opacity: 0, duration: 0.7, ease: "power2.in" }, 87.3);
+    tl.to("#s3-spec-secure", { opacity: 0, scale: 0.8, duration: 0.5 }, 86.8);
+
+    // Final CTA Card (88.0s)
+    tl.set("#s3-final-cta", { display: "block" }, 88.0);
+    tl.from("#s3-final-cta", { y: 200, opacity: 0, duration: 0.8, ease: "springSettle" }, 88.0);
+    tl.to("#s3-watermark", { opacity: 0, duration: 0.5 }, 88.0);
+    
+    tl.to("#root", { opacity: 0, duration: 0.8 }, 96.5);
+  </script>
+</body>
+</html>

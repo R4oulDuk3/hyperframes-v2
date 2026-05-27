@@ -1,0 +1,18 @@
+{
+  "source": "_source/sheets/a5-ghost.png",
+  "frame": [
+    1152,
+    2048
+  ],
+  "elements": [
+    {
+      "file": "a5-ghost_01.png",
+      "x": 110,
+      "y": 345,
+      "w": 934,
+      "h": 1301,
+      "cx": 576,
+      "cy": 995
+    }
+  ]
+}

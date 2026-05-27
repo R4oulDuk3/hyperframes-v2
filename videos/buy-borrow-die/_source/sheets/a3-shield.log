@@ -1,0 +1,9 @@
+Local file detected: _source/tiktok/reference-frames/20250912_7549031442404117778_01.jpg. Uploading to fal CDN...
+  Uploaded successfully -> https://v3b.fal.media/files/b/0a9bedeb/7Q9aMpv-5Qm7pzQFJR4fp_20250912_7549031442404117778_01.jpg
+Submitting image editing task to openai/gpt-image-2/edit...
+Prompt: "Hand-drawn doodle cartoon. The MONKEY image is a STYLE REFERENCE ONLY: copy its crude rough wobbly uneven hand-drawn black outlines and flat childlike coloring (NOT clean or smooth); do NOT draw any monkey, ape, or animal. ENTIRE background one solid uniform bright CYAN (#00FFFF), NOT white. Single scene, the element(s) centered with clear cyan space around them. A sturdy protective shield (round/kite shape) with bold hand-written text across it reading "NOT SOLD = NOT TAXED". Object only, no people."
+
+[32mSuccess![0m Generated image URL: https://v3b.fal.media/files/b/0a9bedec/IRFKWRn_89zQFjd2t-jXx_s9mXdfHM.png
+Downloading output to: _source/sheets/a3-shield.png...
+[32mSaved successfully -> _source/sheets/a3-shield.png[0m
+

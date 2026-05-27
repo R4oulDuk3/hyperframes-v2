@@ -498,11 +498,18 @@
       will-change: transform, opacity;
     }
 
-[data-composition-id="act1-hook"] #cut-5 .c5-b1 { width: 500px; height: 500px; left: -100px; top: 400px;  background: #f0c14b; opacity: 0.48; }
+[data-composition-id="act1-hook"] #cut-5 .c5-b1 { width: 500px; height: 500px; left: -100px; top: 400px;  background: #f0c14b; opacity: 0.42; }
 
-[data-composition-id="act1-hook"] #cut-5 .c5-b2 { width: 450px; height: 450px; right: -80px; top: 800px; background: #C8261E; opacity: 0.42; }
+[data-composition-id="act1-hook"] #cut-5 .c5-b2 { width: 450px; height: 450px; right: -80px; top: 800px; background: #00e676; opacity: 0.32; }
 
-[data-composition-id="act1-hook"] #cut-5 .c5-b3 { width: 400px; height: 400px; left: 300px;  top: 1100px; background: #1658FF; opacity: 0.45; }
+[data-composition-id="act1-hook"] #cut-5 .c5-b3 { width: 400px; height: 400px; left: 300px;  top: 1100px; background: #4f8ef7; opacity: 0.45; }
+
+/* Mesh-depth field: glowing brand-blue core fading to a deep navy vignette so the
+       glass card sits in depth instead of floating on a flat blue fill. */
+    [data-composition-id="act1-hook"] #cut-5 {
+      background:
+        radial-gradient(ellipse 90% 62% at 50% 40%, #2f6bff 0%, #1658FF 44%, #0c3a9e 100%) !important;
+    }
 
 [data-composition-id="act1-hook"] #c5-chip {
       position: absolute;
@@ -603,15 +610,15 @@
       font-family: "Inter", sans-serif;
       font-weight: 700;
       font-size: 24px;
-      color: #ff453a;
-      background: rgba(255, 69, 58, 0.15);
-      border: 1.5px solid rgba(255, 69, 58, 0.35);
+      color: #00e676;
+      background: rgba(0, 230, 118, 0.15);
+      border: 1.5px solid rgba(0, 230, 118, 0.4);
       padding: 6px 18px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
       align-self: center;
-      box-shadow: 0 4px 15px rgba(255, 69, 58, 0.1);
+      box-shadow: 0 4px 15px rgba(0, 230, 118, 0.12);
     }
 
 [data-composition-id="act1-hook"] #cut-5 .price-growth .arrow {
@@ -1425,8 +1432,8 @@
             <svg class="saas-svg" viewBox="0 0 740 250">
               <defs>
                 <lineargradient id="saasGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#ff453a" stop-opacity="0.25" />
-                  <stop offset="100%" stop-color="#ff453a" stop-opacity="0.0" />
+                  <stop offset="0%" stop-color="#00e676" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#00e676" stop-opacity="0.0" />
                 </lineargradient>
               </defs>
               <!-- Gridlines -->
@@ -1439,11 +1446,11 @@
               <path d="M 20 230 L 100 210 L 180 240 L 260 150 L 340 195 L 420 110 L 500 140 L 580 75 L 660 95 L 740 30 L 740 250 L 20 250 Z" fill="url(#saasGrad)" />
               
               <!-- Chart Line Path -->
-              <path id="c5-saas-spark" d="M 20 230 L 100 210 L 180 240 L 260 150 L 340 195 L 420 110 L 500 140 L 580 75 L 660 95 L 740 30" fill="none" stroke="#ff453a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
-              
+              <path id="c5-saas-spark" d="M 20 230 L 100 210 L 180 240 L 260 150 L 340 195 L 420 110 L 500 140 L 580 75 L 660 95 L 740 30" fill="none" stroke="#00e676" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+
               <!-- End Dots -->
-              <circle id="c5-saas-dot" cx="740" cy="30" r="8" fill="#ff453a" opacity="0" />
-              <circle id="c5-saas-dot-glow" cx="740" cy="30" r="18" fill="#ff453a" opacity="0" />
+              <circle id="c5-saas-dot" cx="740" cy="30" r="8" fill="#00e676" opacity="0" />
+              <circle id="c5-saas-dot-glow" cx="740" cy="30" r="18" fill="#00e676" opacity="0" />
             </svg>
             <div class="axis-labels">
               <span>JAN</span>

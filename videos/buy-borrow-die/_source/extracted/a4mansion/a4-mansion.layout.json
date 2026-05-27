@@ -1,0 +1,18 @@
+{
+  "source": "_source/sheets/a4-mansion.png",
+  "frame": [
+    1152,
+    2048
+  ],
+  "elements": [
+    {
+      "file": "a4-mansion_01.png",
+      "x": 44,
+      "y": 631,
+      "w": 1108,
+      "h": 728,
+      "cx": 597,
+      "cy": 994
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Local file detected: assets/layers/b3-you.png. Uploading to fal CDN...
+  Uploaded successfully -> https://v3b.fal.media/files/b/0a9bed14/rSa5mG3sUuxgnS-z8rtTF_b3-you.png
+Submitting image editing task to openai/gpt-image-2/edit...
+Prompt: "Hand-drawn doodle cartoon, thick black outlines, flat solid fills, simple dot eyes. A worried average young man in a grey t-shirt and blue jeans, standing, anxious face. Plain solid white background, single subject centered. No animals."
+
+[32mSuccess![0m Generated image URL: https://v3b.fal.media/files/b/0a9bed15/cMmFpifjf2PKGXLKRECsd_ty05Vrbq.png
+Downloading output to: _source/style-test/you-A-clean.png...
+[32mSaved successfully -> _source/style-test/you-A-clean.png[0m
+

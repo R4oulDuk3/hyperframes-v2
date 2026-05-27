@@ -1,0 +1,18 @@
+{
+  "source": "_source/sheets/a3-shield.png",
+  "frame": [
+    1152,
+    2048
+  ],
+  "elements": [
+    {
+      "file": "a3-shield_01.png",
+      "x": 128,
+      "y": 478,
+      "w": 895,
+      "h": 1067,
+      "cx": 575,
+      "cy": 1011
+    }
+  ]
+}

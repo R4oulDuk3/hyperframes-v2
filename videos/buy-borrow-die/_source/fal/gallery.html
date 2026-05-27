@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buy · Borrow · Die — Character & Asset Sheet</title>
+<style>
+  :root {
+    --ink: #111;
+    --bg: #f4f1ea;
+    --card: #ffffff;
+    --accent: #ffd23f;
+    --green: #2e7d32;
+    --line: #111;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding: 48px 32px 80px;
+  }
+  header {
+    max-width: 1100px;
+    margin: 0 auto 40px;
+    border-bottom: 4px solid var(--line);
+    padding-bottom: 24px;
+  }
+  h1 {
+    font-size: 48px;
+    margin: 0 0 8px;
+    letter-spacing: -1px;
+  }
+  h1 span { background: var(--accent); padding: 0 8px; }
+  .sub { font-size: 18px; color: #555; margin: 0; }
+  .meta {
+    margin-top: 16px; font-size: 14px; color: #666;
+    display: flex; gap: 24px; flex-wrap: wrap;
+  }
+  .meta b { color: var(--ink); }
+
+  section { max-width: 1100px; margin: 0 auto 56px; }
+  h2 {
+    font-size: 26px; margin: 0 0 6px;
+    display: inline-block; border-bottom: 3px solid var(--accent); padding-bottom: 4px;
+  }
+  .section-note { color: #666; font-size: 15px; margin: 6px 0 24px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 24px;
+  }
+  .item {
+    background: var(--card);
+    border: 3px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 6px 6px 0 rgba(0,0,0,0.12);
+    transition: transform .12s ease;
+  }
+  .item:hover { transform: translate(-2px,-2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.18); }
+  .thumb {
+    aspect-ratio: 1 / 1;
+    background:
+      repeating-conic-gradient(#eee 0% 25%, #fafafa 0% 50%) 50% / 24px 24px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: contain; }
+  .thumb.pending {
+    color: #aaa; font-size: 14px; font-style: italic;
+    background: #f0eee8;
+  }
+  .label { padding: 12px 14px; border-top: 3px solid var(--line); }
+  .label .name { font-weight: bold; font-size: 16px; }
+  .label .role { font-size: 13px; color: #666; margin-top: 2px; }
+
+  .style-strip {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;
+  }
+  .swatch { width: 64px; height: 64px; border: 3px solid var(--line); border-radius: 8px; position: relative; }
+  .swatch span {
+    position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%);
+    font-size: 11px; white-space: nowrap; color: #555;
+  }
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 16px; }
+  .rules ul { margin: 8px 0 0; padding-left: 20px; line-height: 1.7; }
+  .rules .do { border-left: 4px solid var(--green); padding-left: 16px; }
+  .rules .dont { border-left: 4px solid #c62828; padding-left: 16px; }
+  .rules h3 { margin: 0; font-size: 17px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span>Buy · Borrow · Die</span></h1>
+  <p class="sub">Character &amp; Asset Reference Sheet — generated style pack for the stocks-explainer series</p>
+  <div class="meta">
+    <div><b>Style:</b> hand-drawn doodle (Monkey-Economics lineage, humans only)</div>
+    <div><b>Format:</b> 1080×1920 vertical</div>
+    <div><b>Engine:</b> fal · gpt-image-2/edit</div>
+  </div>
+</header>
+
+<section>
+  <h2>Style DNA</h2>
+  <p class="section-note">Thick wobbly black outlines · flat solid fills · no shading/gradients · white backgrounds · crude childlike proportions. <b>No monkeys / animals — human characters only.</b></p>
+  <div class="style-strip">
+    <div class="swatch" style="background:#f4f1ea"><span>paper #f4f1ea</span></div>
+    <div class="swatch" style="background:#111"><span>ink #111</span></div>
+    <div class="swatch" style="background:#ffd23f"><span>banana #ffd23f</span></div>
+    <div class="swatch" style="background:#2e7d32"><span>money #2e7d32</span></div>
+    <div class="swatch" style="background:#c62828"><span>tax red #c62828</span></div>
+    <div class="swatch" style="background:#1f3a93"><span>suit blue #1f3a93</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Cast</h2>
+  <p class="section-note">Reusable character archetypes. Each will get a pose set (neutral / happy / shocked / presenting) in later passes.</p>
+  <div class="grid" id="cast"></div>
+</section>
+
+<section>
+  <h2>Prop &amp; Object Kit</h2>
+  <p class="section-note">Recurring visual nouns the metaphors are built from — dropped into scenes and animated as flat layers.</p>
+  <div class="grid" id="props"></div>
+</section>
+
+<section>
+  <h2>Style Rules</h2>
+  <div class="rules">
+    <div class="do">
+      <h3>✓ Do</h3>
+      <ul>
+        <li>Thick uneven black outline on everything</li>
+        <li>Flat single-color fills</li>
+        <li>White / paper background, lots of negative space</li>
+        <li>Big hand-drawn marker text for numbers</li>
+        <li>Keep characters simple &amp; readable at thumbnail size</li>
+      </ul>
+    </div>
+    <div class="dont">
+      <h3>✗ Don't</h3>
+      <ul>
+        <li>No monkeys, apes, or any animals</li>
+        <li>No gradients, soft shadows, or 3D shading</li>
+        <li>No photorealism — caricatures stay obvious parody</li>
+        <li>No clutter — one focal subject per asset</li>
+        <li>No thin/clean vector lines</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  const cast = [
+    { file: 'cast/char-investor.png',    name: 'The Investor',   role: '"You" — the average retail guy' },
+    { file: 'cast/char-billionaire.png', name: 'The Billionaire', role: 'Smug CEO caricature (never sells)' },
+    { file: 'cast/char-banker.png',      name: 'The Banker',     role: 'Hands out the loan' },
+    { file: 'cast/char-taxman.png',      name: 'The Taxman',     role: 'Always goes home empty' },
+  ];
+  const props = [
+    { file: 'cast/prop-stockpile.png', name: 'Stock Pile',     role: 'Appreciating assets' },
+    { file: 'cast/prop-cash.png',      name: 'Cash & Coins',   role: 'Money / income' },
+    { file: 'cast/prop-briefcase.png', name: 'Loan Briefcase', role: 'Tax-free borrowed cash' },
+    { file: 'cast/prop-chart-up.png',  name: 'Chart Up',       role: 'Gains over time' },
+    { file: 'cast/prop-tax-stamp.png', name: 'TAX / $0 Stamp', role: 'The punchline overlay' },
+    { file: 'cast/prop-mansion.png',   name: 'Mansion + Yacht',role: 'Spending the loan' },
+  ];
+
+  function render(targetId, items) {
+    const el = document.getElementById(targetId);
+    el.innerHTML = items.map(it => `
+      <div class="item">
+        <div class="thumb" data-src="${it.file}">
+          <img src="${it.file}" alt="${it.name}"
+               onerror="this.parentElement.classList.add('pending');this.remove();this.parentElement.textContent='rendering…';">
+        </div>
+        <div class="label">
+          <div class="name">${it.name}</div>
+          <div class="role">${it.role}</div>
+        </div>
+      </div>`).join('');
+  }
+  render('cast', cast);
+  render('props', props);
+</script>
+</body>
+</html>

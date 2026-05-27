@@ -1,0 +1,27 @@
+{
+  "source": "assets/fal/storyboard/cyan/beat3.png",
+  "frame": [
+    1152,
+    2048
+  ],
+  "elements": [
+    {
+      "file": "beat3_01.png",
+      "x": 245,
+      "y": 66,
+      "w": 677,
+      "h": 645,
+      "cx": 583,
+      "cy": 388
+    },
+    {
+      "file": "beat3_02.png",
+      "x": 318,
+      "y": 1028,
+      "w": 491,
+      "h": 982,
+      "cx": 563,
+      "cy": 1518
+    }
+  ]
+}

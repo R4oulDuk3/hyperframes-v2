@@ -1,0 +1,18 @@
+{
+  "source": "_source/sheets/act2-p1.png",
+  "frame": [
+    576,
+    1024
+  ],
+  "elements": [
+    {
+      "file": "act2-p1_01.png",
+      "x": 74,
+      "y": 167,
+      "w": 502,
+      "h": 705,
+      "cx": 324,
+      "cy": 519
+    }
+  ]
+}

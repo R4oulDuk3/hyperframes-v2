@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastScanned": 1779727470726,
+  "lastScanned": 1779917823085,
   "projectRoot": "C:\\Users\\User\\git\\bloom-hyperframes-v2",
   "techStack": {
     "languages": [
@@ -36,7 +36,8 @@
     "isMonorepo": false,
     "workspaces": [],
     "mainDirectories": [
-      "assets"
+      "assets",
+      "scripts"
     ],
     "gitBranches": null
   },
@@ -45,52 +46,134 @@
     "assets": {
       "path": "assets",
       "purpose": "Static assets",
-      "fileCount": 30,
-      "lastAccessed": 1779727470693,
-      "keyFiles": [
-        "AAPL.png",
-        "ai-bubble-tablets.png",
-        "ai-bubble-thumb.jpg",
-        "amd-mascot-cyan.png",
-        "AMD.svg"
-      ]
+      "fileCount": 0,
+      "lastAccessed": 1779917823041,
+      "keyFiles": []
     },
-    "compositions": {
-      "path": "compositions",
+    "flow-field": {
+      "path": "flow-field",
       "purpose": null,
-      "fileCount": 2,
-      "lastAccessed": 1779727470693,
+      "fileCount": 6,
+      "lastAccessed": 1779917823042,
       "keyFiles": [
-        "app-showcase.html",
-        "vfx-iphone-device.html"
+        "AGENTS.md",
+        "CLAUDE.md",
+        "hyperframes.json",
+        "index.html",
+        "meta.json"
       ]
     },
-    "models": {
-      "path": "models",
-      "purpose": "Data models",
+    "motion-canvas-amd": {
+      "path": "motion-canvas-amd",
+      "purpose": null,
       "fileCount": 4,
-      "lastAccessed": 1779727470700,
+      "lastAccessed": 1779917823042,
       "keyFiles": [
-        "hyperframes-desktop.png",
-        "hyperframes-mobile.png",
-        "iphone.glb",
-        "macbook.glb"
+        "package-lock.json",
+        "package.json",
+        "tsconfig.json",
+        "vite.config.ts"
+      ]
+    },
+    "reference": {
+      "path": "reference",
+      "purpose": null,
+      "fileCount": 0,
+      "lastAccessed": 1779917823052,
+      "keyFiles": []
+    },
+    "renders": {
+      "path": "renders",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1779917823053,
+      "keyFiles": [
+        "bloom-hyperframes-v2_2026-05-27_20-23-51.meta.json"
+      ]
+    },
+    "scripts": {
+      "path": "scripts",
+      "purpose": "Build/utility scripts",
+      "fileCount": 4,
+      "lastAccessed": 1779917823053,
+      "keyFiles": [
+        "bloom-dividend.json",
+        "build-catalog-index.mjs",
+        "build-catalog-mirror.mjs",
+        "saas-trap.json"
       ]
     },
     "skills": {
       "path": "skills",
       "purpose": null,
       "fileCount": 0,
-      "lastAccessed": 1779727470701,
+      "lastAccessed": 1779917823053,
       "keyFiles": []
+    },
+    "sound-effects": {
+      "path": "sound-effects",
+      "purpose": null,
+      "fileCount": 108,
+      "lastAccessed": 1779917823054,
+      "keyFiles": [
+        "0c71821d00731db40d675dd2c90b167a570b6969.wav",
+        "0c9912a39335e24430d1e35b98e33eca554da7ae.wav",
+        "0cf8cbebbf300d6db3da779a6fc09103d2dc2e89.wav",
+        "11L-Video_game_power-up-1745488464125.mp3",
+        "65e831585e46d38b8fba1b96c86fa0812eb7bcb7 (2).wav"
+      ]
+    },
+    "videos": {
+      "path": "videos",
+      "purpose": null,
+      "fileCount": 0,
+      "lastAccessed": 1779917823054,
+      "keyFiles": []
+    },
+    "motion-canvas-amd\\dist": {
+      "path": "motion-canvas-amd\\dist",
+      "purpose": "Distribution/build output",
+      "fileCount": 0,
+      "lastAccessed": 1779917823056,
+      "keyFiles": []
+    },
+    "motion-canvas-amd\\node_modules": {
+      "path": "motion-canvas-amd\\node_modules",
+      "purpose": "Dependencies",
+      "fileCount": 1,
+      "lastAccessed": 1779917823056,
+      "keyFiles": []
+    },
+    "motion-canvas-amd\\src": {
+      "path": "motion-canvas-amd\\src",
+      "purpose": "Source code",
+      "fileCount": 4,
+      "lastAccessed": 1779917823057,
+      "keyFiles": [
+        "project.meta",
+        "project.ts",
+        "theme.ts"
+      ]
     }
   },
   "hotPaths": [
     {
+      "path": "videos\\amd-vs-nvidia\\compositions\\act1-hook.html",
+      "accessCount": 40,
+      "lastAccessed": 1779811723195,
+      "type": "file"
+    },
+    {
       "path": "videos\\amd-vs-nvidia\\index.html",
-      "accessCount": 20,
-      "lastAccessed": 1779733636561,
+      "accessCount": 32,
+      "lastAccessed": 1779811687407,
       "type": "directory"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\compositions\\act3-shift.html",
+      "accessCount": 21,
+      "lastAccessed": 1779745757663,
+      "type": "file"
     },
     {
       "path": "CLAUDE.md",
@@ -120,6 +203,30 @@
       "path": "videos\\amd-vs-nvidia\\scripts\\assemble-act3.mjs",
       "accessCount": 2,
       "lastAccessed": 1779732286474,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\compositions\\act2-checklist.html",
+      "accessCount": 2,
+      "lastAccessed": 1779736211205,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\snapshots\\frame-00-at-23.6s.png",
+      "accessCount": 2,
+      "lastAccessed": 1779743911454,
+      "type": "file"
+    },
+    {
+      "path": "videos/amd-vs-nvidia/compositions/act3-shift.html",
+      "accessCount": 2,
+      "lastAccessed": 1779745635798,
+      "type": "directory"
+    },
+    {
+      "path": "flow-field\\index.html",
+      "accessCount": 2,
+      "lastAccessed": 1779818539739,
       "type": "file"
     },
     {
@@ -180,6 +287,174 @@
       "path": "videos\\amd-vs-nvidia\\scripts\\rewrite-index-act1.mjs",
       "accessCount": 1,
       "lastAccessed": 1779733786740,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\scripts\\move-sfx-to-root.mjs",
+      "accessCount": 1,
+      "lastAccessed": 1779741100405,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\snapshots\\frame-01-at-23.6s.png",
+      "accessCount": 1,
+      "lastAccessed": 1779743685806,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\scripts\\scale-bloomie-screen.mjs",
+      "accessCount": 1,
+      "lastAccessed": 1779743784519,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\assets\\AAPL.png",
+      "accessCount": 1,
+      "lastAccessed": 1779743828530,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\assets\\AMZN.png",
+      "accessCount": 1,
+      "lastAccessed": 1779743848552,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\snapshots\\frame-00-at-18.9s.png",
+      "accessCount": 1,
+      "lastAccessed": 1779744047776,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\snapshots\\frame-00-at-64.0s.png",
+      "accessCount": 1,
+      "lastAccessed": 1779744339126,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\snapshots\\frame-00-at-46.5s.png",
+      "accessCount": 1,
+      "lastAccessed": 1779744885753,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\snapshots\\frame-00-at-42.5s.png",
+      "accessCount": 1,
+      "lastAccessed": 1779744967122,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\snapshots\\frame-01-at-51.0s.png",
+      "accessCount": 1,
+      "lastAccessed": 1779744974814,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\snapshots\\frame-02-at-54.6s.png",
+      "accessCount": 1,
+      "lastAccessed": 1779744986324,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\.thumbnails\\v4_v3_jpeg_compositions_act1-hook.html_1080x1920_1779743211984_12.10.jpg",
+      "accessCount": 1,
+      "lastAccessed": 1779745444373,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\.thumbnails\\v4_v3_jpeg_compositions_act3-shift.html_1080x1920_1779732775661_4.61__cut-1_0.jpg",
+      "accessCount": 1,
+      "lastAccessed": 1779745445197,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\.thumbnails\\v4_v3_jpeg_compositions_act3-shift.html_1080x1920_1779732775661_38.40__cut-5_0.jpg",
+      "accessCount": 1,
+      "lastAccessed": 1779745446056,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\.thumbnails\\v4_v3_jpeg_compositions_act2-checklist.html_1080x1920_1779741104477_6.25.jpg",
+      "accessCount": 1,
+      "lastAccessed": 1779745446745,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\.thumbnails\\v4_v3_jpeg_compositions_act3-shift.html_1080x1920_1779732775661_6.22__cut-2_0.jpg",
+      "accessCount": 1,
+      "lastAccessed": 1779745455657,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\.thumbnails\\v4_v3_jpeg_compositions_act3-shift.html_1080x1920_1779732775661_16.91__cut-9_0.jpg",
+      "accessCount": 1,
+      "lastAccessed": 1779745456508,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\.thumbnails\\v4_v3_jpeg_compositions_act3-shift.html_1080x1920_1779732775661_13.58__cut-6_0.jpg",
+      "accessCount": 1,
+      "lastAccessed": 1779745457298,
+      "type": "file"
+    },
+    {
+      "path": "videos/amd-vs-nvidia/compositions/act1-hook.html",
+      "accessCount": 1,
+      "lastAccessed": 1779745612680,
+      "type": "directory"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\snapshots\\frame-00-at-11.9s.png",
+      "accessCount": 1,
+      "lastAccessed": 1779746185325,
+      "type": "file"
+    },
+    {
+      "path": "videos\\amd-vs-nvidia\\snapshots\\frame-01-at-42.0s.png",
+      "accessCount": 1,
+      "lastAccessed": 1779746185627,
+      "type": "file"
+    },
+    {
+      "path": "flow-field\\snapshots\\render-verify-4.5s.png",
+      "accessCount": 1,
+      "lastAccessed": 1779818903927,
+      "type": "file"
+    },
+    {
+      "path": "motion-canvas-amd\\package.json",
+      "accessCount": 1,
+      "lastAccessed": 1779823231235,
+      "type": "file"
+    },
+    {
+      "path": "motion-canvas-amd\\vite.config.ts",
+      "accessCount": 1,
+      "lastAccessed": 1779823238312,
+      "type": "file"
+    },
+    {
+      "path": "motion-canvas-amd\\tsconfig.json",
+      "accessCount": 1,
+      "lastAccessed": 1779823242623,
+      "type": "file"
+    },
+    {
+      "path": "motion-canvas-amd\\src\\project.meta",
+      "accessCount": 1,
+      "lastAccessed": 1779823248491,
+      "type": "file"
+    },
+    {
+      "path": "motion-canvas-amd\\src\\theme.ts",
+      "accessCount": 1,
+      "lastAccessed": 1779823264914,
+      "type": "file"
+    },
+    {
+      "path": "motion-canvas-amd\\src\\project.ts",
+      "accessCount": 1,
+      "lastAccessed": 1779823269638,
       "type": "file"
     }
   ],

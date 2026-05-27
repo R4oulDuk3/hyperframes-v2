@@ -1,0 +1,9 @@
+Local file detected: _source/tiktok/reference-frames/20250912_7549031442404117778_01.jpg. Uploading to fal CDN...
+  Uploaded successfully -> https://v3b.fal.media/files/b/0a9bedeb/gExrjzBN_DoBxdoGB4KzI_20250912_7549031442404117778_01.jpg
+Submitting image editing task to openai/gpt-image-2/edit...
+Prompt: "Hand-drawn doodle cartoon. The MONKEY image is a STYLE REFERENCE ONLY: copy its crude rough wobbly uneven hand-drawn black outlines and flat childlike coloring (NOT clean or smooth); do NOT draw any monkey, ape, or animal. ENTIRE background one solid uniform bright CYAN (#00FFFF), NOT white. Single scene, the element(s) centered with clear cyan space around them. A sparkly glowing magic label reading "BASIS RESET = $0" with little sparkle stars around it, and one small simple cartoon moth flying nearby. Label/objects only, no people."
+
+[32mSuccess![0m Generated image URL: https://v3b.fal.media/files/b/0a9bedec/bR2nkRlJKOi0iEd27hFIC_YBpwM0lG.png
+Downloading output to: _source/sheets/a5-reset.png...
+[32mSaved successfully -> _source/sheets/a5-reset.png[0m
+

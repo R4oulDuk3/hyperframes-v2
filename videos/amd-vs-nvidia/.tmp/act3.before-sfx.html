@@ -1,0 +1,2868 @@
+<template id="act3-shift-template">
+  <div data-composition-id="act3-shift" data-width="1080" data-height="1920" data-duration="40.123">
+    <style>
+[data-composition-id="act3-shift"] * { margin: 0; padding: 0; box-sizing: border-box; }
+
+[data-composition-id="act3-shift"] html,
+[data-composition-id="act3-shift"] body {
+      width: 1080px; height: 1920px; overflow: hidden;
+      background: #0e0905;
+      font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+      color: #F5F1EC;
+    }
+
+[data-composition-id="act3-shift"] #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+[data-composition-id="act3-shift"] #grain {
+      position: absolute; inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      mix-blend-mode: soft-light;
+      z-index: 9999;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    }
+
+[data-composition-id="act3-shift"] .scene { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; opacity: 0; display: none; }
+
+[data-composition-id="act3-shift"] .clip { position: absolute; inset: 0; }
+
+[data-composition-id="act3-shift"] .drift { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: center; will-change: transform; }
+
+[data-composition-id="act3-shift"] .bg-blue { background: #1658FF; }
+
+[data-composition-id="act3-shift"] .bg-cream { background: #F5F1EC; color: #0e0905; }
+
+[data-composition-id="act3-shift"] .bg-dark { background: #0e0905; color: #F5F1EC; }
+
+[data-composition-id="act3-shift"] .img-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+[data-composition-id="act3-shift"] .veil { position: absolute; inset: 0; }
+
+[data-composition-id="act3-shift"] .veil-bot { background: linear-gradient(180deg, rgba(14,9,5,0.10) 50%, rgba(14,9,5,0.85) 100%); }
+
+[data-composition-id="act3-shift"] .veil-full { background: linear-gradient(180deg, rgba(14,9,5,0.4) 0%, rgba(14,9,5,0.78) 100%); }
+
+/* Editorial-emphasis caption stage (centered, bottom band) */
+    [data-composition-id="act3-shift"] #caption-stage {
+      position: absolute;
+      left: 40px; right: 40px;
+      bottom: 100px;
+      z-index: 2500;
+      pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 260px;
+    }
+
+[data-composition-id="act3-shift"] .caption-block {
+      position: absolute;
+      left: 0; right: 0;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+[data-composition-id="act3-shift"] .caption-line {
+      display: flex; align-items: baseline; justify-content: center;
+      gap: 10px 14px;
+      line-height: 1.05;
+      flex-wrap: wrap;
+      white-space: normal;
+      text-align: center;
+      max-width: 1000px;
+      overflow: visible;
+    }
+
+[data-composition-id="act3-shift"] .caption-line + .caption-line { margin-top: 6px; }
+
+[data-composition-id="act3-shift"] .cap-word {
+      display: inline-block;
+      will-change: opacity, transform;
+      color: #F5F1EC;
+      text-shadow: 0 3px 14px rgba(0,0,0,0.65), 0 6px 30px rgba(0,0,0,0.4);
+    }
+
+[data-composition-id="act3-shift"] .cap-word.n {
+      font-family: "Inter", system-ui, sans-serif;
+      font-weight: 400; font-style: normal;
+      font-size: 54px;
+      letter-spacing: -0.01em;
+    }
+
+[data-composition-id="act3-shift"] .cap-word.e {
+      font-family: "Playfair Display", "Inter Tight", serif;
+      font-weight: 800; font-style: italic;
+      font-size: clamp(55px, 8.2vw, 115px);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: #f0c14b;
+      word-break: break-word;
+    }
+
+[data-composition-id="act3-shift"] #caption-stage.on-cream .cap-word { color: #0e0905; text-shadow: 0 2px 8px rgba(255,241,229,0.4); }
+
+[data-composition-id="act3-shift"] #caption-stage.on-cream .cap-word.e { color: #1658FF; }
+
+[data-composition-id="act3-shift"] .stat,
+[data-composition-id="act3-shift"] .pct,
+[data-composition-id="act3-shift"] .num,
+[data-composition-id="act3-shift"] [data-num] { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+[data-composition-id="act3-shift"] .hero-text {
+      position: absolute;
+      left: 80px;
+      top: 15%;
+      width: 600px;
+      text-align: left;
+      font-family: "Inter Tight", "Inter", sans-serif;
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #F5F1EC;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+      z-index: 10;
+    }
+
+[data-composition-id="act3-shift"] .hero-text em {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-style: italic;
+      color: #f0c14b;
+    }
+
+[data-composition-id="act3-shift"] .hero-text .red {
+      color: #C8261E;
+    }
+
+[data-composition-id="act3-shift"] #jae-overlay-wrapper {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      border-radius: 0;
+      border: 0px solid #f0c14b;
+      box-shadow: none;
+      z-index: 2000;
+      opacity: 1;
+      will-change: transform, opacity;
+      overflow: hidden;
+    }
+
+[data-composition-id="act3-shift"] #jae-overlay {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+/* Grid Pixelate Wipe Transition Overlay */
+    [data-composition-id="act3-shift"] #grid-pixelate-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 990;
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      grid-template-rows: repeat(9, 1fr);
+    }
+
+[data-composition-id="act3-shift"] #grid-pixelate-overlay .grid-cell {
+      background: #0e0905;
+      transform: scale(0);
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+/* ========================================== */
+    /* ACT 2: THE WALL STREET CHECKLIST (Cuts 12-16) */
+    /* ========================================== */
+    [data-composition-id="act3-shift"] .bg-paper {
+      background: #F5F1EC;
+    }
+
+[data-composition-id="act3-shift"] .legal-pad-ground {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #F5F1EC;
+      background-image: 
+        /* Red vertical margin line */
+        linear-gradient(90deg, transparent 89px, #C8261E 89px, #C8261E 91px, transparent 91px),
+        /* Blue horizontal ruled lines spaced by 75px */
+        linear-gradient(rgba(14, 9, 5, 0.06) 1.5px, transparent 1.5px);
+      background-size: 100% 100%, 100% 75px;
+      box-shadow: inset 0 0 100px rgba(14,9,5,0.03);
+    }
+
+[data-composition-id="act3-shift"] .act2-eyebrow {
+      position: absolute;
+      left: 140px;
+      top: 100px;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.08em;
+      color: rgba(14, 9, 5, 0.45);
+      text-transform: uppercase;
+      opacity: 0;
+    }
+
+/* Frost comparison cards for Cuts 13, 14, 15 */
+    [data-composition-id="act3-shift"] .act2-card {
+      position: absolute;
+      left: 140px;
+      top: 720px;
+      width: 800px;
+      height: 740px;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 3px solid rgba(255, 255, 255, 0.6);
+      border-radius: 36px;
+      box-shadow: 0 30px 70px rgba(14, 9, 5, 0.08);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(80px);
+    }
+
+[data-composition-id="act3-shift"] .act2-card-content {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+[data-composition-id="act3-shift"] .approved-stamp {
+      border: 8px double #0c8a3b;
+      border-radius: 16px;
+      padding: 16px 44px;
+      background: rgba(245, 241, 236, 0.95);
+      box-shadow: 0 12px 35px rgba(12,138,59,0.18);
+    }
+
+[data-composition-id="act3-shift"] .stamp-text {
+      font-family: "Inter Tight", "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 64px; /* scaled down from 96px to fit beautifully in 9:16 portrait viewports */
+      letter-spacing: 0.08em;
+      color: #0c8a3b;
+      text-align: center;
+    }
+
+[data-composition-id="act3-shift"] .lisa-su-bg-photo {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      background-image: url('../assets/lisa-su.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      mix-blend-mode: luminosity;
+    }
+
+/* CUT 21: Cinematic Margin Crush Slabs & Act 3 Elevates */
+    [data-composition-id="act3-shift"] .bg-dark-stage {
+      background: #000000;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 60px 60px;
+      background-position: center center;
+      position: relative;
+    }
+
+/* ============================================================
+       ACT 3 — "The Structural Shift" (Cuts 17-22)
+       ============================================================ */
+
+    /* CUT 17: Lisa Su Keynote Stage Reveal */
+    [data-composition-id="act3-shift"] .c17-keynote-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.95;
+    }
+
+[data-composition-id="act3-shift"] .c17-glass-card {
+      position: absolute;
+      left: 80px;
+      bottom: 380px;
+      width: 920px;
+      height: 480px;
+      backdrop-filter: blur(35px) saturate(180%);
+      -webkit-backdrop-filter: blur(35px) saturate(180%);
+      background-color: #0e0905;
+      background: rgba(14, 9, 5, 0.76);
+      border-radius: 40px;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      padding: 60px;
+      opacity: 0;
+      visibility: hidden;
+      box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      z-index: 10;
+    }
+
+[data-composition-id="act3-shift"] .c17-eyebrow {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245, 241, 236, 0.6);
+      margin-bottom: 24px;
+    }
+
+[data-composition-id="act3-shift"] .c17-title {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 800;
+      font-size: 64px;
+      line-height: 1.15;
+      color: #F5F1EC;
+      letter-spacing: -0.02em;
+    }
+
+[data-composition-id="act3-shift"] .c17-pill {
+      position: absolute;
+      top: 50px;
+      right: 60px;
+      font-family: "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+      color: #0e0905;
+      background-color: #f0c14b;
+      padding: 10px 24px;
+      border-radius: 999px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(240, 193, 75, 0.3);
+      opacity: 0;
+      visibility: hidden;
+      z-index: 10;
+    }
+
+/* CUT 18: Twin-Card Comparison Mapping */
+    [data-composition-id="act3-shift"] .c18-twin-container {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+    }
+
+[data-composition-id="act3-shift"] .c18-card {
+      position: absolute;
+      top: 340px;
+      width: 460px;
+      height: 860px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      z-index: 5;
+      box-sizing: border-box;
+      transition: transform 0.3s ease;
+    }
+
+[data-composition-id="act3-shift"] .c18-card.training {
+      left: 60px;
+      border-radius: 12px;
+      /* Ruled blue horizontal lines (index card pattern) */
+      background: linear-gradient(rgba(30, 144, 255, 0.07) 1px, transparent 1px) 0 45px / 100% 36px #FCFBF9;
+      border: 1px solid rgba(14, 9, 5, 0.08);
+      padding: 50px 40px 50px 75px; /* shift left padding to accommodate red margin line */
+      box-shadow: 2px 12px 35px rgba(14, 9, 5, 0.05), 0 1px 3px rgba(14, 9, 5, 0.02);
+      transform: rotate(-1.5deg);
+    }
+
+/* Lined index card red margin line */
+    [data-composition-id="act3-shift"] .c18-card.training::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 45px;
+      width: 2px;
+      background: rgba(239, 68, 68, 0.35);
+      z-index: 1;
+    }
+
+[data-composition-id="act3-shift"] .c18-card.inference {
+      left: 560px;
+      background: #FFFDF0; /* Warm memo pad yellow */
+      border-left: 10px solid #1658FF; /* Clean brand blue solid edge */
+      border-top: 1px solid rgba(14, 9, 5, 0.06);
+      border-right: 1px solid rgba(14, 9, 5, 0.06);
+      border-bottom: 2px solid rgba(14, 9, 5, 0.08);
+      border-radius: 8px;
+      padding: 50px 40px;
+      box-shadow: 4px 18px 45px rgba(14, 9, 5, 0.06), 0 2px 5px rgba(14, 9, 5, 0.03);
+      transform: rotate(1.2deg);
+    }
+
+/* Frosted matte tape effect for index card */
+    [data-composition-id="act3-shift"] .c18-tape {
+      position: absolute;
+      top: 390px;
+      left: 210px;
+      width: 140px;
+      height: 48px;
+      background: rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(1.5px);
+      -webkit-backdrop-filter: blur(1.5px);
+      border-left: 1px dashed rgba(14, 9, 5, 0.12);
+      border-right: 1px dashed rgba(14, 9, 5, 0.12);
+      box-shadow: 0 4px 12px rgba(14, 9, 5, 0.02);
+      transform: rotate(-7deg);
+      z-index: 6; /* above training card */
+      pointer-events: none;
+    }
+
+[data-composition-id="act3-shift"] .c18-stat-large {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 900;
+      font-size: 130px;
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      color: #0e0905;
+      margin-top: 35px;
+      margin-bottom: 5px;
+      z-index: 2;
+    }
+
+[data-composition-id="act3-shift"] .c18-card-eyebrow {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(14, 9, 5, 0.4);
+      z-index: 2;
+    }
+
+[data-composition-id="act3-shift"] .c18-card.inference .c18-card-eyebrow {
+      color: #1658FF;
+    }
+
+[data-composition-id="act3-shift"] .c18-card-title {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 800;
+      font-size: 48px;
+      line-height: 1.12;
+      color: #0e0905;
+      z-index: 2;
+    }
+
+[data-composition-id="act3-shift"] .c18-card.inference .c18-card-title {
+      font-size: 52px;
+      font-weight: 900;
+      color: #1658FF;
+      margin-top: 25px;
+    }
+
+[data-composition-id="act3-shift"] .c18-card-icon-svg {
+      position: absolute;
+      bottom: 50px;
+      right: 40px;
+      width: 140px;
+      height: 140px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+[data-composition-id="act3-shift"] .c18-card.training .c18-card-icon-svg {
+      opacity: 0.6;
+    }
+
+[data-composition-id="act3-shift"] .c18-card.inference .c18-card-icon-svg {
+      opacity: 0.7;
+    }
+
+[data-composition-id="act3-shift"] .c18-arrow-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      z-index: 10;
+      mix-blend-mode: multiply; /* blends gold marker seamlessly into paper cards */
+    }
+
+[data-composition-id="act3-shift"] .c18-arrow-path {
+      stroke: #f0c14b;
+      stroke-width: 10;
+      stroke-linecap: round;
+      fill: none;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000; /* Animated */
+    }
+
+[data-composition-id="act3-shift"] .c18-lasso-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      z-index: 10;
+      mix-blend-mode: multiply; /* blends gold marker seamlessly into paper cards */
+    }
+
+[data-composition-id="act3-shift"] .c18-lasso-path {
+      stroke: #f0c14b;
+      stroke-width: 8;
+      stroke-linecap: round;
+      fill: none;
+      stroke-dasharray: 2200; /* upgraded to match double-loop length */
+      stroke-dashoffset: 2200; /* Animated */
+    }
+
+[data-composition-id="act3-shift"] .c18-card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      z-index: 2;
+    }
+
+[data-composition-id="act3-shift"] .c18-tech-badge {
+      font-family: "Inter", monospace;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+[data-composition-id="act3-shift"] .c18-tech-badge.gold {
+      background: rgba(240, 193, 75, 0.08);
+      border: 1px solid rgba(240, 193, 75, 0.25);
+      color: #f0c14b;
+    }
+
+[data-composition-id="act3-shift"] .c18-tech-badge.blue {
+      background: rgba(22, 88, 255, 0.08);
+      border: 1px solid rgba(22, 88, 255, 0.25);
+      color: #1658FF;
+    }
+
+[data-composition-id="act3-shift"] .c18-progress-container {
+      width: 100%;
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 2;
+    }
+
+[data-composition-id="act3-shift"] .c18-progress-bar-wrapper {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+[data-composition-id="act3-shift"] .c18-progress-bar-fill {
+      height: 100%;
+      background: #f0c14b;
+      width: 90%;
+      border-radius: 2px;
+      box-shadow: 0 0 10px rgba(240, 193, 75, 0.3);
+    }
+
+[data-composition-id="act3-shift"] .c18-progress-ticks {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0 2px;
+    }
+
+[data-composition-id="act3-shift"] .c18-progress-tick {
+      width: 2px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+[data-composition-id="act3-shift"] .c18-speed-container {
+      width: 100%;
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 2;
+    }
+
+[data-composition-id="act3-shift"] .c18-speed-wave {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 36px;
+      width: 100%;
+      padding: 0 5px;
+    }
+
+[data-composition-id="act3-shift"] .c18-speed-bar {
+      width: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 2px;
+      transition: height 0.3s ease;
+    }
+
+[data-composition-id="act3-shift"] .c18-speed-bar.active {
+      background: #1658FF;
+      box-shadow: 0 0 12px rgba(22, 88, 255, 0.5);
+    }
+
+[data-composition-id="act3-shift"] .c18-details-list {
+      width: 100%;
+      margin-top: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 20px;
+      z-index: 2;
+    }
+
+[data-composition-id="act3-shift"] .c18-details-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Inter", monospace;
+      font-size: 16px;
+      letter-spacing: 0.05em;
+    }
+
+[data-composition-id="act3-shift"] .c18-details-label {
+      color: rgba(255, 255, 255, 0.35);
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+[data-composition-id="act3-shift"] .c18-details-value {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+/* CUT 19: Dynamic Donut Spend Chart */
+    [data-composition-id="act3-shift"] .c19-card-header {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 40px;
+    }
+
+[data-composition-id="act3-shift"] .c19-chart-title {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(14, 9, 5, 0.45);
+    }
+
+[data-composition-id="act3-shift"] .c19-chart-subtitle {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 800;
+      font-size: 42px;
+      color: #0e0905;
+    }
+
+[data-composition-id="act3-shift"] .c19-donut-card {
+      position: absolute;
+      left: 80px;
+      right: 80px;
+      top: 420px;
+      height: 820px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 2px solid rgba(14, 9, 5, 0.12);
+      border-radius: 40px;
+      padding: 55px;
+      box-shadow: 0 45px 100px rgba(14, 9, 5, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+[data-composition-id="act3-shift"] .c19-donut-wrapper {
+      position: relative;
+      width: 440px;
+      height: 440px;
+      margin-top: 20px;
+    }
+
+[data-composition-id="act3-shift"] .c19-donut-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+[data-composition-id="act3-shift"] .c19-donut-bg-circle {
+      fill: none;
+      stroke: rgba(14, 9, 5, 0.05);
+      stroke-width: 40;
+    }
+
+[data-composition-id="act3-shift"] .c19-donut-active-circle {
+      fill: none;
+      stroke: #0e0905;
+      stroke-width: 40;
+      stroke-linecap: round;
+      stroke-dasharray: 942.48;
+      stroke-dashoffset: 942.48; /* Animated */
+    }
+
+[data-composition-id="act3-shift"] .c19-center-stat {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+[data-composition-id="act3-shift"] .c19-big-percent {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 800;
+      font-size: 130px;
+      line-height: 1;
+      color: #0e0905;
+      letter-spacing: -0.03em;
+      position: relative;
+    }
+
+[data-composition-id="act3-shift"] .c19-underline-svg {
+      position: absolute;
+      left: 5%;
+      bottom: -15px;
+      width: 90%;
+      height: 30px;
+      pointer-events: none;
+    }
+
+[data-composition-id="act3-shift"] .c19-underline-path {
+      stroke: #C8261E;
+      stroke-width: 8;
+      stroke-linecap: round;
+      fill: none;
+      stroke-dasharray: 400;
+      stroke-dashoffset: 400; /* Animated */
+      opacity: 0;
+    }
+
+[data-composition-id="act3-shift"] .c19-stat-label {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(14, 9, 5, 0.45);
+      margin-top: 15px;
+    }
+
+/* CUT 20: Donut Morph & Inference Growth Bars */
+    [data-composition-id="act3-shift"] .c20-donut-active-circle {
+      fill: none;
+      stroke: #1658FF;
+      stroke-width: 40;
+      stroke-linecap: round;
+      stroke-dasharray: 942.48;
+      stroke-dashoffset: 942.48; /* Animated */
+    }
+
+[data-composition-id="act3-shift"] .c20-bars-card {
+      position: absolute;
+      left: 80px;
+      right: 80px;
+      top: 420px;
+      height: 820px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 2px solid rgba(14, 9, 5, 0.12);
+      border-radius: 40px;
+      padding: 55px;
+      box-shadow: 0 45px 100px rgba(14, 9, 5, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+    }
+
+[data-composition-id="act3-shift"] .c20-chart-area {
+      position: relative;
+      flex: 1;
+      margin-top: 40px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      border-bottom: 3px solid rgba(14, 9, 5, 0.12);
+      padding-bottom: 20px;
+    }
+
+[data-composition-id="act3-shift"] .c20-gridlines {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+[data-composition-id="act3-shift"] .c20-gridline {
+      width: 100%;
+      height: 0;
+      border-top: 2px dashed rgba(14, 9, 5, 0.06);
+    }
+
+[data-composition-id="act3-shift"] .c20-bar-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      z-index: 2;
+    }
+
+[data-composition-id="act3-shift"] .c20-bar {
+      width: 180px;
+      border-radius: 16px 16px 0 0;
+      position: relative;
+      transform-origin: bottom center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 20px;
+    }
+
+[data-composition-id="act3-shift"] .c20-bar.exp {
+      height: 80px;
+      background: rgba(14, 9, 5, 0.1);
+      border: 2px solid rgba(14, 9, 5, 0.15);
+    }
+
+[data-composition-id="act3-shift"] .c20-bar.proj {
+      height: 420px;
+      background: #1658FF;
+      box-shadow: 0 20px 50px rgba(22, 88, 255, 0.25);
+    }
+
+[data-composition-id="act3-shift"] .c20-bar-val {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 800;
+      font-size: 38px;
+      color: #0e0905;
+    }
+
+[data-composition-id="act3-shift"] .c20-bar.proj .c20-bar-val {
+      color: #F5F1EC;
+    }
+
+[data-composition-id="act3-shift"] .c20-bar-label {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      color: rgba(14, 9, 5, 0.45);
+      letter-spacing: 0.05em;
+    }
+
+[data-composition-id="act3-shift"] .c20-bar.proj .c20-bar-label {
+      color: #1658FF;
+    }
+
+[data-composition-id="act3-shift"] .c20-growth-tag {
+      position: absolute;
+      top: 160px;
+      right: 60px;
+      font-family: "Caveat", "Caveat Brush", cursive, sans-serif;
+      font-weight: 700;
+      font-size: 72px;
+      color: #C8261E;
+      transform: rotate(8deg);
+      z-index: 10;
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+/* Neon Glowing Ambient Backlighting Orbs */
+    [data-composition-id="act3-shift"] .c18-bg-glow-gold {
+      position: absolute;
+      left: -100px;
+      top: 100px;
+      width: 700px;
+      height: 900px;
+      background: radial-gradient(circle, rgba(240, 193, 75, 0.075) 0%, transparent 70%);
+      filter: blur(60px);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+[data-composition-id="act3-shift"] .c18-bg-glow-blue {
+      position: absolute;
+      right: -100px;
+      top: 650px;
+      width: 700px;
+      height: 900px;
+      background: radial-gradient(circle, rgba(22, 88, 255, 0.075) 0%, transparent 70%);
+      filter: blur(60px);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+/* Premium Technical Header Widget */
+    [data-composition-id="act3-shift"] .c18-dashboard-header {
+      position: absolute;
+      top: 110px;
+      left: 60px;
+      right: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 14px;
+      z-index: 8;
+    }
+
+[data-composition-id="act3-shift"] .c18-dash-title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+[data-composition-id="act3-shift"] .c18-dash-metrics {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+[data-composition-id="act3-shift"] .c18-dash-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: c18-pulse 2s infinite;
+    }
+
+[data-composition-id="act3-shift"] .c18-dash-text {
+      font-family: 'Inter', monospace;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.4);
+      letter-spacing: 0.05em;
+    }
+
+@keyframes c18-pulse {
+      0% { opacity: 0.4; }
+      50% { opacity: 1; }
+      100% { opacity: 0.4; }
+    }
+
+/* Premium Technical Footer Widget */
+    [data-composition-id="act3-shift"] .c18-dashboard-footer {
+      position: absolute;
+      top: 1250px;
+      left: 60px;
+      right: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 18px;
+      z-index: 8;
+    }
+
+[data-composition-id="act3-shift"] .c18-footer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+[data-composition-id="act3-shift"] .c18-footer-label {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.35);
+      text-transform: uppercase;
+    }
+
+[data-composition-id="act3-shift"] .c18-gpu-grid {
+      display: grid;
+      grid-template-columns: repeat(16, 12px);
+      gap: 4px;
+    }
+
+[data-composition-id="act3-shift"] .c18-gpu-core {
+      width: 12px;
+      height: 12px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 2px;
+    }
+
+[data-composition-id="act3-shift"] .c18-gpu-core.active {
+      background-color: #f0c14b;
+      border-color: #f0c14b;
+      box-shadow: 0 0 6px rgba(240, 193, 75, 0.6);
+    }
+
+/* Neon-Glassmorphic Cards Overrides — Redesigned with picturesque animated diagrams */
+    [data-composition-id="act3-shift"] .bg-dark-stage .c18-card {
+      position: absolute;
+      left: 60px;
+      width: 960px;
+      height: 500px; /* Reduced from 560px to prevent caption overlap */
+      display: flex;
+      flex-direction: row; /* Horizontal flex instead of vertical stack */
+      justify-content: space-between;
+      align-items: center;
+      padding: 40px 50px; /* Luxurious, premium spacing */
+      box-sizing: border-box;
+      transform: none !important;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-card-content {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-text-side {
+      width: 380px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      height: 100%;
+      box-sizing: border-box;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-diagram-side {
+      width: 480px;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-card-left {
+      display: none !important; /* disabled original content structure */
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-card-right {
+      display: none !important;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-tape {
+      display: none !important;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-card.training {
+      top: 320px; /* Balanced vertical position */
+      background: 
+        radial-gradient(circle at top, rgba(240, 193, 75, 0.05) 0%, transparent 60%),
+        radial-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px) 0 0 / 15px 15px,
+        #09090b;
+      border: 1px solid rgba(240, 193, 75, 0.25);
+      border-radius: 16px;
+      box-shadow: 0 0 30px rgba(240, 193, 75, 0.05), 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-card.training::before {
+      display: none;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-card.inference {
+      top: 930px; /* Shifted up from 1000px to prevent caption overlap */
+      background: 
+        radial-gradient(circle at top, rgba(22, 88, 255, 0.06) 0%, transparent 60%),
+        radial-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px) 0 0 / 15px 15px,
+        #09090b;
+      border: 1px solid rgba(22, 88, 255, 0.25);
+      border-left: 12px solid #1658FF; /* Thick, high-contrast, premium brand blue accent edge */
+      border-radius: 16px;
+      box-shadow: 0 0 30px rgba(22, 88, 255, 0.05), 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-stat-large {
+      color: #ffffff;
+      text-shadow: none;
+      font-size: 110px; /* Scaled perfectly for horizontal layout side-by-side with title */
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 900;
+      margin-top: 0px;
+      margin-bottom: 0px;
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-card.training .c18-card-title {
+      color: rgba(255, 255, 255, 0.95) !important;
+      font-size: 36px; /* Scaled for clean stacked flow */
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-top: 5px;
+      line-height: 1.0;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-card.inference .c18-card-title {
+      font-size: 56px; /* Scaled perfectly to balance with training stats */
+      font-weight: 900;
+      color: #1658FF !important;
+      letter-spacing: 0.01em;
+      margin-top: 0px;
+      margin-bottom: 0px;
+      text-transform: uppercase;
+      text-shadow: none;
+      line-height: 1.0;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-inference-sub {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 30px; /* Scaled for precise readability */
+      color: rgba(255, 255, 255, 0.6) !important;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-top: 5px;
+      line-height: 1.0;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-card-eyebrow {
+      color: rgba(255, 255, 255, 0.4) !important;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0px;
+    }
+
+/* Diagram & Flow styles */
+    [data-composition-id="act3-shift"] .bg-dark-stage .c18-diagram-svg {
+      overflow: visible;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-chip-pulse {
+      animation: c18-chip-pulse-glow 2s infinite ease-in-out;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-core-glow {
+      filter: drop-shadow(0 0 6px #f0c14b);
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-model-pulse {
+      animation: c18-glow-pulse-white-gold 2s infinite ease-in-out;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-model-pulse-blue {
+      animation: c18-glow-pulse-white-blue 2s infinite ease-in-out;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-flow-line {
+      stroke-dasharray: 8 12;
+      stroke-linecap: round;
+      fill: none;
+    }
+
+@keyframes c18-chip-pulse-glow {
+      0% { stroke-width: 2; filter: drop-shadow(0 0 2px rgba(240, 193, 75, 0.2)); }
+      50% { stroke-width: 3; filter: drop-shadow(0 0 10px rgba(240, 193, 75, 0.6)); }
+      100% { stroke-width: 2; filter: drop-shadow(0 0 2px rgba(240, 193, 75, 0.2)); }
+    }
+
+@keyframes c18-glow-pulse-white-gold {
+      0% { r: 9; filter: drop-shadow(0 0 4px rgba(240, 193, 75, 0.4)); }
+      50% { r: 11; filter: drop-shadow(0 0 12px rgba(240, 193, 75, 0.9)); }
+      100% { r: 9; filter: drop-shadow(0 0 4px rgba(240, 193, 75, 0.4)); }
+    }
+
+@keyframes c18-glow-pulse-white-blue {
+      0% { r: 9; filter: drop-shadow(0 0 4px rgba(22, 88, 255, 0.4)); }
+      50% { r: 11; filter: drop-shadow(0 0 12px rgba(22, 88, 255, 0.9)); }
+      100% { r: 9; filter: drop-shadow(0 0 4px rgba(22, 88, 255, 0.4)); }
+    }
+
+/* Clean Vector Arrows and Dashed Focus Lassos */
+    [data-composition-id="act3-shift"] .bg-dark-stage .c18-arrow-svg,
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-lasso-svg {
+      mix-blend-mode: normal !important; /* High-contrast clean overlay */
+      z-index: 20 !important;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-arrow-path {
+      stroke: #1658FF !important;
+      stroke-width: 6px !important;
+      stroke-dasharray: none !important;
+      stroke-dashoffset: 0 !important;
+      filter: none !important;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c18-lasso-path {
+      stroke: #f0c14b !important;
+      stroke-width: 4px !important;
+      filter: none !important;
+      stroke-dasharray: 12 8 !important;
+      stroke-dashoffset: 0 !important;
+    }
+
+/* Cut 19 Spend Split overrides — Clean Tech Chart */
+    [data-composition-id="act3-shift"] .bg-dark-stage .c19-donut-card {
+      background: #0c0b0a;
+      border: 1px solid #222120;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c19-chart-title {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c19-chart-subtitle {
+      color: #ffffff;
+      text-shadow: none;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c19-donut-bg-circle {
+      stroke: #1c1a19;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c19-donut-active-circle {
+      stroke: #f0c14b;
+      filter: none;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c19-big-percent {
+      color: #f0c14b;
+      text-shadow: none;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c19-underline-svg {
+      mix-blend-mode: normal;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c19-underline-path {
+      stroke: #ff3d00;
+      filter: none;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c19-stat-label {
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+/* Cut 20 inference market growth overrides — Clean Dashboard Column Chart */
+    [data-composition-id="act3-shift"] .bg-dark-stage .c20-bars-card {
+      background: #0c0b0a;
+      border: 1px solid #222120;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c20-gridlines {
+      opacity: 0.8;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c20-gridline {
+      border-top: 1px dashed #1c1a19;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c20-chart-area {
+      border-bottom: 2px solid #222120;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c20-bar.exp {
+      background: #1c1a19;
+      border: 1px solid #282725;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c20-bar.proj {
+      background: linear-gradient(180deg, #00a2ff 0%, #1658FF 100%);
+      box-shadow: none;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c20-bar-val {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c20-bar.proj .c20-bar-val {
+      color: #ffffff;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c20-bar-label {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c20-bar.proj .c20-bar-label {
+      color: #00a2ff;
+    }
+
+[data-composition-id="act3-shift"] .bg-dark-stage .c20-growth-tag {
+      position: absolute;
+      top: 190px;
+      right: 80px;
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 900;
+      font-size: 26px;
+      color: #000000;
+      background: #00e676;
+      border: 1px solid #00c853;
+      border-radius: 6px;
+      padding: 10px 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transform: none !important;
+      box-shadow: 0 10px 25px rgba(0, 230, 118, 0.25);
+    }
+
+/* CUT 21: Cinematic Margin Crush Slabs — Clean Tech Hardware Look */
+    [data-composition-id="act3-shift"] .c21-crush-container {
+      position: absolute;
+      left: 100px;
+      right: 100px;
+      top: 480px;
+      height: 960px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+[data-composition-id="act3-shift"] .c21-slab {
+      width: 100%;
+      height: 320px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 6;
+      will-change: transform;
+    }
+
+[data-composition-id="act3-shift"] .c21-slab.top-revenue {
+      background: repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(255, 255, 255, 0.02) 19px, rgba(255, 255, 255, 0.02) 20px) #141312;
+      border-bottom: 2px solid #2e2c2a;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+      border-radius: 8px 8px 0 0;
+    }
+
+[data-composition-id="act3-shift"] .c21-slab.bottom-costs {
+      background: repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(255, 255, 255, 0.02) 19px, rgba(255, 255, 255, 0.02) 20px) #141312;
+      border-top: 2px solid #2e2c2a;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 -15px 30px rgba(0,0,0,0.5);
+      border-radius: 0 0 8px 8px;
+    }
+
+[data-composition-id="act3-shift"] .c21-slab-label {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 850;
+      font-size: 28px;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.6);
+      text-transform: uppercase;
+    }
+
+[data-composition-id="act3-shift"] .c21-margin-gap {
+      width: 100%;
+      height: 320px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000000;
+      z-index: 5;
+      overflow: hidden;
+      will-change: height;
+    }
+
+[data-composition-id="act3-shift"] .c21-laser-core {
+      position: absolute;
+      left: 0; right: 0;
+      top: 50%;
+      height: 2px;
+      transform: translateY(-50%);
+      background: transparent;
+      border-top: 2px dashed #00e676;
+      opacity: 0.85;
+      pointer-events: none;
+      will-change: border-top-color;
+    }
+
+[data-composition-id="act3-shift"] .c21-display-metric {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: absolute;
+      z-index: 7;
+      will-change: opacity, transform;
+    }
+
+[data-composition-id="act3-shift"] .c21-display-metric .c21-eyebrow {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      color: #00e676;
+      letter-spacing: 0.1em;
+      margin-bottom: 5px;
+      text-shadow: none;
+    }
+
+[data-composition-id="act3-shift"] .c21-display-metric .c21-number {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 900;
+      font-size: 110px;
+      line-height: 1.0;
+      color: #ffffff;
+      letter-spacing: -0.04em;
+      text-shadow: none;
+    }
+
+[data-composition-id="act3-shift"] .c21-display-metric .c21-sub {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      color: rgba(255, 255, 255, 0.6);
+      letter-spacing: 0.08em;
+    }
+
+/* Squeezed Warning Metric */
+    [data-composition-id="act3-shift"] .c21-display-metric.squeeze .c21-eyebrow-red {
+      font-family: "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+      color: #ff3d00;
+      letter-spacing: 0.12em;
+      margin-bottom: 5px;
+      text-shadow: none;
+    }
+
+[data-composition-id="act3-shift"] .c21-display-metric.squeeze .c21-number-red {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 950;
+      font-size: 80px;
+      line-height: 1.0;
+      color: #ff3d00;
+      letter-spacing: -0.02em;
+      text-shadow: none;
+    }
+
+[data-composition-id="act3-shift"] .c21-display-metric.squeeze .c21-sub-red {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 800;
+      font-size: 26px;
+      color: #ff3d00;
+      letter-spacing: 0.08em;
+    }
+
+[data-composition-id="act3-shift"] .c21-flash-overlay {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 20;
+      will-change: opacity;
+    }
+
+@keyframes c21-pulse {
+      0% { transform: scale(1.0); }
+      100% { transform: scale(1.06); filter: brightness(1.2); }
+    }
+
+/* CUT 22: AMD MI300X Performance Card & Climax Distressed Winner Stamp */
+    [data-composition-id="act3-shift"] .c22-amd-card {
+      position: absolute;
+      left: 80px;
+      right: 80px;
+      top: 420px;
+      height: 820px;
+      background: #0c0b0a;
+      border: 1px solid #222120;
+      border-radius: 12px;
+      padding: 55px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      z-index: 5;
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+
+[data-composition-id="act3-shift"] .c22-card-header {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      z-index: 2;
+    }
+
+[data-composition-id="act3-shift"] .c22-logo-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #141312;
+      border: 1px solid #222120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+[data-composition-id="act3-shift"] .c22-amd-logo {
+      width: 58px;
+      height: auto;
+      filter: brightness(0) invert(1);
+    }
+
+[data-composition-id="act3-shift"] .c22-header-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+[data-composition-id="act3-shift"] .c22-eyebrow {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+[data-composition-id="act3-shift"] .c22-title {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 800;
+      font-size: 48px;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+[data-composition-id="act3-shift"] .c22-chip-image {
+      position: absolute;
+      right: -80px;
+      bottom: -60px;
+      width: 600px;
+      height: auto;
+      z-index: 1;
+      pointer-events: none;
+      filter: drop-shadow(0 30px 60px rgba(0,0,0,0.6));
+    }
+
+[data-composition-id="act3-shift"] .c22-perf-box {
+      z-index: 2;
+      background: #141312;
+      border: 1px solid #222120;
+      border-radius: 8px;
+      padding: 30px;
+      max-width: 500px;
+      box-shadow: none;
+    }
+
+[data-composition-id="act3-shift"] .c22-perf-stat {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 800;
+      font-size: 64px;
+      color: #f0c14b;
+      margin-bottom: 8px;
+      line-height: 1;
+    }
+
+[data-composition-id="act3-shift"] .c22-perf-label {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      color: rgba(255, 255, 255, 0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+[data-composition-id="act3-shift"] .c22-stamp-wrapper {
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      transform: translate(-50%, -50%) scale(2) rotate(-15deg);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+[data-composition-id="act3-shift"] .c22-winner-stamp {
+      border: 2px solid #f0c14b;
+      border-radius: 4px;
+      padding: 12px 35px;
+      background: #000000;
+      box-shadow: 0 10px 30px rgba(240, 193, 75, 0.2);
+    }
+
+[data-composition-id="act3-shift"] .c22-stamp-text {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 900;
+      font-size: 80px;
+      letter-spacing: 0.1em;
+      color: #f0c14b;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+/* ============================================================
+       CUT 23 — BLOOM CTA OUTRO BRAND CARD
+       ============================================================ */
+    [data-composition-id="act3-shift"] #cut-23 {
+      background: #000000;
+      color: #ffffff;
+      z-index: 1000;
+    }
+
+[data-composition-id="act3-shift"] .c23-header {
+      position: absolute;
+      top: 140px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      text-align: center;
+    }
+
+[data-composition-id="act3-shift"] .c23-logo-small {
+      height: 70px;
+      filter: none;
+    }
+
+[data-composition-id="act3-shift"] .c23-eyebrow-top {
+      position: absolute;
+      top: 250px;
+      left: 0; right: 0;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: 0.28em;
+      color: #1658FF;
+      text-transform: uppercase;
+      z-index: 5;
+    }
+
+[data-composition-id="act3-shift"] .c23-card-wrapper {
+      position: absolute;
+      left: 80px;
+      right: 80px;
+      top: 340px;
+      height: 1080px;
+      background: linear-gradient(180deg, #121110 0%, #080706 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 55px 45px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      overflow: hidden;
+      z-index: 3;
+    }
+
+[data-composition-id="act3-shift"] .c23-mag7-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 45px;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+[data-composition-id="act3-shift"] .c23-mag7-row {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      width: 100%;
+    }
+
+[data-composition-id="act3-shift"] .c23-stock-circle {
+      width: 155px;
+      height: 155px;
+      border-radius: 50%;
+      background: #141312;
+      border: 1px solid #282725;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+      will-change: transform;
+      overflow: hidden;
+    }
+
+[data-composition-id="act3-shift"] .c23-stock-circle img {
+      width: 95px;
+      height: 95px;
+      object-fit: contain;
+      filter: none;
+    }
+
+[data-composition-id="act3-shift"] #c23-aapl img {
+      filter: brightness(0) invert(1);
+    }
+
+[data-composition-id="act3-shift"] #c23-tsla img {
+      filter: brightness(0.95);
+    }
+
+[data-composition-id="act3-shift"] .c23-dollar-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 45px;
+      background: linear-gradient(135deg, #1b1a19 0%, #121110 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      width: 90%;
+      margin-bottom: 0px;
+      will-change: transform;
+    }
+
+[data-composition-id="act3-shift"] .c23-dollar-label {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: 0.16em;
+      color: rgba(255, 255, 255, 0.4);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+[data-composition-id="act3-shift"] .c23-dollar-amount {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+[data-composition-id="act3-shift"] .c23-just-one {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+[data-composition-id="act3-shift"] .c23-dollar-text {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 900;
+      font-size: 88px;
+      color: #00e676;
+      -webkit-text-fill-color: #00e676;
+      background: none;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-shadow: none;
+    }
+
+[data-composition-id="act3-shift"] .c23-dollar-sub {
+      font-family: "Inter", sans-serif;
+      font-weight: 500;
+      font-size: 20px;
+      color: rgba(255, 255, 255, 0.45);
+      text-align: center;
+      margin-top: 15px;
+      line-height: 1.4;
+      max-width: 90%;
+    }
+
+[data-composition-id="act3-shift"] .c23-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      gap: 20px;
+      margin: 10px 0;
+      opacity: 0.85;
+      will-change: transform, opacity;
+    }
+
+[data-composition-id="act3-shift"] .c23-divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0) 100%);
+    }
+
+[data-composition-id="act3-shift"] .c23-divider-text {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.4);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+/* ============================================================
+       CUT 24 — BLOOMIE AI & CHECKLIST
+       ============================================================ */
+    [data-composition-id="act3-shift"] #cut-24 {
+      background: #000000;
+      color: #ffffff;
+      z-index: 1000;
+    }
+
+[data-composition-id="act3-shift"] .c24-header {
+      position: absolute;
+      top: 140px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      text-align: center;
+    }
+
+[data-composition-id="act3-shift"] .c24-logo-small {
+      height: 70px;
+      filter: none;
+    }
+
+[data-composition-id="act3-shift"] .c24-eyebrow-top {
+      position: absolute;
+      top: 250px;
+      left: 0; right: 0;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: 0.28em;
+      color: #1658FF;
+      text-transform: uppercase;
+      z-index: 5;
+    }
+
+[data-composition-id="act3-shift"] .c24-bg-card {
+      position: absolute;
+      left: 80px;
+      right: 80px;
+      top: 340px;
+      height: 1080px;
+      background: linear-gradient(180deg, #121110 0%, #080706 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      z-index: 2;
+      will-change: transform, opacity;
+    }
+
+[data-composition-id="act3-shift"] .c24-chat-container {
+      position: absolute;
+      left: 125px;
+      right: 125px;
+      top: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 45px;
+      z-index: 4;
+    }
+
+[data-composition-id="act3-shift"] .c24-chat-message {
+      display: flex;
+      align-items: flex-end;
+      gap: 20px;
+      width: 100%;
+      will-change: transform, opacity;
+    }
+
+[data-composition-id="act3-shift"] .c24-chat-message.user {
+      flex-direction: row-reverse;
+    }
+
+[data-composition-id="act3-shift"] .c24-chat-avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+[data-composition-id="act3-shift"] .c24-chat-avatar.user-avatar {
+      background: #282725;
+      color: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+    }
+
+[data-composition-id="act3-shift"] .c24-chat-avatar.bloomie-avatar {
+      background: #1658FF;
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 24px rgba(22, 88, 255, 0.3);
+    }
+
+[data-composition-id="act3-shift"] .c24-chat-avatar.bloomie-avatar img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+    }
+
+[data-composition-id="act3-shift"] .c24-chat-bubble {
+      background: #141312;
+      border: 1.5px solid rgba(255, 255, 255, 0.06);
+      padding: 28px 32px;
+      font-family: "Inter", sans-serif;
+      font-weight: 500;
+      font-size: 30px;
+      color: #ffffff;
+      line-height: 1.35;
+      max-width: 85%;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    }
+
+[data-composition-id="act3-shift"] .c24-chat-bubble.user-bubble {
+      border-radius: 20px 20px 4px 20px;
+      background: #1e1d1c;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+[data-composition-id="act3-shift"] .c24-chat-bubble.bloomie-bubble {
+      border-radius: 20px 20px 20px 4px;
+      background: #141312;
+    }
+
+[data-composition-id="act3-shift"] .c24-chat-title {
+      font-family: "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: #f0c14b;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+[data-composition-id="act3-shift"] .c24-chat-text {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 500;
+      font-size: 32px;
+      line-height: 1.35;
+      color: #ffffff;
+    }
+
+[data-composition-id="act3-shift"] .c24-checklist-card {
+      position: absolute;
+      left: 125px;
+      right: 125px;
+      top: 830px;
+      height: 530px;
+      background: linear-gradient(135deg, #161514 0%, #0e0d0c 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 35px 45px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 3;
+      background-image: none;
+      will-change: transform, opacity;
+    }
+
+[data-composition-id="act3-shift"] .c24-checklist-header {
+      font-family: "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: #01CD74;
+      letter-spacing: 0.15em;
+      margin-bottom: 2px;
+      text-transform: uppercase;
+      opacity: 0.8;
+      text-align: left;
+    }
+
+[data-composition-id="act3-shift"] .c24-checklist-row {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      will-change: transform, opacity;
+    }
+
+[data-composition-id="act3-shift"] .c24-check {
+      width: 58px;
+      height: 58px;
+      border-radius: 8px;
+      background: #01CD74;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(1, 205, 116, 0.2);
+      flex-shrink: 0;
+    }
+
+[data-composition-id="act3-shift"] .c24-check-svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+    }
+
+[data-composition-id="act3-shift"] .c24-check-path {
+      stroke: #0c0b0a;
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke-dasharray: 30;
+      stroke-dashoffset: 30;
+    }
+
+[data-composition-id="act3-shift"] .c24-text-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+    }
+
+[data-composition-id="act3-shift"] .c24-text {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700;
+      font-size: 34px;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+[data-composition-id="act3-shift"] .c24-desc {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 500;
+      font-size: 22px;
+      color: rgba(255, 255, 255, 0.6);
+      text-transform: none;
+    }
+
+/* ============================================================
+       CUT 25 — PLAY, EARN, CTA
+       ============================================================ */
+    [data-composition-id="act3-shift"] #cut-25 {
+      background: #000000;
+      color: #ffffff;
+      z-index: 1000;
+    }
+
+[data-composition-id="act3-shift"] .c25-header {
+      position: absolute;
+      top: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      text-align: center;
+      will-change: transform, opacity;
+    }
+
+[data-composition-id="act3-shift"] .c25-logo-small {
+      width: 370px;
+      height: 120px;
+      translate: 0px 0px;
+      filter: none;
+    }
+
+[data-composition-id="act3-shift"] .c25-eyebrow-top {
+      position: absolute;
+      top: 260px;
+      left: 0; right: 0;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: 0.28em;
+      color: #1658FF;
+      text-transform: uppercase;
+      z-index: 5;
+      will-change: transform, opacity;
+      translate: 0px 0px;
+    }
+
+[data-composition-id="act3-shift"] .c25-mobile-showcase {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      width: 800px;
+      height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      perspective: 1000px;
+    }
+
+[data-composition-id="act3-shift"] .c25-phone-mock {
+      position: absolute;
+      width: 410px;
+      height: 820px;
+      border-radius: 52px;
+      background: #000000;
+      border: 8px solid #222120;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.8), inset 0 0 20px rgba(255,255,255,0.05);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform, opacity;
+    }
+
+[data-composition-id="act3-shift"] .c25-phone-mock img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 44px;
+    }
+
+[data-composition-id="act3-shift"] .c25-phone-left {
+      transform: translateX(-170px) translateY(40px) rotate(-9deg) scale(0.94);
+      z-index: 1;
+      opacity: 0.85;
+      border-color: #1e1d1c;
+    }
+
+[data-composition-id="act3-shift"] .c25-phone-right {
+      transform: translateX(150px) translateY(-40px) rotate(7deg) scale(1.0);
+      z-index: 2;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.9);
+      border-color: #282725;
+    }
+
+[data-composition-id="act3-shift"] .c25-cta-container {
+      position: absolute;
+      left: 80px;
+      right: 80px;
+      bottom: 85px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 25px;
+      z-index: 4;
+    }
+
+[data-composition-id="act3-shift"] .c25-cta-button {
+      position: relative;
+      overflow: hidden;
+      background: #1658FF;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 35px 30px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(22, 88, 255, 0.3);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transform-origin: center;
+      will-change: transform, box-shadow;
+    }
+
+[data-composition-id="act3-shift"] .c25-cta-action {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 900;
+      font-size: 54px;
+      letter-spacing: 0.1em;
+      color: #ffffff;
+    }
+
+[data-composition-id="act3-shift"] .c25-cta-sub {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.8);
+      text-transform: uppercase;
+    }
+
+[data-composition-id="act3-shift"] .c25-cta-secondary {
+      background: #141312;
+      border: 1px solid #222120;
+      border-radius: 12px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+      font-family: "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: 0.18em;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+    </style>
+    <div id="cut-17" class="scene bg-dark clip" data-start="0" data-duration="3.116" data-track-index="1">
+      <div class="drift">
+        <img class="c17-keynote-photo" src="../assets/lisa-su-keynote.png" alt="Lisa Su Keynote">
+        <div class="veil veil-full"></div>
+        <div class="c17-glass-card" id="c17-glass">
+          <div class="c17-pill" style="background-color: #f0c14b; color: #0e0905;"><span style="color: #0e0905; display: inline-block;">LIVE FROM KEYNOTE</span></div>
+          <div class="c17-eyebrow">AMD KEYNOTE KEY TAKEAWAY</div>
+          <div class="c17-title">BEYOND THE QUARTER</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUT 18 — Twin-Card Comparison Mapping -->
+    <div id="cut-18" class="scene bg-dark-stage clip" data-start="3.116" data-duration="4.057" data-track-index="1">
+      <div class="drift">
+        <!-- Ambient Backlights -->
+        <div class="c18-bg-glow-gold"></div>
+        <div class="c18-bg-glow-blue"></div>
+
+        <div class="c18-twin-container">
+          <div class="c18-card training" id="c18-card-train">
+            <div class="c18-card-content">
+              <div class="c18-text-side">
+                <div class="c18-card-header-row" style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                  <span class="c18-card-eyebrow">COMPUTE ALLOCATION</span>
+                  <span class="c18-tech-badge gold">CAPEX HEAVY</span>
+                </div>
+                <div class="c18-stat-large">90%</div>
+                <div class="c18-card-title">ON TRAINING</div>
+                <div class="c18-details-list" style="margin-top: 15px; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 15px; width: 100%;">
+                  <div class="c18-details-item" style="display: flex; justify-content: space-between; width: 100%; font-size: 14px; margin-bottom: 6px;"><span class="c18-details-label" style="color: rgba(255,255,255,0.4); font-family: 'Inter', sans-serif;">GPU CLUSTERS</span><span class="c18-details-value" style="color: #ffffff; font-weight:700; font-family: 'Inter', sans-serif;">24,000 H100s</span></div>
+                  <div class="c18-details-item" style="display: flex; justify-content: space-between; width: 100%; font-size: 14px; margin-bottom: 6px;"><span class="c18-details-label" style="color: rgba(255,255,255,0.4); font-family: 'Inter', sans-serif;">TRAINING RUN</span><span class="c18-details-value" style="color: #ffffff; font-weight:700; font-family: 'Inter', sans-serif;">84 Days</span></div>
+                  <div class="c18-details-item" style="display: flex; justify-content: space-between; width: 100%; font-size: 14px;"><span class="c18-details-label" style="color: rgba(255,255,255,0.4); font-family: 'Inter', sans-serif;">COST / EPOCH</span><span class="c18-details-value" style="color: #f0c14b; font-weight:700; font-family: 'Inter', sans-serif;">$4.2M USD</span></div>
+                </div>
+              </div>
+              <div class="c18-diagram-side">
+                <svg class="c18-diagram-svg" viewBox="0 0 460 300" width="100%" height="100%">
+                  <!-- Connecting lines background -->
+                  <path d="M 70 140 L 190 140" stroke="rgba(240, 193, 75, 0.12)" stroke-width="4" stroke-linecap="round" fill="none"/>
+                  <path d="M 260 140 L 370 140" stroke="rgba(240, 193, 75, 0.12)" stroke-width="4" stroke-linecap="round" fill="none"/>
+                  
+                  <!-- Flowing active paths -->
+                  <path id="c18-flow-train-1" class="c18-flow-line gold" d="M 70 140 L 190 140" stroke="#f0c14b" stroke-width="4" fill="none"/>
+                  <path id="c18-flow-train-2" class="c18-flow-line gold" d="M 260 140 L 370 140" stroke="#f0c14b" stroke-width="4" fill="none"/>
+
+                  <!-- Data Node (Left) -->
+                  <g transform="translate(10, 80)">
+                    <path d="M 0 40 A 25 10 0 0 0 50 40 V 55 A 25 10 0 0 1 0 55 Z" fill="rgba(240, 193, 75, 0.1)" stroke="#f0c14b" stroke-width="1.5"/>
+                    <ellipse cx="25" cy="40" rx="25" ry="10" fill="rgba(240, 193, 75, 0.15)" stroke="#f0c14b" stroke-width="1.5"/>
+                    <path d="M 0 20 A 25 10 0 0 0 50 20 V 35 A 25 10 0 0 1 0 35 Z" fill="rgba(240, 193, 75, 0.1)" stroke="#f0c14b" stroke-width="1.5"/>
+                    <ellipse cx="25" cy="20" rx="25" ry="10" fill="rgba(240, 193, 75, 0.15)" stroke="#f0c14b" stroke-width="1.5"/>
+                    <path d="M 0 0 A 25 10 0 0 0 50 0 V 15 A 25 10 0 0 1 0 15 Z" fill="rgba(240, 193, 75, 0.15)" stroke="#f0c14b" stroke-width="1.5"/>
+                    <ellipse cx="25" cy="0" rx="25" ry="10" fill="rgba(240, 193, 75, 0.25)" stroke="#f0c14b" stroke-width="2"/>
+                    <text x="25" y="85" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="Inter" font-size="12" font-weight="700" letter-spacing="0.05em">RAW DATA</text>
+                  </g>
+
+                  <!-- GPU Cluster Node (Middle) -->
+                  <g transform="translate(190, 110)">
+                    <!-- Chip outline -->
+                    <rect x="0" y="0" width="60" height="60" rx="6" fill="rgba(240, 193, 75, 0.08)" stroke="#f0c14b" stroke-width="2" class="c18-chip-pulse"/>
+                    <rect x="12" y="12" width="36" height="36" rx="3" fill="rgba(240, 193, 75, 0.2)" stroke="#f0c14b" stroke-width="1.5"/>
+                    <circle cx="30" cy="30" r="7" fill="#f0c14b" class="c18-core-glow"/>
+                    <!-- Circuit details -->
+                    <line x1="-8" y1="18" x2="0" y2="18" stroke="#f0c14b" stroke-width="1.5"/>
+                    <line x1="-8" y1="30" x2="0" y2="30" stroke="#f0c14b" stroke-width="1.5"/>
+                    <line x1="-8" y1="42" x2="0" y2="42" stroke="#f0c14b" stroke-width="1.5"/>
+                    <line x1="60" y1="18" x2="68" y2="18" stroke="#f0c14b" stroke-width="1.5"/>
+                    <line x1="60" y1="30" x2="68" y2="30" stroke="#f0c14b" stroke-width="1.5"/>
+                    <line x1="60" y1="42" x2="68" y2="42" stroke="#f0c14b" stroke-width="1.5"/>
+                    <text x="30" y="85" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="Inter" font-size="12" font-weight="700" letter-spacing="0.05em">GPU CLUSTER</text>
+                  </g>
+
+                  <!-- Model Node (Right) -->
+                  <g transform="translate(370, 110)">
+                    <!-- Top Face -->
+                    <polygon points="30,0 60,12 30,24 0,12" fill="rgba(240, 193, 75, 0.3)" stroke="#f0c14b" stroke-width="1.5"/>
+                    <!-- Left Face -->
+                    <polygon points="0,12 30,24 30,55 0,43" fill="rgba(240, 193, 75, 0.1)" stroke="#f0c14b" stroke-width="1.5"/>
+                    <!-- Right Face -->
+                    <polygon points="30,24 60,12 60,43 30,55" fill="rgba(240, 193, 75, 0.2)" stroke="#f0c14b" stroke-width="1.5"/>
+                    <circle cx="30" cy="27" r="9" fill="rgba(255,255,255,0.95)" class="c18-model-pulse"/>
+                    <text x="30" y="85" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="Inter" font-size="12" font-weight="700" letter-spacing="0.05em">LLM MODEL</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="c18-card inference" id="c18-card-infer">
+            <div class="c18-card-content">
+              <div class="c18-text-side">
+                <div class="c18-card-header-row" style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                  <span class="c18-card-eyebrow" style="color: #1658FF;">THE SHIFT</span>
+                  <span class="c18-tech-badge blue">ACTIVE SCALING</span>
+                </div>
+                <div class="c18-card-title" style="color: #1658FF;">INFERENCE</div>
+                <div class="c18-inference-sub">SAAS RUN-RATE</div>
+                <div class="c18-details-list" style="margin-top: 15px; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 15px; width: 100%;">
+                  <div class="c18-details-item" style="display: flex; justify-content: space-between; width: 100%; font-size: 14px; margin-bottom: 6px;"><span class="c18-details-label" style="color: rgba(255,255,255,0.4); font-family: 'Inter', sans-serif;">API QUERIES</span><span class="c18-details-value" style="color: #ffffff; font-weight:700; font-family: 'Inter', sans-serif;">1.2B / Day</span></div>
+                  <div class="c18-details-item" style="display: flex; justify-content: space-between; width: 100%; font-size: 14px; margin-bottom: 6px;"><span class="c18-details-label" style="color: rgba(255,255,255,0.4); font-family: 'Inter', sans-serif;">TARGET LATENCY</span><span class="c18-details-value" style="color: #ffffff; font-weight:700; font-family: 'Inter', sans-serif;">&lt; 15ms</span></div>
+                  <div class="c18-details-item" style="display: flex; justify-content: space-between; width: 100%; font-size: 14px;"><span class="c18-details-label" style="color: rgba(255,255,255,0.4); font-family: 'Inter', sans-serif;">REVENUE MULT.</span><span class="c18-details-value" style="color: #1658FF; font-weight:700; font-family: 'Inter', sans-serif;">24x SaaS</span></div>
+                </div>
+              </div>
+              <div class="c18-diagram-side">
+                <svg class="c18-diagram-svg" viewBox="0 0 460 300" width="100%" height="100%">
+                  <!-- Converging background lines -->
+                  <path d="M 66 58 L 370 140" stroke="rgba(22, 88, 255, 0.1)" stroke-width="4" stroke-linecap="round" fill="none"/>
+                  <path d="M 66 140 L 370 140" stroke="rgba(22, 88, 255, 0.1)" stroke-width="4" stroke-linecap="round" fill="none"/>
+                  <path d="M 66 222 L 370 140" stroke="rgba(22, 88, 255, 0.1)" stroke-width="4" stroke-linecap="round" fill="none"/>
+                  
+                  <!-- Flowing active paths -->
+                  <path id="c18-flow-infer-1" class="c18-flow-line blue" d="M 66 58 L 370 140" stroke="#1658FF" stroke-width="4" fill="none"/>
+                  <path id="c18-flow-infer-2" class="c18-flow-line blue" d="M 66 140 L 370 140" stroke="#1658FF" stroke-width="4" fill="none"/>
+                  <path id="c18-flow-infer-3" class="c18-flow-line blue" d="M 66 222 L 370 140" stroke="#1658FF" stroke-width="4" fill="none"/>
+
+                  <!-- Clients Stack (Left) -->
+                  <!-- Client 1 -->
+                  <g transform="translate(30, 30)">
+                    <rect x="0" y="0" width="36" height="24" rx="3" fill="rgba(22, 88, 255, 0.08)" stroke="#1658FF" stroke-width="1.5"/>
+                    <line x1="8" y1="24" x2="28" y2="24" stroke="#1658FF" stroke-width="1.5"/>
+                    <line x1="18" y1="24" x2="18" y2="30" stroke="#1658FF" stroke-width="1.5"/>
+                    <line x1="12" y1="30" x2="24" y2="30" stroke="#1658FF" stroke-width="1.5"/>
+                    <text x="18" y="42" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-family="Inter" font-size="9" font-weight="700" letter-spacing="0.05em">CLIENT</text>
+                  </g>
+                  <!-- Client 2 -->
+                  <g transform="translate(30, 112)">
+                    <rect x="0" y="0" width="36" height="24" rx="3" fill="rgba(22, 88, 255, 0.08)" stroke="#1658FF" stroke-width="1.5"/>
+                    <line x1="8" y1="24" x2="28" y2="24" stroke="#1658FF" stroke-width="1.5"/>
+                    <line x1="18" y1="24" x2="18" y2="30" stroke="#1658FF" stroke-width="1.5"/>
+                    <line x1="12" y1="30" x2="24" y2="30" stroke="#1658FF" stroke-width="1.5"/>
+                    <text x="18" y="42" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-family="Inter" font-size="9" font-weight="700" letter-spacing="0.05em">CLIENT</text>
+                  </g>
+                  <!-- Client 3 -->
+                  <g transform="translate(30, 194)">
+                    <rect x="0" y="0" width="36" height="24" rx="3" fill="rgba(22, 88, 255, 0.08)" stroke="#1658FF" stroke-width="1.5"/>
+                    <line x1="8" y1="24" x2="28" y2="24" stroke="#1658FF" stroke-width="1.5"/>
+                    <line x1="18" y1="24" x2="18" y2="30" stroke="#1658FF" stroke-width="1.5"/>
+                    <line x1="12" y1="30" x2="24" y2="30" stroke="#1658FF" stroke-width="1.5"/>
+                    <text x="18" y="42" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-family="Inter" font-size="9" font-weight="700" letter-spacing="0.05em">CLIENT</text>
+                  </g>
+
+                  <!-- Central Model Server Node (Right) -->
+                  <g transform="translate(370, 110)">
+                    <!-- Top Face -->
+                    <polygon points="30,0 60,12 30,24 0,12" fill="rgba(22, 88, 255, 0.3)" stroke="#1658FF" stroke-width="1.5"/>
+                    <!-- Left Face -->
+                    <polygon points="0,12 30,24 30,55 0,43" fill="rgba(22, 88, 255, 0.1)" stroke="#1658FF" stroke-width="1.5"/>
+                    <!-- Right Face -->
+                    <polygon points="30,24 60,12 60,43 30,55" fill="rgba(22, 88, 255, 0.2)" stroke="#1658FF" stroke-width="1.5"/>
+                    <circle cx="30" cy="27" r="9" fill="rgba(255,255,255,0.95)" class="c18-model-pulse-blue"/>
+                    <text x="30" y="85" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="Inter" font-size="12" font-weight="700" letter-spacing="0.05em">LLM MODEL</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <svg class="c18-arrow-svg" viewBox="0 0 1080 1920">
+          <defs>
+            <marker id="c18-arrowhead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1658FF" />
+            </marker>
+          </defs>
+          <path id="c18-shift-arrow" class="c18-arrow-path" d="M 540 835 L 540 915" marker-end="url(#c18-arrowhead)" />
+        </svg>
+
+        <svg class="c18-lasso-svg" viewBox="0 0 1080 1920">
+          <path id="c18-lasso" class="c18-lasso-path" d="M 45 915 h 990 v 530 h -990 z" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- CUT 19 — Dynamic Donut Spend Chart -->
+    <div id="cut-19" class="scene bg-dark-stage clip" data-start="7.173" data-duration="4.445" data-track-index="1">
+      <div class="drift">
+        <div class="c19-donut-card" id="c19-donut-card-container">
+          <div class="c19-card-header">
+            <div class="c19-chart-title">AI SPEND SPLIT</div>
+            <div class="c19-chart-subtitle">UP UNTIL NOW</div>
+          </div>
+          
+          <div class="c19-donut-wrapper">
+            <svg class="c19-donut-svg" viewBox="0 0 340 340">
+              <circle class="c19-donut-bg-circle" cx="170" cy="170" r="150" />
+              <circle class="c19-donut-active-circle" id="c19-donut-active" cx="170" cy="170" r="150" />
+            </svg>
+            <div class="c19-center-stat">
+              <div class="c19-big-percent" id="c19-percentage-stat">
+                <span class="pct">0%</span>
+                <svg class="c19-underline-svg" viewBox="0 0 300 20" preserveAspectRatio="none">
+                  <path class="c19-underline-path" id="c19-underline" d="M 10 10 L 290 10" />
+                </svg>
+              </div>
+              <div class="c19-stat-label">TRAINING</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUT 20 — Donut Morph & Inference Growth Bars -->
+    <div id="cut-20" class="scene bg-dark-stage clip" data-start="11.618" data-duration="5.629" data-track-index="1">
+      <div class="drift">
+        <div class="c20-bars-card" id="c20-bars-card-container">
+          <div class="c19-card-header">
+            <div class="c19-chart-title">GLOBAL INFERENCE MARKET</div>
+            <div class="c19-chart-subtitle" style="color: #1658FF;">MASSIVE SHIFT INCOMING</div>
+          </div>
+          
+          <div class="c20-chart-area">
+            <div class="c20-gridlines">
+              <div class="c20-gridline"></div>
+              <div class="c20-gridline"></div>
+              <div class="c20-gridline"></div>
+              <div class="c20-gridline"></div>
+            </div>
+            
+            <div class="c20-bar-group">
+              <div class="c20-bar exp" id="c20-bar-exp">
+                <div class="c20-bar-val">$12B</div>
+              </div>
+              <div class="c20-bar-label">2024</div>
+            </div>
+            
+            <div class="c20-bar-group">
+              <div class="c20-bar proj" id="c20-bar-proj">
+                <div class="c20-bar-val">$180B</div>
+              </div>
+              <div class="c20-bar-label">2028</div>
+            </div>
+          </div>
+          
+          <div class="c20-growth-tag" id="c20-growth-tag-stamp">15× GROWTH</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUT 21 — Woven Phone Device & Margin Squeeze -->
+    <div id="cut-21" class="scene bg-dark-stage clip" data-start="17.247" data-duration="3.110" data-track-index="1">
+      <div class="drift">
+        <div class="c21-flash-overlay" id="c21-impact-flash"></div>
+        
+        <div class="c21-crush-container" id="c21-crush-container-wrapper">
+          <!-- TOP SLAB (REVENUE) -->
+          <div class="c21-slab top-revenue" id="c21-slab-top">
+            <div class="c21-slab-label">REVENUE LIMIT</div>
+          </div>
+          
+          <!-- MIDDLE DYNAMIC GAP (MARGINS) -->
+          <div class="c21-margin-gap" id="c21-margin-gap">
+            <div class="c21-laser-core" id="c21-laser"></div>
+            
+            <!-- Metric Display 1: 78% Peak (Green) -->
+            <div class="c21-display-metric peak" id="c21-metric-peak">
+              <div class="c21-eyebrow">Q1 2026 PEAK</div>
+              <div class="c21-number">78%</div>
+              <div class="c21-sub">GROSS MARGIN</div>
+            </div>
+            
+            <!-- Metric Display 2: 64% Squeeze (Red Warning) -->
+            <div class="c21-display-metric squeeze" id="c21-metric-squeeze" style="opacity: 0; transform: scale(1.6);">
+              <div class="c21-eyebrow-red">✦ SQUEEZE WARNING ✦</div>
+              <div class="c21-number-red">64%</div>
+              <div class="c21-sub-red">PROJECTED LIMIT</div>
+            </div>
+          </div>
+          
+          <!-- BOTTOM SLAB (COSTS) -->
+          <div class="c21-slab bottom-costs" id="c21-slab-bottom">
+            <div class="c21-slab-label">PRODUCTION COSTS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUT 22 — AMD Performance Card Climax -->
+    <div id="cut-22" class="scene bg-dark-stage clip" data-start="20.357" data-duration="3.676" data-track-index="1">
+      <div class="drift">
+        <img class="c17-keynote-photo" src="../assets/lisa-su-keynote.png" style="opacity: 0.12;" alt="Lisa Su Keynote">
+        <div class="veil veil-full"></div>
+        
+        <div class="c22-amd-card" id="c22-winner-card">
+          <div class="c22-card-header">
+            <div class="c22-logo-circle">
+              <svg class="c22-amd-logo" viewBox="0 0 100 100">
+                <path d="M80 20 L20 80 H60 L90 50 Z" fill="#ffffff" />
+                <path d="M20 20 L50 50 H80 L50 20 Z" fill="#ffffff" />
+              </svg>
+            </div>
+            <div class="c22-header-text">
+              <div class="c22-eyebrow">THE CHIP</div>
+              <div class="c22-title">AMD MI300X PLATFORM</div>
+            </div>
+          </div>
+          
+          <img class="c22-chip-image" id="c22-chip-render" src="../assets/chip-hero.png" alt="AMD MI300X Chip">
+          
+          <div class="c22-perf-box">
+            <div class="c22-perf-stat">2.4×</div>
+            <div class="c22-perf-label">PRICE-PERFORMANCE ADVANTAGE</div>
+          </div>
+        </div>
+        
+        <div class="c22-stamp-wrapper" id="c22-stamp">
+          <div class="c22-winner-stamp">
+            <div class="c22-stamp-text">WINNER</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMBINED OUTRO — Fractional Trading, Bite-Sized Learning, Wealth Outro -->
+    <div id="cut-23" class="scene bg-dark-stage clip" data-start="24.033" data-duration="16.09" data-track-index="1">
+      <div class="drift">
+        
+        <!-- Static Top Header (Unified logo and eyebrows) -->
+        <div class="c25-header" id="c25-logo">
+          <img class="c25-logo-small" src="../assets/bloom-logo-with-name-white.svg" alt="Bloom Logo">
+        </div>
+        
+        <!-- Eyebrows that fade in/out during each part of the outro -->
+        <div class="c25-eyebrow-top" id="eyebrow-fractional">FRACTIONAL TRADING</div>
+        <div class="c25-eyebrow-top" id="eyebrow-learning">BITE-SIZED LEARNING</div>
+        <div class="c25-eyebrow-top" id="eyebrow-wealth">BUILD YOUR WEALTH</div>
+
+        <!-- Center Content 1: Fractional Trading (Cut 23 content) -->
+        <div class="c23-card-wrapper" id="c23-brokerage-card">
+          <div class="c23-mag7-container" id="c23-mag7-grid">
+            <div class="c23-mag7-row row-1">
+              <div class="c23-stock-circle" id="c23-aapl">
+                <img src="../assets/AAPL.png" alt="Apple">
+              </div>
+              <div class="c23-stock-circle" id="c23-msft">
+                <img src="../assets/MSFT.png" alt="Microsoft">
+              </div>
+              <div class="c23-stock-circle" id="c23-googl">
+                <img src="../assets/GOOGL.png" alt="Google">
+              </div>
+            </div>
+            <div class="c23-mag7-row row-2">
+              <div class="c23-stock-circle" id="c23-amzn">
+                <img src="../assets/AMZN.png" alt="Amazon">
+              </div>
+              <div class="c23-stock-circle" id="c23-nvda">
+                <img src="../assets/NVDA.png" alt="NVIDIA">
+              </div>
+              <div class="c23-stock-circle" id="c23-meta">
+                <img src="../assets/META.png" alt="Meta">
+              </div>
+              <div class="c23-stock-circle" id="c23-tsla">
+                <img src="../assets/TSLA.png" alt="Tesla">
+              </div>
+            </div>
+          </div>
+          
+          <div class="c23-divider" id="c23-divider">
+            <span class="c23-divider-line"></span>
+          </div>
+          
+          <div class="c23-dollar-badge" id="c23-dollar-card">
+            <span class="c23-dollar-label" style="font-size: 34px; letter-spacing: 0.18em; color: rgba(255, 255, 255, 0.6); margin-bottom: 12px;">START WITH</span>
+            <div class="c23-dollar-amount" style="display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 24px; perspective: 1000px; margin: 15px 0;">
+              <span class="c23-dollar-text" style="font-size: 76px; line-height: 1; margin: 0;">One dollar</span>
+              <img id="c23-dollar-coin" src="../assets/dollar-coin.png" alt="Gold Dollar Coin" style="height: 130px; width: 130px; border-radius: 50%; object-fit: contain; transform-style: preserve-3d; filter: drop-shadow(0 10px 25px rgba(240, 193, 75, 0.35));">
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Content 2: Bite-Sized Learning (Cut 24 content) -->
+        <div class="c24-bg-card" id="c24-bg-card"></div>
+        <div class="c24-chat-container" id="c24-chat-thread">
+          <div class="c24-chat-message user" id="c24-msg-user">
+            <div class="c24-chat-avatar user-avatar">U</div>
+            <div class="c24-chat-bubble user-bubble">
+              "Explain me AMD price jump in 2026"
+            </div>
+          </div>
+          <div class="c24-chat-message bloomie" id="c24-msg-bloomie">
+            <div class="c24-chat-avatar bloomie-avatar">
+              <img src="../assets/icon-bloomie.png" alt="Bloomie AI">
+            </div>
+            <div class="c24-chat-bubble bloomie-bubble">
+              <div class="c24-chat-title">BLOOMIE AI</div>
+              <div class="c24-chat-text">"Translate complex jargon into simple, 5-minute lessons!"</div>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="c24-checklist-card" id="c24-checklist">
+          <div class="c24-checklist-header">WHAT YOU'LL MASTER:</div>
+          <div class="c24-checklist-row">
+            <span class="c24-check">
+              <svg class="c24-check-svg" viewBox="0 0 24 24">
+                <path class="c24-check-path" d="M4.5 12.75l4.25 4.25 10.75-11" />
+              </svg>
+            </span>
+            <div class="c24-text-group">
+              <span class="c24-text">300+ LESSONS</span>
+              <span class="c24-desc">Bite-sized, jargon-free visual modules</span>
+            </div>
+          </div>
+          <div class="c24-checklist-row">
+            <span class="c24-check">
+              <svg class="c24-check-svg" viewBox="0 0 24 24">
+                <path class="c24-check-path" d="M4.5 12.75l4.25 4.25 10.75-11" />
+              </svg>
+            </span>
+            <div class="c24-text-group">
+              <span class="c24-text">EARNINGS FRAMEWORK</span>
+              <span class="c24-desc">The exact system used by Wall Street pros</span>
+            </div>
+          </div>
+          <div class="c24-checklist-row">
+            <span class="c24-check">
+              <svg class="c24-check-svg" viewBox="0 0 24 24">
+                <path class="c24-check-path" d="M4.5 12.75l4.25 4.25 10.75-11" />
+              </svg>
+            </span>
+            <div class="c24-text-group">
+              <span class="c24-text">GAMIFIED PRACTICE</span>
+              <span class="c24-desc">Interactive challenges to lock in knowledge</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Content 3: Wealth Outro (Cut 25 content) -->
+        <div class="c25-mobile-showcase" id="c25-mobile-showcase">
+          <div class="c25-phone-mock c25-phone-left">
+            <img src="../assets/mockup-safe.png" alt="Bloom Safe Mockup">
+          </div>
+          <div class="c25-phone-mock c25-phone-right">
+            <img src="../assets/ask-screen-2.png" alt="Bloom AI Mentor Showcase">
+          </div>
+        </div>
+ 
+        
+
+      </div>
+    </div>
+
+    <!-- Act 3 voiceover (scene-04/05) lives in root index.html with absolute data-starts (36.684s / 60.717s). -->
+
+    <!-- Act 3 Base Atmospheric SFX & Dramatic Base Subdrops -->
+    <audio id="sfx-subdrop-c21" class="clip" data-start="18.616" data-duration="7.50" data-track-index="3" src="../assets/sfx/Subdrop Low 02.wav" data-volume="0.4"></audio>
+    <audio id="sfx-subdrop-c22" class="clip" data-start="20.316" data-duration="7.50" data-track-index="6" src="../assets/sfx/Subdrop Low 02.wav" data-volume="0.45"></audio>
+
+    <!-- Act 3 Cut-by-Cut Transition Whooshes -->
+    <audio id="sfx-whoosh-c17" class="clip" data-start="0.00" data-duration="0.64" data-track-index="4" src="../assets/sfx/Whoosh Fast 01.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c18" class="clip" data-start="3.066" data-duration="0.66" data-track-index="4" src="../assets/sfx/Whoosh Fast 02.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c19" class="clip" data-start="7.116" data-duration="0.64" data-track-index="4" src="../assets/sfx/Whoosh Fast 01.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c20" class="clip" data-start="11.516" data-duration="0.66" data-track-index="4" src="../assets/sfx/Whoosh Fast 02.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c21" class="clip" data-start="17.166" data-duration="0.64" data-track-index="4" src="../assets/sfx/Whoosh Fast 01.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c22" class="clip" data-start="20.316" data-duration="0.66" data-track-index="4" src="../assets/sfx/Whoosh Fast 02.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c23-logo" class="clip" data-start="24.033" data-duration="0.64" data-track-index="4" src="../assets/sfx/Whoosh Fast 01.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c23-brokerage" class="clip" data-start="24.416" data-duration="0.66" data-track-index="7" src="../assets/sfx/Whoosh Fast 02.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c23-card" class="clip" data-start="25.516" data-duration="0.64" data-track-index="4" src="../assets/sfx/Whoosh Fast 01.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c24" class="clip" data-start="30.23" data-duration="0.64" data-track-index="4" src="../assets/sfx/Whoosh Fast 01.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c25" class="clip" data-start="35.018" data-duration="0.66" data-track-index="4" src="../assets/sfx/Whoosh Fast 02.wav" data-volume="0.5"></audio>
+
+    <!-- Act 3 Animation highlights (Stamps, reveals, glass taps, chat pops) -->
+    <audio id="sfx-glass-c17" class="clip" data-start="0.516" data-duration="1.65" data-track-index="7" src="../assets/sfx/glass-macos-sound-fx-glass.wav" data-volume="0.6"></audio>
+    <audio id="sfx-data-c19" class="clip" data-start="7.716" data-duration="2.38" data-track-index="5" src="../assets/sfx/data-reveal-sound-6460.mp3" data-volume="0.4"></audio>
+    <audio id="sfx-stamp-c20" class="clip" data-start="13.116" data-duration="1.02" data-track-index="7" src="../assets/sfx/bounce.mp3" data-volume="0.5"></audio>
+    <audio id="sfx-stamp-c21" class="clip" data-start="18.616" data-duration="1.02" data-track-index="7" src="../assets/sfx/bounce.mp3" data-volume="0.6"></audio>
+    <audio id="sfx-stamp-winner" class="clip" data-start="21.516" data-duration="1.02" data-track-index="7" src="../assets/sfx/bounce.mp3" data-volume="0.6"></audio>
+    <audio id="sfx-stock-circles" class="clip" data-start="24.666" data-duration="1.10" data-track-index="5" src="../assets/sfx/digital-bell-ding-demo-309885.mp3" data-volume="0.35"></audio>
+    <audio id="sfx-bell-coin" class="clip" data-start="25.816" data-duration="1.10" data-track-index="5" src="../assets/sfx/digital-bell-ding-demo-309885.mp3" data-volume="0.35"></audio>
+    <audio id="sfx-bell-chat" class="clip" data-start="30.466" data-duration="1.10" data-track-index="5" src="../assets/sfx/digital-bell-ding-demo-309885.mp3" data-volume="0.35"></audio>
+    <audio id="sfx-checklist-c24" class="clip" data-start="32.466" data-duration="2.38" data-track-index="5" src="../assets/sfx/data-reveal-sound-6460.mp3" data-volume="0.4"></audio>
+    <audio id="sfx-glass-c25" class="clip" data-start="35.366" data-duration="1.65" data-track-index="7" src="../assets/sfx/glass-macos-sound-fx-glass.wav" data-volume="0.6"></audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/CustomEase.min.js"></script>
+    <script>
+      (function () {
+        var S = '[data-composition-id="act3-shift"] ';
+        var ROOT = '[data-composition-id="act3-shift"]';
+        // Times below are kept as ORIGINAL absolute video times; at() rebases them
+        // to this sub-composition's local 0 (the parent clip starts at T0 = 36.684s).
+        var T0 = 36.684;
+        var at = function (t) { return Math.round((t - T0) * 1000) / 1000; };
+
+        gsap.registerPlugin(CustomEase);
+        CustomEase.create("snapIn", "0.22, 1, 0.36, 1");
+        CustomEase.create("settle", "0.16, 1, 0.3, 1");
+        CustomEase.create("hardIn", "0.6, 0, 0.1, 1");
+        CustomEase.create("springSettle", "0.175, 0.885, 0.32, 1.15");
+        CustomEase.create("softSettle", "0.25, 1, 0.5, 1");
+
+        window.__timelines = window.__timelines || {};
+        var tl = gsap.timeline({ paused: true });
+
+        var CUTS = [
+          { id: "#cut-17", start: 36.684, dur: 3.116 },
+          { id: "#cut-18", start: 39.800, dur: 4.057 },
+          { id: "#cut-19", start: 43.857, dur: 4.445 },
+          { id: "#cut-20", start: 48.302, dur: 5.629 },
+          { id: "#cut-21", start: 53.931, dur: 3.110 },
+          { id: "#cut-22", start: 57.041, dur: 3.676 },
+          { id: "#cut-23", start: 60.717, dur: 16.09 }
+        ];
+
+        // ── Path-length setup (Act 3 SVG draw-on elements) ──
+        var c18ShiftArrow = document.querySelector(S + "#c18-shift-arrow");
+        var c18Lasso = document.querySelector(S + "#c18-lasso");
+        var c19Underline = document.querySelector(S + "#c19-underline");
+        var c18ShiftArrowLen = c18ShiftArrow.getTotalLength();
+        var c18LassoLen = c18Lasso.getTotalLength();
+        var c19UnderlineLen = c19Underline.getTotalLength();
+
+        gsap.set(S + "#c18-shift-arrow", { strokeDasharray: c18ShiftArrowLen, strokeDashoffset: c18ShiftArrowLen });
+        gsap.set(S + "#c18-lasso", { strokeDasharray: c18LassoLen, strokeDashoffset: c18LassoLen });
+        gsap.set(S + "#c19-underline", { strokeDasharray: c19UnderlineLen, strokeDashoffset: c19UnderlineLen });
+        gsap.set(S + "#c21-slab-top", { y: 0 });
+        gsap.set(S + "#c21-slab-bottom", { y: 0 });
+        gsap.set(S + "#c21-margin-gap", { height: 320 });
+        gsap.set(S + "#c21-metric-peak", { opacity: 1, scale: 1 });
+        gsap.set(S + "#c21-metric-squeeze", { opacity: 0, scale: 1.6 });
+        gsap.set(S + "#c21-impact-flash", { opacity: 0 });
+        gsap.set(S + ".c24-check-path", { strokeDasharray: 30, strokeDashoffset: 30 });
+
+        // ── Cut visibility + camera drift ──
+        CUTS.forEach(function (c, i) {
+          tl.set(S + c.id, { display: "block", opacity: 1 }, at(c.start));
+          var others = CUTS.filter(function (_, j) { return j !== i; }).map(function (o) { return S + o.id; });
+          tl.set(others, { display: "none", opacity: 0 }, at(c.start));
+          var dir = (i % 2 === 0) ? 1 : -1;
+          tl.fromTo(S + c.id + " .drift",
+            { scale: 1.00, x: 0 },
+            { scale: 1.03, x: 10 * dir, duration: c.dur, ease: "none", overwrite: "auto" },
+            at(c.start));
+        });
+
+        // Cut 17 — Lisa Su Keynote Stage Reveal
+        tl.fromTo(S + "#c17-glass", { y: 150, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, ease: "settle" }, at(37.20));
+        tl.fromTo(S + "#cut-17 .c17-pill", { x: 30, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.4, ease: "snapIn" }, at(37.60));
+
+        // Cut 18 — Twin-Card Comparison Mapping
+        tl.fromTo([S + "#c18-card-train", S + "#c18-card-infer"],
+          { y: 120, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, stagger: 0.12, ease: "settle" },
+          at(40.00));
+        tl.to(S + "#c18-shift-arrow", { strokeDashoffset: 0, duration: 0.5, ease: "snapIn" }, at(40.80));
+        tl.to(S + "#c18-lasso", { strokeDashoffset: 0, duration: 0.4, ease: "snapIn" }, at(41.30));
+        tl.fromTo(S + ".c18-flow-line.gold", { strokeDashoffset: 0 }, { strokeDashoffset: -120, duration: 4.057, ease: "none" }, at(39.800));
+        tl.fromTo(S + ".c18-flow-line.blue", { strokeDashoffset: 0 }, { strokeDashoffset: -120, duration: 4.057, ease: "none" }, at(39.800));
+
+        // Cut 19 — Dynamic Donut Spend Chart
+        tl.fromTo(S + "#c19-donut-card-container", { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.65, ease: "springSettle" }, at(44.00));
+        tl.to(S + "#c19-donut-active", { strokeDashoffset: 94.25, duration: 0.9, ease: "settle" }, at(44.40));
+        var c19TickerVal = { val: 0 };
+        tl.to(c19TickerVal, {
+          val: 90,
+          duration: 0.8,
+          ease: "settle",
+          onUpdate: function () {
+            var pctEl = document.querySelector(S + "#c19-percentage-stat .pct");
+            if (pctEl) pctEl.textContent = Math.round(c19TickerVal.val) + "%";
+          }
+        }, at(44.80));
+        tl.to(S + "#c19-underline", { opacity: 1, strokeDashoffset: 0, duration: 0.35, ease: "snapIn" }, at(45.60));
+
+        // Cut 20 — Donut Morph & Inference Growth Bars
+        tl.fromTo(S + "#c20-bars-card-container", { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "springSettle" }, at(48.50));
+        tl.fromTo([S + "#c20-bar-exp", S + "#c20-bar-proj"], { scaleY: 0 }, { scaleY: 1, duration: 0.8, stagger: 0.15, ease: "settle" }, at(48.90));
+        tl.fromTo(S + "#c20-growth-tag-stamp", { scale: 2.0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.35, ease: "springSettle" }, at(49.80));
+
+        // Cut 21 — Woven Mechanical Margin Squeeze
+        tl.fromTo(S + "#c21-crush-container-wrapper", { y: 1200 }, { y: 0, duration: 0.65, ease: "springSettle" }, at(54.05));
+
+        // THE SQUEEZE IMPACT (t = 55.30s)
+        tl.to(S + "#c21-slab-top", { y: 136, duration: 0.15, ease: "snapIn" }, at(55.30));
+        tl.to(S + "#c21-slab-bottom", { y: -136, duration: 0.15, ease: "snapIn" }, at(55.30));
+        tl.to(S + "#c21-margin-gap", { height: 48, duration: 0.15, ease: "snapIn" }, at(55.30));
+        tl.to(S + "#c21-laser", { borderTopColor: "#ff3d00", duration: 0.15 }, at(55.30));
+        tl.to(S + "#c21-metric-peak", { opacity: 0, scale: 0.6, duration: 0.15, ease: "snapOut" }, at(55.30));
+        tl.to(S + "#c21-metric-squeeze", { opacity: 1, scale: 1.0, duration: 0.25, ease: "springSettle" }, at(55.30));
+        tl.fromTo(S + "#c21-impact-flash", { opacity: 0 }, { opacity: 0.4, duration: 0.05 }, at(55.30));
+        tl.to(S + "#c21-impact-flash", { opacity: 0, duration: 0.2 }, at(55.35));
+        tl.fromTo(ROOT, { y: 0 }, { y: 8, duration: 0.03, repeat: 7, yoyo: true, ease: "sine.inOut" }, at(55.30));
+        tl.set(ROOT, { y: 0 }, at(55.55));
+
+        // Cut 22 — AMD MI300X Performance Card & Winner Stamp Climax
+        tl.fromTo(S + "#c22-winner-card",
+          { scale: 0.6, rotateY: -80, rotateX: 15, opacity: 0, z: -200 },
+          { scale: 1, rotateY: 0, rotateX: 0, opacity: 1, z: 0, duration: 0.8, ease: "settle" },
+          at(57.15));
+        tl.fromTo(S + "#c22-chip-render", { x: 150, opacity: 0 }, { x: 0, opacity: 0.95, duration: 0.6, ease: "settle" }, at(57.50));
+        tl.fromTo(S + "#c22-stamp",
+          { scale: 3.0, opacity: 0, rotate: -30 },
+          { scale: 1, opacity: 0.95, rotate: -15, duration: 0.25, ease: "springSettle" },
+          at(58.20));
+        tl.fromTo(ROOT, { y: 0 }, { y: 6, duration: 0.04, repeat: 5, yoyo: true, ease: "sine.inOut" }, at(58.45));
+        tl.set(ROOT, { y: 0 }, at(58.69));
+
+        // ── COMBINED OUTRO — Cuts 23/24/25 (within cut-23 scene) ──
+        tl.from(S + "#c25-logo", { y: -20, opacity: 0, duration: 0.5, ease: "settle" }, at(60.717));
+
+        // PHASE 1: Fractional Trading
+        tl.from(S + "#eyebrow-fractional", { y: -10, opacity: 0, duration: 0.5, ease: "settle" }, at(60.85));
+        tl.from(S + "#c23-brokerage-card", { y: 500, scale: 0.9, opacity: 0, duration: 0.95, ease: "springSettle" }, at(61.10));
+        tl.from(S + "#cut-23 .c23-stock-circle", { scale: 0, rotate: -30, opacity: 0, duration: 0.65, ease: "springSettle", stagger: 0.08 }, at(61.35));
+        tl.from(S + "#c23-divider", { scaleX: 0, opacity: 0, duration: 0.65, ease: "softSettle" }, at(61.90));
+        tl.from(S + "#c23-dollar-card", { y: 60, scale: 0.8, opacity: 0, duration: 0.75, ease: "springSettle" }, at(62.20));
+        tl.from(S + "#c23-dollar-coin", { scale: 0, opacity: 0, duration: 0.75, ease: "springSettle" }, at(62.50));
+        tl.fromTo(S + "#c23-dollar-coin", { rotationY: 0 }, { rotationY: 360 * 2, duration: 4.2, ease: "none" }, at(62.20));
+        tl.from(S + "#c23-brokerage-card .c23-dollar-text", { y: 15, opacity: 0, duration: 0.65, ease: "settle" }, at(62.40));
+        tl.to(S + "#c23-dollar-card", { scale: 1.02, duration: 0.55, repeat: 1, yoyo: true, ease: "sine.inOut" }, at(63.45));
+
+        // Phase 1 Transition Out
+        tl.to(S + "#eyebrow-fractional", { opacity: 0, y: -20, duration: 0.4, ease: "power2.in" }, at(66.4));
+        tl.to(S + "#c23-brokerage-card", { opacity: 0, y: -100, scale: 0.9, duration: 0.45, ease: "power2.in" }, at(66.4));
+
+        // PHASE 2: Bite-Sized Learning
+        tl.from(S + "#eyebrow-learning", { y: 20, opacity: 0, duration: 0.45, ease: "settle" }, at(66.914));
+        tl.from(S + "#c24-bg-card", { y: 80, scale: 0.9, opacity: 0, duration: 0.65, ease: "springSettle" }, at(67.15));
+        tl.from(S + "#c24-chat-thread", { y: 80, scale: 0.9, opacity: 0, duration: 0.65, ease: "springSettle" }, at(67.15));
+        tl.from(S + "#c24-checklist", { y: 80, opacity: 0, duration: 0.7, ease: "settle" }, at(68.95));
+        tl.from(S + "#c24-checklist .c24-checklist-row", { x: -40, opacity: 0, duration: 0.45, ease: "springSettle", stagger: 0.15 }, at(69.15));
+        tl.to(S + "#c24-checklist .c24-check-path", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out", stagger: 0.15 }, at(69.45));
+
+        // Phase 2 Transition Out
+        tl.to(S + "#eyebrow-learning", { opacity: 0, y: -20, duration: 0.4, ease: "power2.in" }, at(71.2));
+        tl.to(S + "#c24-bg-card", { opacity: 0, y: -100, scale: 0.9, duration: 0.45, ease: "power2.in" }, at(71.2));
+        tl.to(S + "#c24-chat-thread", { opacity: 0, y: -100, scale: 0.9, duration: 0.45, ease: "power2.in" }, at(71.2));
+        tl.to(S + "#c24-checklist", { opacity: 0, y: 100, scale: 0.9, duration: 0.45, ease: "power2.in" }, at(71.25));
+
+        // PHASE 3: Play, Earn, CTA Outro
+        tl.from(S + "#eyebrow-wealth", { y: 20, opacity: 0, duration: 0.45, ease: "settle" }, at(71.702));
+        tl.from(S + "#c25-mobile-showcase", { opacity: 0, scale: 0.8, duration: 0.6, ease: "springSettle" }, at(72.05));
+        tl.from(S + "#cut-23 .c25-phone-left", { x: -180, y: 80, rotate: -25, opacity: 0, duration: 0.85, ease: "springSettle" }, at(72.15));
+        tl.from(S + "#cut-23 .c25-phone-right", { x: 180, y: -80, rotate: 25, opacity: 0, duration: 0.85, ease: "springSettle" }, at(72.30));
+        
+
+        window.__timelines["act3-shift"] = tl;
+      })();
+
+    </script>
+  </div>
+</template>

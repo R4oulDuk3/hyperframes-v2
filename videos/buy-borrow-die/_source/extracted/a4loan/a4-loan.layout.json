@@ -1,0 +1,18 @@
+{
+  "source": "_source/sheets/a4-loan.png",
+  "frame": [
+    1152,
+    2048
+  ],
+  "elements": [
+    {
+      "file": "a4-loan_01.png",
+      "x": 179,
+      "y": 435,
+      "w": 818,
+      "h": 1172,
+      "cx": 587,
+      "cy": 1020
+    }
+  ]
+}

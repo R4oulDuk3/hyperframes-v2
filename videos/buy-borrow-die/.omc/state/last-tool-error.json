@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"Copy-Item \\\"C:\\\\Users\\\\User\\\\git\\\\bloom-hyperframes-v2\\\\videos\\\\buy-borrow-die\\\\_source\\\\extracted\\\\a5heir\\\\a5-heir_01.png\\\" \\\"C:\\\\Users\\\\User\\\\git\\\\bloom-hyperframes-v2\\\\videos\\\\buy-borro...",
+  "error": "Exit code 127\n/usr/bin/bash: line 1: Copy-Item: command not found",
+  "timestamp": "2026-05-27T19:59:03.329Z",
+  "retry_count": 4
+}

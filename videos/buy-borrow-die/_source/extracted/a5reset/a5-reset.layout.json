@@ -1,0 +1,18 @@
+{
+  "source": "_source/sheets/a5-reset.png",
+  "frame": [
+    1152,
+    2048
+  ],
+  "elements": [
+    {
+      "file": "a5-reset_01.png",
+      "x": 111,
+      "y": 496,
+      "w": 923,
+      "h": 897,
+      "cx": 572,
+      "cy": 944
+    }
+  ]
+}

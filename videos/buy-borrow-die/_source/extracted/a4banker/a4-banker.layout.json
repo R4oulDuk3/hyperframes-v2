@@ -1,0 +1,18 @@
+{
+  "source": "C:\\Users\\User\\git\\bloom-hyperframes-v2\\videos\\buy-borrow-die\\_source\\sheets\\a4-banker.png",
+  "frame": [
+    1152,
+    2048
+  ],
+  "elements": [
+    {
+      "file": "a4-banker_01.png",
+      "x": 213,
+      "y": 224,
+      "w": 716,
+      "h": 1568,
+      "cx": 570,
+      "cy": 1007
+    }
+  ]
+}

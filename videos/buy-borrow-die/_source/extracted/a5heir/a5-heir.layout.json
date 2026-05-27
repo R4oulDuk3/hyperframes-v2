@@ -1,0 +1,18 @@
+{
+  "source": "_source/sheets/a5-heir.png",
+  "frame": [
+    1152,
+    2048
+  ],
+  "elements": [
+    {
+      "file": "a5-heir_01.png",
+      "x": 274,
+      "y": 328,
+      "w": 636,
+      "h": 1399,
+      "cx": 591,
+      "cy": 1027
+    }
+  ]
+}

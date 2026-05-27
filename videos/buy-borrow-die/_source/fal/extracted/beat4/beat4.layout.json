@@ -1,0 +1,18 @@
+{
+  "source": "assets/fal/storyboard/cyan/beat4.png",
+  "frame": [
+    1152,
+    2048
+  ],
+  "elements": [
+    {
+      "file": "beat4_01.png",
+      "x": 69,
+      "y": 313,
+      "w": 1033,
+      "h": 1364,
+      "cx": 585,
+      "cy": 994
+    }
+  ]
+}
