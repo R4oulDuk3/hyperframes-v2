@@ -40,6 +40,16 @@ A new beat (scene) every **1–3 seconds, deliberately varied**. Rapid-fire beat
 slightly longer beats to let a concept land. Avoid a monotonous fixed cadence — variation is what
 makes it feel alive. The narrator's sentence boundaries are natural beat boundaries.
 
+**No beat runs longer than ~3s as a single static moment.** If a sentence takes 5–6s to speak,
+that's not one beat — it's 2–3 sub-beats, each landing a new visual on a new keyword. A long beat
+with one action stalls and viewers drop. This bites hardest in outros/CTAs (the "get the app"
+ending), which tend to sprawl into slow product slides — break them into punchy sub-beats:
+"own a slice" → slice pops; "AMD" → logo stamps on it; "$1" → price pill slams. If you catch
+yourself writing a 5s+ beat, split it.
+
+Keep total runtime punchy (~45–70s). The most "lecture-y" stretch (the deep mechanism explainer)
+is usually the one to tighten — retention drops in long expository runs.
+
 ## Density — 2–3+ animated assets per beat (non-negotiable)
 
 Every 2–3s beat must have **more than two assets, each animating in at its own moment**. A beat
@@ -68,6 +78,13 @@ that appear across beats. These are generated once (Phase 3 gallery) and reused 
 beat-specific new elements need fresh generation. In the storyboard, tag each asset **REUSE**
 (from the shared pool) vs **NEW**. This keeps generation count and cost down and the cast
 consistent.
+
+**Keep the tags consistent** — an asset's first appearance is **NEW**, every later appearance is
+**REUSE**, and every **REUSE** must point to something that's actually defined as **NEW**
+somewhere (or pre-exists in `assets/layers/`). Don't tag the same asset NEW in one beat and REUSE
+in another, and don't reference a REUSE asset that was never generated — the asset-generation
+phase will either double-generate it or guess. Maintain the asset pool list as the single source
+of truth and make every beat's assets resolve to it.
 
 ## Bridge beats — no dead transitions
 

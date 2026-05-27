@@ -1,7 +1,0 @@
-{
-  "tool_name": "Read",
-  "tool_input_preview": "{\"file_path\":\"\\\\tmp\\\\bbdcheck\\\\frame_9.5.png\"}",
-  "error": "File does not exist. Note: your current working directory is C:\\Users\\User\\git\\bloom-hyperframes-v2.",
-  "timestamp": "2026-05-27T18:14:28.897Z",
-  "retry_count": 4
-}

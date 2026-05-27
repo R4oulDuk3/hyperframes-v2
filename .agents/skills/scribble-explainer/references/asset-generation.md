@@ -64,6 +64,25 @@ Layer the prompt in this order:
   cast PNG so the face/outfit stay consistent).
 - For objects/labels (charts, signs, stamps), the style ref alone is usually enough.
 
+## Charts, cards, stamps, "UI" — generate them as doodle assets too
+
+Data visuals are part of the art, not an exception. A line/bar/donut chart is a **crayon-drawn
+wobbly chart** on cyan; a stat badge ("+115%") is a **hand-drawn wobbly badge**; an approval
+stamp is a **wobbly rubber-stamp drawing**; a "card" is a **wobbly drawn card** with hand-lettered
+text. Generate and extract these exactly like characters and props.
+
+Do NOT reach for clean HTML/CSS/SVG charts, cards, or stamps because they're quick — a crisp
+infographic element next to wobbly doodles looks like two different videos and breaks the whole
+piece (this was a real failure: a storyboard routed half its beats through "html-css + svg" and
+would have rendered as a polished dashboard with doodle stickers). HTML/CSS is reserved for
+**layout, the paper background, and plain caption text** — nothing that should look hand-drawn,
+and never glassmorphism/gradients/polished UI.
+
+Prompt these like any asset: "a crude hand-drawn wobbly line chart with a green crayon arrow
+shooting up, flat fills, thick uneven outline … on solid cyan #00FFFF, no clean lines." If a
+chart needs to animate (a line growing, a number ticking), you can still build that motion in the
+composition, but the *look* must come from drawn assets, not styled DOM.
+
 ## Phase 3: the shared-asset gallery checkpoint
 
 Before generating per-beat scenes, generate the **recurring cast + key props** as their own
