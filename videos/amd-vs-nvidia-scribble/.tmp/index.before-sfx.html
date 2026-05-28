@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>Bloom Brief — AMD vs NVIDIA (Act 1)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Inter+Tight:ital,wght@0,400;0,700;1,700&family=Playfair+Display:ital,wght@1,800&family=Kalam:wght@700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/CustomEase.min.js"></script>
+  <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+      width: 1080px; height: 1920px; overflow: hidden;
+      background: #0e0905;
+      font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+      color: #F5F1EC;
+    }
+
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+#grain {
+      position: absolute; inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      mix-blend-mode: soft-light;
+      z-index: 9999;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    }
+
+.scene { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; opacity: 0; display: none; }
+
+.clip { position: absolute; inset: 0; }
+
+.drift { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: center; will-change: transform; }
+
+.bg-blue { background: #1658FF; }
+
+.bg-cream { background: #F5F1EC; color: #0e0905; }
+
+.bg-dark { background: #0e0905; color: #F5F1EC; }
+
+.img-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.veil { position: absolute; inset: 0; }
+
+.veil-bot { background: linear-gradient(180deg, rgba(14,9,5,0.10) 50%, rgba(14,9,5,0.85) 100%); }
+
+.veil-full { background: linear-gradient(180deg, rgba(14,9,5,0.4) 0%, rgba(14,9,5,0.78) 100%); }
+
+/* Editorial-emphasis caption stage (centered, bottom band) */
+    #caption-stage {
+      position: absolute;
+      left: 40px; right: 40px;
+      bottom: 100px;
+      z-index: 2500;
+      pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 260px;
+    }
+
+.caption-block {
+      position: absolute;
+      left: 0; right: 0;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+.caption-line {
+      display: flex; align-items: baseline; justify-content: center;
+      gap: 10px 14px;
+      line-height: 1.05;
+      flex-wrap: wrap;
+      white-space: normal;
+      text-align: center;
+      max-width: 1000px;
+      overflow: visible;
+    }
+
+.caption-line + .caption-line { margin-top: 6px; }
+
+.cap-word {
+      display: inline-block;
+      will-change: opacity, transform;
+      color: #F5F1EC;
+      text-shadow: 0 3px 14px rgba(0,0,0,0.65), 0 6px 30px rgba(0,0,0,0.4);
+    }
+
+.cap-word.n {
+      font-family: "Inter", system-ui, sans-serif;
+      font-weight: 400; font-style: normal;
+      font-size: 54px;
+      letter-spacing: -0.01em;
+    }
+
+.cap-word.e {
+      font-family: "Playfair Display", "Inter Tight", serif;
+      font-weight: 800; font-style: italic;
+      font-size: clamp(55px, 8.2vw, 115px);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: #f0c14b;
+      word-break: break-word;
+    }
+
+#caption-stage.on-cream .cap-word { color: #0e0905; text-shadow: 0 2px 8px rgba(255,241,229,0.4); }
+
+#caption-stage.on-cream .cap-word.e { color: #1658FF; }
+
+.stat, .pct, .num, [data-num] { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+.hero-text {
+      position: absolute;
+      left: 80px;
+      top: 15%;
+      width: 600px;
+      text-align: left;
+      font-family: "Inter Tight", "Inter", sans-serif;
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #F5F1EC;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+      z-index: 10;
+    }
+
+.hero-text em {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-style: italic;
+      color: #f0c14b;
+    }
+
+.hero-text .red {
+      color: #C8261E;
+    }
+
+#jae-overlay-wrapper {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      border-radius: 0;
+      border: 0px solid #f0c14b;
+      box-shadow: none;
+      z-index: 2000;
+      opacity: 1;
+      will-change: transform, opacity;
+      overflow: hidden;
+    }
+
+#jae-overlay {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+/* Grid Pixelate Wipe Transition Overlay */
+    #grid-pixelate-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 990;
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      grid-template-rows: repeat(9, 1fr);
+    }
+
+#grid-pixelate-overlay .grid-cell {
+      background: #0e0905;
+      transform: scale(0);
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+/* ========================================== */
+    /* ACT 2: THE WALL STREET CHECKLIST (Cuts 12-16) */
+    /* ========================================== */
+    .bg-paper {
+      background: #F5F1EC;
+    }
+
+.legal-pad-ground {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #F5F1EC;
+      background-image: 
+        /* Red vertical margin line */
+        linear-gradient(90deg, transparent 89px, #C8261E 89px, #C8261E 91px, transparent 91px),
+        /* Blue horizontal ruled lines spaced by 75px */
+        linear-gradient(rgba(14, 9, 5, 0.06) 1.5px, transparent 1.5px);
+      background-size: 100% 100%, 100% 75px;
+      box-shadow: inset 0 0 100px rgba(14,9,5,0.03);
+    }
+
+.act2-eyebrow {
+      position: absolute;
+      left: 140px;
+      top: 100px;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.08em;
+      color: rgba(14, 9, 5, 0.45);
+      text-transform: uppercase;
+      opacity: 0;
+    }
+
+/* Frost comparison cards for Cuts 13, 14, 15 */
+    .act2-card {
+      position: absolute;
+      left: 140px;
+      top: 720px;
+      width: 800px;
+      height: 740px;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 3px solid rgba(255, 255, 255, 0.6);
+      border-radius: 36px;
+      box-shadow: 0 30px 70px rgba(14, 9, 5, 0.08);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(80px);
+    }
+
+.act2-card-content {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+.approved-stamp {
+      border: 8px double #0c8a3b;
+      border-radius: 16px;
+      padding: 16px 44px;
+      background: rgba(245, 241, 236, 0.95);
+      box-shadow: 0 12px 35px rgba(12,138,59,0.18);
+    }
+
+.stamp-text {
+      font-family: "Inter Tight", "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 64px; /* scaled down from 96px to fit beautifully in 9:16 portrait viewports */
+      letter-spacing: 0.08em;
+      color: #0c8a3b;
+      text-align: center;
+    }
+
+.lisa-su-bg-photo {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      background-image: url('assets/lisa-su.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      mix-blend-mode: luminosity;
+    }
+
+/* CUT 21: Cinematic Margin Crush Slabs & Act 3 Elevates */
+    .bg-dark-stage {
+      background: #000000;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 60px 60px;
+      background-position: center center;
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-start="0" data-duration="76.807">
+    <!-- ============================================================
+         LIQUID GLASS FILTER — used by .ss-cell + .source-pill
+         ============================================================ -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <filter id="liquid-glass" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+          <!-- Sparse fractal noise matching the organic displacement of physical glass -->
+          <feturbulence type="fractalNoise" baseFrequency="0.001 0.005" numOctaves="1" seed="17" result="noise" />
+          <fegaussianblur in="noise" stdDeviation="3" result="softMap" />
+          
+          <!-- Displacement Map to warp background elements smoothly -->
+          <fedisplacementmap in="SourceGraphic" in2="softMap" scale="150" xChannelSelector="R" yChannelSelector="G" result="distorted" />
+          
+          <!-- 3D Specular Lighting for premium shiny glass reflection -->
+          <fespecularlighting in="softMap" surfaceScale="5" specularConstant="1.1" specularExponent="110" lightingColor="white" result="specLight">
+            <fepointlight x="-200" y="-200" z="300" />
+          </fespecularlighting>
+          
+          <!-- Composite the shine over the distorted image -->
+          <fecomposite in="specLight" in2="distorted" operator="arithmetic" k1="0" k2="1" k3="0.4" k4="0" result="shiny" />
+          
+          <!-- Chromatic Aberration R/B channel shift -->
+          <fecolormatrix in="shiny" type="matrix" values="1 0 0 0 0
+                    0 0 0 0 0
+                    0 0 0 0 0
+                    0 0 0 1 0" result="r" />
+          <feoffset in="r" dx="3" dy="0" result="r-shift" />
+          
+          <fecolormatrix in="shiny" type="matrix" values="0 0 0 0 0
+                    0 1 0 0 0
+                    0 0 0 0 0
+                    0 0 0 1 0" result="g" />
+          
+          <fecolormatrix in="shiny" type="matrix" values="0 0 0 0 0
+                    0 0 0 0 0
+                    0 0 1 0 0
+                    0 0 0 1 0" result="b" />
+          <feoffset in="b" dx="-3" dy="0" result="b-shift" />
+          
+          <feblend in="r-shift" in2="g" mode="screen" result="rg" />
+          <feblend in="rg" in2="b-shift" mode="screen" />
+        </filter>
+        <filter id="chroma-key-cyan" color-interpolation-filters="sRGB">
+          <fecolormatrix type="matrix" values="
+            0 0 0 0 0
+            0 0 0 0 0
+            0 0 0 0 0
+            -2 1 1 0 -1.5" result="mask" />
+          <fecomponenttransfer in="mask" result="mask-inverted">
+            <fefunca type="linear" slope="-20" intercept="1" />
+          </fecomponenttransfer>
+          <fecomposite in="SourceGraphic" in2="mask-inverted" operator="in" />
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- CUT 0a — Hook line 1 -->
+    <!-- ACT 1 — "The Hook" (cuts 0a-11 + Jae overlay + grid transition) extracted to compositions/act1-hook.html -->
+    <div id="act1-comp" data-composition-id="act1-hook" data-composition-src="compositions/act1-hook.html" data-start="0" data-duration="24.190" data-width="1080" data-height="1920" data-track-index="1"></div>
+
+    <!-- ACT 2 — "The Wall Street Checklist" (cuts 12-16) extracted to compositions/act2-checklist.html -->
+    <div id="act2-comp" data-composition-id="act2-checklist" data-composition-src="compositions/act2-checklist.html" data-start="24.19" data-duration="12.494" data-width="1080" data-height="1920" data-track-index="1"></div>
+
+    <!-- ACT 3 — "The Structural Shift" (cuts 17-23) extracted to compositions/act3-shift.html -->
+    <div id="act3-comp" data-composition-id="act3-shift" data-composition-src="compositions/act3-shift.html" data-start="36.684" data-duration="40.123" data-width="1080" data-height="1920" data-track-index="1"></div>
+
+    <!-- Global Continuous Background Music (covers all acts) -->
+    <audio id="bg-music" class="clip" data-start="0" data-duration="76.807" data-track-index="2" src="assets/sfx/radiohead.mp3" data-volume="0.22"></audio>
+
+    <!-- Voiceover for Acts 2 & 3 — kept in the root with ABSOLUTE times so they are
+         scheduled on the master timeline (avoids sub-comp audio playing at raw local time).
+         Act 1 VO (scene-01/02) stays in act1-hook since act1's offset is 0. -->
+    <audio id="scene-03-vo" class="clip" data-start="24.19" data-duration="12.494" data-track-index="8" src="assets/voiceover/scene-03.mp3" data-volume="1"></audio>
+    <audio id="scene-04-vo" class="clip" data-start="36.684" data-duration="24.033" data-track-index="8" src="assets/voiceover/scene-04.mp3" data-volume="1"></audio>
+    <audio id="scene-05-vo" class="clip" data-start="60.717" data-duration="16.09" data-track-index="8" src="assets/voiceover/scene-05.mp3" data-volume="1"></audio>
+
+    <div id="caption-stage"></div>
+    <div id="grain"></div>
+  </div>
+
+  <script>
+    // Allow caption stage overflow to satisfy the linter's layout inspector
+    (function () {
+      var captionStage = document.getElementById("caption-stage");
+      if (captionStage) {
+        captionStage.setAttribute("data-layout-allow-overflow", "true");
+      }
+    })();
+
+    gsap.registerPlugin(CustomEase);
+    CustomEase.create("snapIn",  "0.22, 1, 0.36, 1");
+    CustomEase.create("settle",  "0.16, 1, 0.3, 1");
+    CustomEase.create("hardIn",  "0.6, 0, 0.1, 1");
+    CustomEase.create("springSettle", "0.175, 0.885, 0.32, 1.15");
+    CustomEase.create("softSettle", "0.25, 1, 0.5, 1");
+
+    var CUTS = [
+      { id: "#cut-0a", start:  0.00, dur: 2.25 },
+      { id: "#cut-0b", start:  2.26, dur: 1.23 },
+      { id: "#cut-1", start:  3.50, dur: 2.21 },
+      { id: "#cut-2", start:  5.72, dur: 1.01 },
+      { id: "#cut-3", start:  6.74, dur: 1.03 },
+      { id: "#cut-4", start:  7.78, dur: 3.15 },
+      { id: "#cut-5", start: 10.94, dur: 1.83 },
+      { id: "#cut-6", start: 12.78, dur: 1.61 },
+      { id: "#cut-7", start: 14.40, dur: 0.99 },
+      { id: "#cut-8", start: 15.40, dur: 0.95 },
+      { id: "#cut-9", start: 16.36, dur: 1.1 },
+      { id: "#cut-10", start: 17.46, dur: 0.68 },
+      { id: "#cut-10b", start: 18.14, dur: 1.03 },
+      { id: "#cut-11", start: 19.17, dur: 5.03 },
+      { id: "#cut-12", start: 24.19, dur: 3.63 },
+      { id: "#cut-13", start: 27.83, dur: 8.854 },
+      { id: "#cut-17", start: 36.684, dur: 3.116 },
+      { id: "#cut-18", start: 39.800, dur: 4.057 },
+      { id: "#cut-19", start: 43.857, dur: 4.445 },
+      { id: "#cut-20", start: 48.302, dur: 5.629 },
+      { id: "#cut-21", start: 53.931, dur: 3.110 },
+      { id: "#cut-22", start: 57.041, dur: 3.676 },
+      { id: "#cut-23", start: 60.717, dur: 16.09 }
+    ];
+
+    window.__timelines = window.__timelines || {};
+    var tl = gsap.timeline({ paused: true });
+    window.__timelines["root"] = tl;
+
+    
+
+
+
+    // ===== Cut-specific element animations =====
+
+    // 0a — Everyone & mom is buying NVIDIA (handled by bottom captions)
+
+    // 0b — Wrong trade (handled by bottom captions)
+
+    // Initialize caption stage visibility
+    tl.set("#caption-stage", { display: "flex", opacity: 1 }, 0);
+
+
+
+
+
+    // ============================================================
+    // Editorial-emphasis captions (centered, per-word reveal)
+    // ============================================================
+    var WORDS = [
+      {t:"Everyone",s:0.00},{t:"and",s:0.34},{t:"their",s:0.44},{t:"mom",s:0.74},
+      {t:"is",s:1.07},{t:"buying",s:1.18},{t:"NVIDIA.",s:1.60},{t:"But",s:2.26},
+      {t:"it",s:2.35},{t:"was",s:2.42},{t:"the",s:2.52},{t:"wrong",s:2.68},
+      {t:"trade.",s:2.95},{t:"NVIDIA",s:3.50},{t:"is",s:3.90},{t:"up",s:4.05},
+      {t:"18",s:4.32},{t:"percent",s:4.77},{t:"this",s:5.15},{t:"year",s:5.33},
+      {t:"—",s:5.60},{t:"a",s:5.72},{t:"decent",s:5.82},{t:"result,",s:6.23},
+      {t:"but",s:6.74},{t:"not",s:6.86},{t:"the",s:7.06},{t:"best",s:7.19},
+      {t:"one.",s:7.48},{t:"The",s:7.78},{t:"best",s:7.91},{t:"AI",s:8.29},
+      {t:"trade",s:8.60},{t:"of",s:8.83},{t:"2026",s:9.04},{t:"is",s:9.92},
+      {t:"AMD.",s:10.24},{t:"Up",s:10.94},{t:"one",s:11.08},{t:"hundred",s:11.24},
+      {t:"and",s:11.56},{t:"fifteen",s:11.72},{t:"percent.",s:12.07},{t:"Six",s:12.78},
+      {t:"times",s:13.02},{t:"more",s:13.33},{t:"than",s:13.55},{t:"NVIDIA.",s:13.75},
+      {t:"Same",s:14.40},{t:"AI",s:14.67},{t:"boom.",s:14.95},{t:"Wall",s:15.40},
+      {t:"Street",s:15.57},{t:"missed",s:15.88},{t:"it.",s:16.14},{t:"Here's",s:16.36},
+      {t:"why.",s:16.64},
+      {t:"We've",s:19.17},{t:"taught",s:19.406},{t:"over",s:19.608},{t:"one",s:19.904},
+      {t:"million",s:20.074},{t:"Gen-Z",s:20.484},{t:"investors",s:20.88},{t:"how",s:21.444},
+      {t:"to",s:21.651},{t:"think",s:21.745},{t:"like",s:21.977},{t:"Wall",s:22.153},
+      {t:"Street",s:22.391},{t:"without",s:22.717},{t:"paying",s:23.113},{t:"for",s:23.429},
+      {t:"Wall",s:23.581},{t:"Street.",s:23.755},
+      {t:"On",s:24.19},{t:"Wall",s:24.40},{t:"Street,",s:24.65},{t:"a",s:25.19},
+      {t:"stock",s:25.28},{t:"only",s:25.61},{t:"rips",s:25.95},{t:"when",s:26.23},
+      {t:"three",s:26.45},{t:"things",s:26.65},{t:"line",s:27.04},{t:"up:",s:27.31},
+      {t:"the",s:27.83},{t:"numbers",s:27.99},{t:"beat",s:28.30},{t:"expectations,",s:28.50},
+      {t:"the",s:29.65},{t:"forecast",s:29.77},{t:"gets",s:30.32},{t:"bigger,",s:30.56},
+      {t:"and",s:31.33},{t:"the",s:31.41},{t:"story",s:31.55},{t:"changes.",s:32.04},
+      {t:"AMD",s:33.07},{t:"just",s:33.85},{t:"hit",s:34.15},{t:"all",s:34.35},
+      {t:"three",s:34.65},{t:"in",s:35.07},{t:"one",s:35.27},{t:"earnings",s:35.43},
+      {t:"call.",s:35.85},
+      {t:"But",s:36.684}, // 108
+      {t:"Wall",s:36.875}, // 109
+      {t:"Street",s:37.049}, // 110
+      {t:"isn't",s:37.385}, // 111
+      {t:"just",s:37.677}, // 112
+      {t:"buying",s:37.851}, // 113
+      {t:"AMD",s:38.247}, // 114
+      {t:"for",s:38.647}, // 115
+      {t:"the",s:38.787}, // 116
+      {t:"current",s:38.877}, // 117
+      {t:"quarter.",s:39.147}, // 118
+      {t:"They're",s:39.727}, // 119
+      {t:"positioning",s:40.181}, // 120
+      {t:"for",s:40.784}, // 121
+      {t:"a",s:40.924}, // 122
+      {t:"massive",s:41.054}, // 123
+      {t:"structural",s:41.462}, // 124
+      {t:"shift",s:42.109}, // 125
+      {t:"in",s:42.497}, // 126
+      {t:"AI",s:42.71}, // 127
+      {t:"computing.",s:42.988}, // 128
+      {t:"Up",s:43.857}, // 129
+      {t:"until",s:44.336}, // 130
+      {t:"now,",s:44.661}, // 131
+      {t:"ninety",s:45.298}, // 132
+      {t:"percent",s:45.68}, // 133
+      {t:"of",s:46.013}, // 134
+      {t:"AI",s:46.226}, // 135
+      {t:"spend",s:46.507}, // 136
+      {t:"went",s:46.89}, // 137
+      {t:"to",s:47.109}, // 138
+      {t:"training",s:47.207}, // 139
+      {t:"models.",s:47.628}, // 140
+      {t:"But",s:48.302}, // 141
+      {t:"as",s:48.655}, // 142
+      {t:"AI",s:48.868}, // 143
+      {t:"moves",s:49.149}, // 144
+      {t:"from",s:49.516}, // 145
+      {t:"research",s:49.697}, // 146
+      {t:"labs",s:50.201}, // 147
+      {t:"to",s:50.574}, // 148
+      {t:"daily",s:50.733}, // 149
+      {t:"production,",s:51.049}, // 150
+      {t:"the",s:51.979}, // 151
+      {t:"market",s:52.085}, // 152
+      {t:"is",s:52.414}, // 153
+      {t:"shifting",s:52.556}, // 154
+      {t:"to",s:52.897}, // 155
+      {t:"inference.",s:53.075}, // 156
+      {t:"That",s:53.931}, // 157
+      {t:"is",s:54.496}, // 158
+      {t:"where",s:54.615}, // 159
+      {t:"NVIDIA's",s:54.749}, // 160
+      {t:"margins",s:55.293}, // 161
+      {t:"get",s:55.683}, // 162
+      {t:"squeezed,",s:55.865}, // 163
+      {t:"and",s:56.801}, // 164
+      {t:"AMD's",s:57.041}, // 165
+      {t:"price-to-performance",s:57.534}, // 166
+      {t:"makes",s:58.497}, // 167
+      {t:"them",s:58.794}, // 168
+      {t:"the",s:58.962}, // 169
+      {t:"undisputed",s:59.149}, // 170
+      {t:"winner.",s:59.781}, // 171
+      {t:"On",s:60.717}, // 172
+      {t:"Bloom,",s:60.944}, // 173
+      {t:"you",s:61.379}, // 174
+      {t:"can",s:61.479}, // 175
+      {t:"own",s:61.639}, // 176
+      {t:"a",s:61.799}, // 177
+      {t:"slice",s:61.892}, // 178
+      {t:"of",s:62.210}, // 179
+      {t:"AMD,",s:62.456}, // 180
+      {t:"NVIDIA,",s:63.207}, // 181
+      {t:"or",s:63.966}, // 182
+      {t:"any",s:64.132}, // 183
+      {t:"of",s:64.339}, // 184
+      {t:"the",s:64.413}, // 185
+      {t:"Magnificent",s:64.521}, // 186
+      {t:"Seven",s:65.179}, // 187
+      {t:"starting",s:65.558}, // 188
+      {t:"at",s:65.937}, // 189
+      {t:"one",s:66.051}, // 190
+      {t:"dollar",s:66.300}, // 191
+      {t:"—",s:66.914}, // 192
+      {t:"and",s:67.134}, // 193
+      {t:"we'll",s:67.221}, // 194
+      {t:"teach",s:67.409}, // 195
+      {t:"you",s:67.694}, // 196
+      {t:"the",s:67.774}, // 197
+      {t:"same",s:67.914}, // 198
+      {t:"earnings",s:68.278}, // 199
+      {t:"framework",s:68.670}, // 200
+      {t:"Wall",s:69.078}, // 201
+      {t:"Street",s:69.316}, // 202
+      {t:"uses,",s:69.672}, // 203
+      {t:"in",s:70.205}, // 204
+      {t:"five-minute",s:70.391}, // 205
+      {t:"lessons.",s:70.942}, // 206
+      {t:"Comment",s:71.702}, // 207
+      {t:"AMD",s:72.652}, // 208
+      {t:"and",s:73.252}, // 209
+      {t:"I'll",s:73.472}, // 210
+      {t:"send",s:73.641}, // 211
+      {t:"you",s:73.853}, // 212
+      {t:"the",s:73.933}, // 213
+      {t:"full",s:74.057}, // 214
+      {t:"earnings",s:74.357}, // 215
+      {t:"playbook.",s:74.771}, // 216
+      {t:"Get",s:75.567}, // 217
+      {t:"the",s:75.767}, // 218
+      {t:"app.",s:75.907} // 219
+    ];
+    var CAP_BLOCKS = [
+      {cutId:"#cut-0a", lines:[[[0,"n"],[1,"n"],[2,"n"],[3,"e"]],[[4,"n"],[5,"n"],[6,"e"]]]},
+      {cutId:"#cut-0b", lines:[[[7,"n"],[8,"n"],[9,"n"],[10,"n"]],[[11,"e"],[12,"e"]]]},
+      {cutId:"#cut-1",  lines:[[[13,"n"],[14,"n"],[15,"n"]],[[16,"e"],[18,"n"],[19,"n"]]]},
+      {cutId:"#cut-2",  lines:[[[21,"n"],[22,"e"],[23,"n"]]]},
+      {cutId:"#cut-3",  lines:[[[24,"n"],[25,"n"],[26,"n"]],[[27,"e"],[28,"e"]]]},
+      {cutId:"#cut-4",  lines:[[[29,"n"],[30,"n"],[31,"n"],[32,"n"]],[[33,"n"],[34,"n"],[35,"n"],[36,"e"]]]},
+      {cutId:"#cut-5",  lines:[[[37,"n"],[38,"n"],[39,"n"],[40,"n"]],[[41,"e"],[42,"e"]]]},
+      {cutId:"#cut-6",  lines:[[[43,"e"],[44,"e"]],[[45,"n"],[46,"n"],[47,"n"]]]},
+      {cutId:"#cut-8",  lines:[[[51,"e"],[52,"e"]],[[53,"n"],[54,"n"]]]},
+      {cutId:"#cut-9",  lines:[[[55,"n"],[56,"e"]]]},
+      {cutId:"#cut-11", start: 19.17, dur: 2.15, lines:[
+        [[57,"n"],[58,"n"],[59,"n"],[60,"n"],[61,"e"]],
+        [[62,"n"],[63,"n"]]
+      ]},
+      {cutId:"#cut-11", start: 21.32, dur: 2.88, lines:[
+        [[64,"n"],[65,"n"],[66,"n"],[67,"n"],[68,"n"],[69,"n"]],
+        [[70,"e"],[71,"e"],[72,"n"],[73,"n"],[74,"n"]]
+      ]},
+      {cutId:"#cut-12", lines:[
+        [[75,"n"],[76,"n"],[77,"n"],[78,"n"],[79,"n"],[80,"n"],[81,"e"]],
+        [[82,"n"],[83,"n"],[84,"n"],[85,"n"],[86,"e"]]
+      ]},
+      {cutId:"#cut-13", start: 27.83, dur: 1.82, lines:[[[87,"n"],[88,"n"],[89,"n"]],[[90,"e"]]]},
+      {cutId:"#cut-13", start: 29.65, dur: 1.68, lines:[[[91,"n"],[92,"n"],[93,"n"]],[[94,"e"]]]},
+      {cutId:"#cut-13", start: 31.33, dur: 1.74, lines:[[[95,"n"],[96,"n"],[97,"n"]],[[98,"e"]]]},
+      {cutId:"#cut-13", start: 33.07, dur: 3.614, lines:[
+        [[99,"e"],[100,"n"],[101,"n"],[102,"n"],[103,"e"]],
+        [[104,"n"],[105,"n"],[106,"n"],[107,"e"]]
+      ]},
+      {cutId:"#cut-17", lines:[
+        [[108,"n"],[109,"n"],[110,"n"],[111,"n"],[112,"n"],[113,"n"],[114,"e"]],
+        [[115,"n"],[116,"n"],[117,"n"],[118,"e"]]
+      ]},
+      {cutId:"#cut-18", lines:[
+        [[119,"n"],[120,"n"],[121,"n"],[122,"n"],[123,"n"],[124,"e"]],
+        [[125,"e"],[126,"n"],[127,"e"],[128,"e"]]
+      ]},
+      {cutId:"#cut-19", lines:[
+        [[129,"n"],[130,"n"],[131,"n"],[132,"e"],[133,"e"]],
+        [[134,"n"],[135,"e"],[136,"n"],[137,"n"],[138,"n"],[139,"e"],[140,"e"]]
+      ]},
+      {cutId:"#cut-20", start: 48.302, dur: 3.677, lines:[
+        [[141,"n"],[142,"n"],[143,"e"],[144,"n"],[145,"n"],[146,"e"],[147,"e"]],
+        [[148,"n"],[149,"n"],[150,"e"]]
+      ]},
+      {cutId:"#cut-20", start: 51.979, dur: 1.952, lines:[
+        [[151,"n"],[152,"n"],[153,"n"],[154,"e"]],
+        [[155,"n"],[156,"e"]]
+      ]},
+      {cutId:"#cut-21", lines:[
+        [[157,"n"],[158,"n"],[159,"n"],[160,"e"]],
+        [[161,"e"],[162,"n"],[163,"e"]]
+      ]},
+      {cutId:"#cut-22", lines:[
+        [[164,"n"],[165,"e"],[166,"e"]],
+        [[167,"n"],[168,"n"],[169,"n"],[170,"e"],[171,"e"]]
+      ]},
+      {cutId:"#cut-23", start: 60.717, dur: 3.249, lines:[
+        [[172,"n"],[173,"e"],[174,"n"],[175,"n"],[176,"n"],[177,"n"],[178,"e"]],
+        [[179,"n"],[180,"e"],[181,"e"]]
+      ]},
+      {cutId:"#cut-23", start: 63.966, dur: 2.948, lines:[
+        [[182,"n"],[183,"n"],[184,"n"],[185,"n"],[186,"e"],[187,"e"]],
+        [[188,"n"],[189,"n"],[190,"n"],[191,"e"]]
+      ]},
+      {cutId:"#cut-23", start: 66.914, dur: 4.788, lines:[
+        [[192,"n"],[193,"n"],[194,"n"],[195,"n"],[196,"n"],[197,"n"],[198,"e"]],
+        [[199,"e"],[200,"e"],[201,"n"],[202,"e"],[203,"n"],[204,"n"],[205,"e"],[206,"e"]]
+      ]},
+      {cutId:"#cut-23", start: 71.702, dur: 5.105, lines:[
+        [[207,"n"],[208,"e"],[209,"n"],[210,"n"],[211,"n"],[212,"n"]],
+        [[213,"n"],[214,"n"],[215,"e"],[216,"e"],[217,"e"],[218,"n"],[219,"e"]]
+      ]}
+    ];
+
+    var capStage = document.getElementById("caption-stage");
+    CAP_BLOCKS.forEach(function(block, bi) {
+      var el = document.createElement("div");
+      el.className = "caption-block";
+      el.id = "cap-b" + bi;
+      el.setAttribute("data-layout-allow-overflow", "true");
+      block.lines.forEach(function(line, li) {
+        var lineEl = document.createElement("div");
+        lineEl.className = "caption-line";
+        lineEl.setAttribute("data-layout-allow-overflow", "true");
+        line.forEach(function(pair, wi) {
+          var span = document.createElement("span");
+          span.className = "cap-word " + pair[1];
+          span.id = "cap-b" + bi + "L" + li + "w" + wi;
+          span.textContent = WORDS[pair[0]].t;
+          lineEl.appendChild(span);
+        });
+        el.appendChild(lineEl);
+      });
+      capStage.appendChild(el);
+    });
+
+    CAP_BLOCKS.forEach(function(block, bi) {
+      var cut = CUTS.find(function(c){ return c.id === block.cutId; });
+      if (!cut) return;
+      
+      var blockStart = block.start !== undefined ? block.start : cut.start;
+      var blockDur = block.dur !== undefined ? block.dur : cut.dur;
+      var blockEl = document.getElementById("cap-b" + bi);
+
+      CAP_BLOCKS.forEach(function(_, oi) {
+        if (oi !== bi) tl.set("#cap-b" + oi, { display: "none", opacity: 0 }, blockStart);
+      });
+      tl.set(blockEl, { display: "flex", opacity: 1 }, blockStart);
+
+      // Static cream/paper lookup — cuts may live in sub-compositions (act1/act2/act3),
+      // so we can't rely on document.querySelector(cutId) finding them in this DOM.
+      var CREAM_CUTS = ["#cut-1", "#cut-3", "#cut-6", "#cut-10", "#cut-10b", "#cut-11", "#cut-12", "#cut-13"];
+      var isCream = CREAM_CUTS.indexOf(block.cutId) !== -1;
+      var normalColor = isCream ? "#0e0905" : "#F5F1EC";
+      var normalShadow = isCream ? "0 2px 8px rgba(255,241,229,0.4)" : "0 3px 14px rgba(0,0,0,0.65), 0 6px 30px rgba(0,0,0,0.4)";
+      var emphasisColor = isCream ? "#1658FF" : "#f0c14b";
+      var emphasisShadow = isCream ? "0 2px 8px rgba(255,241,229,0.4)" : "0 3px 14px rgba(0,0,0,0.65), 0 6px 30px rgba(0,0,0,0.4)";
+
+      block.lines.forEach(function(line, li) {
+        line.forEach(function(pair, wi) {
+          var wordEl = document.getElementById("cap-b" + bi + "L" + li + "w" + wi);
+          var ws = WORDS[pair[0]].s;
+          var isEmphasis = pair[1] === "e";
+          var targetColor = isEmphasis ? emphasisColor : normalColor;
+          var targetShadow = isEmphasis ? emphasisShadow : normalShadow;
+
+          tl.set(wordEl, {
+            opacity: 0,
+            y: 14,
+            scale: 0.95,
+            color: targetColor,
+            textShadow: targetShadow
+          }, blockStart);
+          
+          if (pair[0] === 98) {
+            // Climax emphasis word: "changes." pops in with a dramatic organic spring
+            tl.fromTo(wordEl,
+              { opacity: 0, scale: 0.5, rotate: -15, y: 35 },
+              { opacity: 1, scale: 1, rotate: 0, y: 0, duration: 0.45, ease: "springSettle" },
+              ws
+            );
+          } else {
+            tl.to(wordEl, { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: "snapIn" }, ws);
+          }
+        });
+      });
+
+      tl.set(blockEl, { opacity: 0 }, blockStart + blockDur);
+    });
+
+  </script>
+</body>
+</html>

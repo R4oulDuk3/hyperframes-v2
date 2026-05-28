@@ -1,0 +1,18 @@
+{
+  "source": "videos/amd-vs-nvidia/assets/layers/lisa-su-rocket.png",
+  "frame": [
+    1152,
+    2048
+  ],
+  "elements": [
+    {
+      "file": "lisa-su-rocket_01.png",
+      "x": 0,
+      "y": 271,
+      "w": 1092,
+      "h": 1777,
+      "cx": 545,
+      "cy": 1159
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "source": "videos/amd-vs-nvidia/assets/layers/split-engines.png",
+  "frame": [
+    1152,
+    2048
+  ],
+  "elements": [
+    {
+      "file": "split-engines_01.png",
+      "x": 3,
+      "y": 437,
+      "w": 584,
+      "h": 907,
+      "cx": 294,
+      "cy": 890
+    },
+    {
+      "file": "split-engines_02.png",
+      "x": 574,
+      "y": 272,
+      "w": 65,
+      "h": 1449,
+      "cx": 606,
+      "cy": 996
+    },
+    {
+      "file": "split-engines_03.png",
+      "x": 664,
+      "y": 542,
+      "w": 453,
+      "h": 1042,
+      "cx": 890,
+      "cy": 1062
+    }
+  ]
+}

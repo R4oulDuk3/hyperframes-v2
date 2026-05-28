@@ -1,0 +1,273 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+      width: 1080px; height: 1920px; overflow: hidden;
+      background: #0e0905;
+      font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+      color: #F5F1EC;
+    }
+
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+#grain {
+      position: absolute; inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      mix-blend-mode: soft-light;
+      z-index: 9999;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    }
+
+.scene { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; opacity: 0; display: none; }
+
+.clip { position: absolute; inset: 0; }
+
+.drift { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: center; will-change: transform; }
+
+.bg-blue { background: #1658FF; }
+
+.bg-cream { background: #F5F1EC; color: #0e0905; }
+
+.bg-dark { background: #0e0905; color: #F5F1EC; }
+
+.img-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.veil { position: absolute; inset: 0; }
+
+.veil-bot { background: linear-gradient(180deg, rgba(14,9,5,0.10) 50%, rgba(14,9,5,0.85) 100%); }
+
+.veil-full { background: linear-gradient(180deg, rgba(14,9,5,0.4) 0%, rgba(14,9,5,0.78) 100%); }
+
+/* Editorial-emphasis caption stage (centered, bottom band) */
+    #caption-stage {
+      position: absolute;
+      left: 40px; right: 40px;
+      bottom: 100px;
+      z-index: 2500;
+      pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 260px;
+    }
+
+.caption-block {
+      position: absolute;
+      left: 0; right: 0;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+.caption-line {
+      display: flex; align-items: baseline; justify-content: center;
+      gap: 10px 14px;
+      line-height: 1.05;
+      flex-wrap: wrap;
+      white-space: normal;
+      text-align: center;
+      max-width: 1000px;
+      overflow: visible;
+    }
+
+.caption-line + .caption-line { margin-top: 6px; }
+
+.cap-word {
+      display: inline-block;
+      will-change: opacity, transform;
+      color: #F5F1EC;
+      text-shadow: 0 3px 14px rgba(0,0,0,0.65), 0 6px 30px rgba(0,0,0,0.4);
+    }
+
+.cap-word.n {
+      font-family: "Inter", system-ui, sans-serif;
+      font-weight: 400; font-style: normal;
+      font-size: 54px;
+      letter-spacing: -0.01em;
+    }
+
+.cap-word.e {
+      font-family: "Playfair Display", "Inter Tight", serif;
+      font-weight: 800; font-style: italic;
+      font-size: clamp(55px, 8.2vw, 115px);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: #f0c14b;
+      word-break: break-word;
+    }
+
+#caption-stage.on-cream .cap-word { color: #0e0905; text-shadow: 0 2px 8px rgba(255,241,229,0.4); }
+
+#caption-stage.on-cream .cap-word.e { color: #1658FF; }
+
+.stat, .pct, .num, [data-num] { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+.hero-text {
+      position: absolute;
+      left: 80px;
+      top: 15%;
+      width: 600px;
+      text-align: left;
+      font-family: "Inter Tight", "Inter", sans-serif;
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #F5F1EC;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+      z-index: 10;
+    }
+
+.hero-text em {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-style: italic;
+      color: #f0c14b;
+    }
+
+.hero-text .red {
+      color: #C8261E;
+    }
+
+#jae-overlay-wrapper {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      border-radius: 0;
+      border: 0px solid #f0c14b;
+      box-shadow: none;
+      z-index: 2000;
+      opacity: 1;
+      will-change: transform, opacity;
+      overflow: hidden;
+    }
+
+#jae-overlay {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+/* Grid Pixelate Wipe Transition Overlay */
+    #grid-pixelate-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 990;
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      grid-template-rows: repeat(9, 1fr);
+    }
+
+#grid-pixelate-overlay .grid-cell {
+      background: #0e0905;
+      transform: scale(0);
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+/* ========================================== */
+    /* ACT 2: THE WALL STREET CHECKLIST (Cuts 12-16) */
+    /* ========================================== */
+    .bg-paper {
+      background: #F5F1EC;
+    }
+
+.legal-pad-ground {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #F5F1EC;
+      background-image: 
+        /* Red vertical margin line */
+        linear-gradient(90deg, transparent 89px, #C8261E 89px, #C8261E 91px, transparent 91px),
+        /* Blue horizontal ruled lines spaced by 75px */
+        linear-gradient(rgba(14, 9, 5, 0.06) 1.5px, transparent 1.5px);
+      background-size: 100% 100%, 100% 75px;
+      box-shadow: inset 0 0 100px rgba(14,9,5,0.03);
+    }
+
+.act2-eyebrow {
+      position: absolute;
+      left: 140px;
+      top: 100px;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.08em;
+      color: rgba(14, 9, 5, 0.45);
+      text-transform: uppercase;
+      opacity: 0;
+    }
+
+/* Frost comparison cards for Cuts 13, 14, 15 */
+    .act2-card {
+      position: absolute;
+      left: 140px;
+      top: 720px;
+      width: 800px;
+      height: 740px;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 3px solid rgba(255, 255, 255, 0.6);
+      border-radius: 36px;
+      box-shadow: 0 30px 70px rgba(14, 9, 5, 0.08);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(80px);
+    }
+
+.act2-card-content {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+.approved-stamp {
+      border: 8px double #0c8a3b;
+      border-radius: 16px;
+      padding: 16px 44px;
+      background: rgba(245, 241, 236, 0.95);
+      box-shadow: 0 12px 35px rgba(12,138,59,0.18);
+    }
+
+.stamp-text {
+      font-family: "Inter Tight", "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 64px; /* scaled down from 96px to fit beautifully in 9:16 portrait viewports */
+      letter-spacing: 0.08em;
+      color: #0c8a3b;
+      text-align: center;
+    }
+
+.lisa-su-bg-photo {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      background-image: url('assets/lisa-su.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      mix-blend-mode: luminosity;
+    }
+
+/* CUT 21: Cinematic Margin Crush Slabs & Act 3 Elevates */
+    .bg-dark-stage {
+      background: #000000;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 60px 60px;
+      background-position: center center;
+      position: relative;
+    }

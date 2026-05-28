@@ -1,0 +1,2134 @@
+<template id="act1-hook-template">
+  <div data-composition-id="act1-hook" data-width="1080" data-height="1920" data-duration="24.190">
+    <style>
+[data-composition-id="act1-hook"] * { margin: 0; padding: 0; box-sizing: border-box; }
+
+[data-composition-id="act1-hook"] html,
+[data-composition-id="act1-hook"] body {
+      width: 1080px; height: 1920px; overflow: hidden;
+      background: #0e0905;
+      font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+      color: #F5F1EC;
+    }
+
+[data-composition-id="act1-hook"] #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+[data-composition-id="act1-hook"] #grain {
+      position: absolute; inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      mix-blend-mode: soft-light;
+      z-index: 9999;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    }
+
+[data-composition-id="act1-hook"] .scene { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; opacity: 0; display: none; }
+
+[data-composition-id="act1-hook"] .clip { position: absolute; inset: 0; }
+
+[data-composition-id="act1-hook"] .drift { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: center; will-change: transform; }
+
+[data-composition-id="act1-hook"] .bg-blue { background: #1658FF; }
+
+[data-composition-id="act1-hook"] .bg-cream { background: #F5F1EC; color: #0e0905; }
+
+[data-composition-id="act1-hook"] .bg-dark { background: #0e0905; color: #F5F1EC; }
+
+[data-composition-id="act1-hook"] .img-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+[data-composition-id="act1-hook"] .veil { position: absolute; inset: 0; }
+
+[data-composition-id="act1-hook"] .veil-bot { background: linear-gradient(180deg, rgba(14,9,5,0.10) 50%, rgba(14,9,5,0.85) 100%); }
+
+[data-composition-id="act1-hook"] .veil-full { background: linear-gradient(180deg, rgba(14,9,5,0.4) 0%, rgba(14,9,5,0.78) 100%); }
+
+/* Editorial-emphasis caption stage (centered, bottom band) */
+    [data-composition-id="act1-hook"] #caption-stage {
+      position: absolute;
+      left: 40px; right: 40px;
+      bottom: 100px;
+      z-index: 2500;
+      pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 260px;
+    }
+
+[data-composition-id="act1-hook"] .caption-block {
+      position: absolute;
+      left: 0; right: 0;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+[data-composition-id="act1-hook"] .caption-line {
+      display: flex; align-items: baseline; justify-content: center;
+      gap: 10px 14px;
+      line-height: 1.05;
+      flex-wrap: wrap;
+      white-space: normal;
+      text-align: center;
+      max-width: 1000px;
+      overflow: visible;
+    }
+
+[data-composition-id="act1-hook"] .caption-line + .caption-line { margin-top: 6px; }
+
+[data-composition-id="act1-hook"] .cap-word {
+      display: inline-block;
+      will-change: opacity, transform;
+      color: #F5F1EC;
+      text-shadow: 0 3px 14px rgba(0,0,0,0.65), 0 6px 30px rgba(0,0,0,0.4);
+    }
+
+[data-composition-id="act1-hook"] .cap-word.n {
+      font-family: "Inter", system-ui, sans-serif;
+      font-weight: 400; font-style: normal;
+      font-size: 54px;
+      letter-spacing: -0.01em;
+    }
+
+[data-composition-id="act1-hook"] .cap-word.e {
+      font-family: "Playfair Display", "Inter Tight", serif;
+      font-weight: 800; font-style: italic;
+      font-size: clamp(55px, 8.2vw, 115px);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: #f0c14b;
+      word-break: break-word;
+    }
+
+[data-composition-id="act1-hook"] #caption-stage.on-cream .cap-word { color: #0e0905; text-shadow: 0 2px 8px rgba(255,241,229,0.4); }
+
+[data-composition-id="act1-hook"] #caption-stage.on-cream .cap-word.e { color: #1658FF; }
+
+[data-composition-id="act1-hook"] .stat,
+[data-composition-id="act1-hook"] .pct,
+[data-composition-id="act1-hook"] .num,
+[data-composition-id="act1-hook"] [data-num] { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+[data-composition-id="act1-hook"] .hero-text {
+      position: absolute;
+      left: 80px;
+      top: 15%;
+      width: 600px;
+      text-align: left;
+      font-family: "Inter Tight", "Inter", sans-serif;
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #F5F1EC;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+      z-index: 10;
+    }
+
+[data-composition-id="act1-hook"] .hero-text em {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-style: italic;
+      color: #f0c14b;
+    }
+
+[data-composition-id="act1-hook"] .hero-text .red {
+      color: #C8261E;
+    }
+
+[data-composition-id="act1-hook"] #jae-overlay-wrapper {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      border-radius: 0;
+      border: 0px solid #f0c14b;
+      box-shadow: none;
+      z-index: 2000;
+      opacity: 1;
+      will-change: transform, opacity;
+      overflow: hidden;
+    }
+
+[data-composition-id="act1-hook"] #jae-overlay {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+/* Grid Pixelate Wipe Transition Overlay */
+    [data-composition-id="act1-hook"] #grid-pixelate-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 990;
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      grid-template-rows: repeat(9, 1fr);
+    }
+
+[data-composition-id="act1-hook"] #grid-pixelate-overlay .grid-cell {
+      background: #0e0905;
+      transform: scale(0);
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+/* ========================================== */
+    /* ACT 2: THE WALL STREET CHECKLIST (Cuts 12-16) */
+    /* ========================================== */
+    [data-composition-id="act1-hook"] .bg-paper {
+      background: #F5F1EC;
+    }
+
+[data-composition-id="act1-hook"] .legal-pad-ground {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #F5F1EC;
+      background-image: 
+        /* Red vertical margin line */
+        linear-gradient(90deg, transparent 89px, #C8261E 89px, #C8261E 91px, transparent 91px),
+        /* Blue horizontal ruled lines spaced by 75px */
+        linear-gradient(rgba(14, 9, 5, 0.06) 1.5px, transparent 1.5px);
+      background-size: 100% 100%, 100% 75px;
+      box-shadow: inset 0 0 100px rgba(14,9,5,0.03);
+    }
+
+[data-composition-id="act1-hook"] .act2-eyebrow {
+      position: absolute;
+      left: 140px;
+      top: 100px;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.08em;
+      color: rgba(14, 9, 5, 0.45);
+      text-transform: uppercase;
+      opacity: 0;
+    }
+
+/* Frost comparison cards for Cuts 13, 14, 15 */
+    [data-composition-id="act1-hook"] .act2-card {
+      position: absolute;
+      left: 140px;
+      top: 720px;
+      width: 800px;
+      height: 740px;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 3px solid rgba(255, 255, 255, 0.6);
+      border-radius: 36px;
+      box-shadow: 0 30px 70px rgba(14, 9, 5, 0.08);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(80px);
+    }
+
+[data-composition-id="act1-hook"] .act2-card-content {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+[data-composition-id="act1-hook"] .approved-stamp {
+      border: 8px double #0c8a3b;
+      border-radius: 16px;
+      padding: 16px 44px;
+      background: rgba(245, 241, 236, 0.95);
+      box-shadow: 0 12px 35px rgba(12,138,59,0.18);
+    }
+
+[data-composition-id="act1-hook"] .stamp-text {
+      font-family: "Inter Tight", "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 64px; /* scaled down from 96px to fit beautifully in 9:16 portrait viewports */
+      letter-spacing: 0.08em;
+      color: #0c8a3b;
+      text-align: center;
+    }
+
+[data-composition-id="act1-hook"] .lisa-su-bg-photo {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      background-image: url('../assets/lisa-su.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      mix-blend-mode: luminosity;
+    }
+
+/* CUT 21: Cinematic Margin Crush Slabs & Act 3 Elevates */
+    [data-composition-id="act1-hook"] .bg-dark-stage {
+      background: #000000;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 60px 60px;
+      background-position: center center;
+      position: relative;
+    }
+
+[data-composition-id="act1-hook"] #cut-0a,
+[data-composition-id="act1-hook"] #cut-0b {
+      background: transparent !important;
+      z-index: 950;
+    }
+
+[data-composition-id="act1-hook"] #cut-1 .chart-card {
+      position: absolute; left: 80px; right: 80px; top: 380px;
+      height: 960px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 2px solid rgba(14, 9, 5, 0.12);
+      border-radius: 40px;
+      padding: 55px;
+      box-shadow: 0 45px 100px rgba(14,9,5,0.08);
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+    }
+
+[data-composition-id="act1-hook"] #cut-1 .card-header {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+[data-composition-id="act1-hook"] #cut-1 .ticker {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700; font-style: italic;
+      font-size: 80px; color: #0e0905;
+      letter-spacing: -0.02em;
+    }
+
+[data-composition-id="act1-hook"] #cut-1 .pct-val {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700; font-size: 80px;
+      color: #76B900;
+      font-style: italic;
+    }
+
+[data-composition-id="act1-hook"] #cut-1 .card-subheader {
+      font-family: "Inter", sans-serif;
+      font-weight: 700; font-size: 24px;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: #6b5d4d;
+      margin-top: 6px;
+    }
+
+[data-composition-id="act1-hook"] #cut-1 .chart-container {
+      position: relative; flex: 1; margin: 40px 0 20px 0;
+      border-radius: 20px; overflow: hidden;
+    }
+
+[data-composition-id="act1-hook"] #cut-1 .c1-svg {
+      width: 100%; height: 100%;
+      display: block;
+    }
+
+[data-composition-id="act1-hook"] #cut-1 .benchmark-pill {
+      position: absolute; bottom: 40px; left: 40px;
+      font-family: "Inter", sans-serif;
+      font-weight: 700; font-size: 20px;
+      color: #42392f;
+      background: rgba(14, 9, 5, 0.05);
+      padding: 10px 22px; border-radius: 999px;
+      border: 1px solid rgba(14, 9, 5, 0.1);
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+[data-composition-id="act1-hook"] #cut-1 .card-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 2px solid rgba(14, 9, 5, 0.08);
+      padding-top: 35px;
+    }
+
+[data-composition-id="act1-hook"] #cut-1 .card-footer .label {
+      font-family: "Inter", sans-serif;
+      font-weight: 700; font-size: 24px;
+      letter-spacing: 0.16em; color: #6b5d4d;
+    }
+
+[data-composition-id="act1-hook"] #cut-1 .card-footer .value {
+      font-family: "Inter", sans-serif;
+      font-weight: 700; font-size: 22px;
+      letter-spacing: 0.16em;
+      padding: 10px 28px; border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+[data-composition-id="act1-hook"] #cut-1 .dec-badge {
+      background: rgba(118, 185, 0, 0.12);
+      color: #0c8a3b;
+      border: 2px solid rgba(118, 185, 0, 0.25);
+    }
+
+/* ============================================================
+       CUT 2 — DECENT (dark, rapid)
+       ============================================================ */
+    [data-composition-id="act1-hook"] #cut-2 .stamp {
+      position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+      text-align: center;
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700; font-style: italic;
+      font-size: 250px; line-height: 1;
+      letter-spacing: -0.04em;
+      color: #F5F1EC;
+      padding: 40px;
+      text-transform: uppercase;
+      transform-origin: center;
+    }
+
+[data-composition-id="act1-hook"] #cut-2 .stamp-border {
+      position: absolute; left: 50%; top: 50%;
+      transform: translate(-50%, -50%) rotate(-4deg);
+      border: 14px solid #F5F1EC;
+      border-radius: 28px;
+      padding: 40px 80px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+      display: flex; flex-direction: column; align-items: center;
+    }
+
+[data-composition-id="act1-hook"] #cut-2 .stamp-text {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700; font-style: italic;
+      font-size: 150px; line-height: 1;
+      letter-spacing: 0.05em;
+      color: #F5F1EC;
+      text-transform: uppercase;
+    }
+
+[data-composition-id="act1-hook"] #cut-2 .stamp-sub {
+      font-family: "Inter", sans-serif;
+      font-weight: 700; font-size: 26px;
+      letter-spacing: 0.32em; text-transform: uppercase;
+      color: rgba(245,241,236,0.65);
+      margin-top: 15px;
+    }
+
+/* ============================================================
+       CUT 3 — NOT THE BEST (cream)
+       ============================================================ */
+    [data-composition-id="act1-hook"] #cut-3 .stamp {
+      position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+      text-align: center;
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700; font-style: italic;
+      font-size: 200px; line-height: 0.92;
+      letter-spacing: -0.04em;
+      color: #0e0905;
+    }
+
+[data-composition-id="act1-hook"] #cut-3 .stamp .red {
+      display: block;
+      color: #C8261E;
+    }
+
+[data-composition-id="act1-hook"] #cut-3 .strike-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+[data-composition-id="act1-hook"] #cut-3 .strike-svg {
+      position: absolute;
+      left: -20px; right: -20px; top: 10%;
+      width: calc(100% + 40px); height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+/* ============================================================
+       CUT 4 — Lisa Su (dark, photo dominant)
+       ============================================================ */
+    [data-composition-id="act1-hook"] #cut-4 .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.92; }
+
+[data-composition-id="act1-hook"] #cut-4 .name-tag {
+      position: absolute; left: 80px; bottom: 380px;
+      z-index: 5;
+      backdrop-filter: url(#liquid-glass) blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      background: rgba(14,9,5,0.78);
+      padding: 24px 36px;
+      border-radius: 20px;
+      border-left: 8px solid #f0c14b;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      border-right: 1px solid rgba(255,255,255,0.05);
+      box-shadow:
+        0 20px 50px rgba(0,0,0,0.4),
+        inset 2px 2px 2px 0 rgba(255, 255, 255, 0.25),
+        inset -1px -1px 2px 1px rgba(255, 255, 255, 0.15);
+    }
+
+[data-composition-id="act1-hook"] #cut-4 .name-tag .n {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700; font-style: italic;
+      font-size: 58px; color: #F5F1EC;
+      letter-spacing: -0.015em;
+    }
+
+[data-composition-id="act1-hook"] #cut-4 .name-tag .r { margin-top: 14px; }
+
+[data-composition-id="act1-hook"] #cut-4 .role-pill {
+      display: inline-block;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: #0e0905;
+      background: #f0c14b;
+      padding: 8px 18px;
+      border-radius: 999px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+/* ============================================================
+       CUT 5 — +115% giant gold (blue)
+       ============================================================ */
+    [data-composition-id="act1-hook"] #cut-5 .c5-blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+[data-composition-id="act1-hook"] #cut-5 .c5-b1 { width: 500px; height: 500px; left: -100px; top: 400px;  background: #f0c14b; opacity: 0.42; }
+
+[data-composition-id="act1-hook"] #cut-5 .c5-b2 { width: 450px; height: 450px; right: -80px; top: 800px; background: #00e676; opacity: 0.32; }
+
+[data-composition-id="act1-hook"] #cut-5 .c5-b3 { width: 400px; height: 400px; left: 300px;  top: 1100px; background: #4f8ef7; opacity: 0.45; }
+
+/* Mesh-depth field: glowing brand-blue core fading to a deep navy vignette so the
+       glass card sits in depth instead of floating on a flat blue fill. */
+    [data-composition-id="act1-hook"] #cut-5 {
+      background:
+        radial-gradient(ellipse 90% 62% at 50% 40%, #2f6bff 0%, #1658FF 44%, #0c3a9e 100%) !important;
+    }
+
+[data-composition-id="act1-hook"] #c5-chip {
+      position: absolute;
+      left: 540px; top: 860px;
+      width: 750px; height: 750px;
+      filter: url(#chroma-key-cyan) drop-shadow(0 30px 60px rgba(0, 0, 0, 0.6));
+      pointer-events: none;
+      transform-origin: center center;
+    }
+
+[data-composition-id="act1-hook"] #cut-5 .amd-hero-card {
+      position: absolute; left: 80px; right: 80px; top: 460px;
+      height: 660px;
+      backdrop-filter: url(#liquid-glass) blur(30px) saturate(180%);
+      -webkit-backdrop-filter: blur(30px) saturate(180%);
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 40px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      padding: 40px 40px;
+      box-shadow:
+        0 40px 90px rgba(14, 9, 5, 0.35),
+        inset 2px 2px 3px 0 rgba(255, 255, 255, 0.5),
+        inset -1.5px -1.5px 3px 1.5px rgba(255, 255, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      overflow: hidden;
+    }
+
+[data-composition-id="act1-hook"] #cut-5 .amd-hero-card::before {
+      content: ""; position: absolute; inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 30% 0%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 50%),
+        linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 35%);
+      border-radius: inherit;
+      mix-blend-mode: screen;
+      z-index: 1;
+    }
+
+[data-composition-id="act1-hook"] #cut-5 .amd-hero-card::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
+      pointer-events: none;
+      background: linear-gradient(0deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+      border-radius: inherit;
+      z-index: 1;
+    }
+
+[data-composition-id="act1-hook"] #cut-5 .price-header-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      width: 100%;
+      z-index: 2;
+    }
+
+[data-composition-id="act1-hook"] #cut-5 .logo-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #000000;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+[data-composition-id="act1-hook"] #cut-5 .amd-logo-circle {
+      width: 58px;
+      height: auto;
+      filter: brightness(0) invert(1);
+    }
+
+[data-composition-id="act1-hook"] #cut-5 .price-info-column {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+[data-composition-id="act1-hook"] #cut-5 .price-row-main {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+[data-composition-id="act1-hook"] #cut-5 .price-value {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700;
+      font-size: 72px;
+      color: #F5F1EC;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+[data-composition-id="act1-hook"] #cut-5 .price-growth {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      color: #00e676;
+      background: rgba(0, 230, 118, 0.15);
+      border: 1.5px solid rgba(0, 230, 118, 0.4);
+      padding: 6px 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      align-self: center;
+      box-shadow: 0 4px 15px rgba(0, 230, 118, 0.12);
+    }
+
+[data-composition-id="act1-hook"] #cut-5 .price-growth .arrow {
+      font-size: 22px;
+      line-height: 1;
+      margin-right: 4px;
+    }
+
+[data-composition-id="act1-hook"] #cut-5 .price-currency-sub {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: rgba(245, 241, 236, 0.45);
+      margin-top: 6px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+[data-composition-id="act1-hook"] #cut-5 .saas-chart-container {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      margin-top: 25px;
+      background: rgba(14, 9, 5, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.25);
+      z-index: 2;
+    }
+
+[data-composition-id="act1-hook"] #cut-5 .saas-svg {
+      width: 100%;
+      height: 330px;
+      overflow: visible;
+    }
+
+[data-composition-id="act1-hook"] #cut-5 .axis-labels {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 10px;
+      margin-top: 10px;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: rgba(245, 241, 236, 0.35);
+      letter-spacing: 0.05em;
+    }
+
+/* ============================================================
+       CUT 6 — 6× hero + dual chart (cream)
+       ============================================================ */
+    [data-composition-id="act1-hook"] #cut-6 .hero-stats {
+      position: absolute; left: 80px; top: 220px;
+      display: flex; align-items: baseline; gap: 20px;
+    }
+
+[data-composition-id="act1-hook"] #cut-6 .hero-stats .val {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700; font-style: italic;
+      font-size: 160px; line-height: 1;
+      color: #0e0905;
+      letter-spacing: -0.04em;
+    }
+
+[data-composition-id="act1-hook"] #cut-6 .hero-stats .lbl {
+      font-family: "Inter", sans-serif;
+      font-weight: 700; font-size: 24px;
+      letter-spacing: 0.22em; color: #1658FF;
+    }
+
+[data-composition-id="act1-hook"] #cut-6 .dual-chart-card {
+      position: absolute; left: 80px; right: 80px; top: 380px;
+      height: 960px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 2px solid rgba(14, 9, 5, 0.12);
+      border-radius: 40px;
+      padding: 50px;
+      box-shadow: 0 45px 100px rgba(14,9,5,0.08);
+      display: flex; flex-direction: column;
+    }
+
+[data-composition-id="act1-hook"] #cut-6 .chart-header {
+      margin-bottom: 25px;
+    }
+
+[data-composition-id="act1-hook"] #cut-6 .chart-header .title {
+      display: block;
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700; font-size: 40px; color: #0e0905;
+      letter-spacing: -0.015em;
+    }
+
+[data-composition-id="act1-hook"] #cut-6 .chart-header .subtitle {
+      display: block;
+      font-family: "Inter", sans-serif;
+      font-weight: 700; font-size: 20px; color: #6b5d4d;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+[data-composition-id="act1-hook"] #cut-6 .chart-body {
+      position: relative; flex: 1;
+    }
+
+[data-composition-id="act1-hook"] #cut-6 .c6-svg {
+      width: 100%; height: 100%;
+    }
+
+[data-composition-id="act1-hook"] #cut-6 .break-tag {
+      position: absolute; left: 430px; top: 10px;
+      font-family: "Inter", sans-serif;
+      font-weight: 700; font-size: 18px;
+      color: #F5F1EC; background: #C8261E;
+      padding: 8px 18px; border-radius: 8px;
+      letter-spacing: 0.1em;
+      transform: translateX(-50%);
+      box-shadow: 0 8px 18px rgba(200, 38, 30, 0.3);
+    }
+
+[data-composition-id="act1-hook"] #cut-6 .legend-tags {
+      position: absolute; bottom: 25px; left: 0; right: 0;
+      display: flex; justify-content: center; gap: 40px;
+    }
+
+[data-composition-id="act1-hook"] #cut-6 .legend-item {
+      font-family: "Inter", sans-serif;
+      font-weight: 700; font-size: 22px;
+      letter-spacing: 0.04em;
+      color: #6b5d4d;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+[data-composition-id="act1-hook"] #cut-6 .leg-dot {
+      font-size: 28px;
+      line-height: 1;
+      margin-right: 2px;
+    }
+
+[data-composition-id="act1-hook"] #cut-6 .amd-dot {
+      color: #ED1C24;
+    }
+
+[data-composition-id="act1-hook"] #cut-6 .nvda-dot {
+      color: #76B900;
+    }
+
+[data-composition-id="act1-hook"] #cut-6 .leg-val {
+      color: #0c8a3b;
+      margin-left: 4px;
+    }
+
+/* ============================================================
+       CUT 7 — NYSE trading floor (dark photo)
+       ============================================================ */
+    [data-composition-id="act1-hook"] #cut-7 .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+[data-composition-id="act1-hook"] #cut-7 .veil-full { background: linear-gradient(180deg, rgba(14,9,5,0.45) 0%, rgba(14,9,5,0.85) 100%); }
+
+[data-composition-id="act1-hook"] #cut-7 .stamp {
+      position: absolute; left: 0; right: 0; top: 40%;
+      z-index: 5; text-align: center;
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700; font-style: italic;
+      font-size: 170px; line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: #F5F1EC;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.9);
+    }
+
+/* ============================================================
+       CUT 8 — Bloomberg "AI BUBBLE?" tablets (cream-ish)
+       ============================================================ */
+    [data-composition-id="act1-hook"] #cut-8 .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+[data-composition-id="act1-hook"] #cut-8 .veil-cut { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,9,5,0.35) 0%, rgba(14,9,5,0.85) 100%); }
+
+[data-composition-id="act1-hook"] #cut-8 .stamp {
+      position: absolute; left: 80px; right: 80px; top: 62%;
+      z-index: 5; text-align: center;
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700; font-style: italic;
+      font-size: 110px; line-height: 0.95;
+      letter-spacing: -0.025em;
+      color: #F5F1EC;
+      text-shadow: 0 8px 24px rgba(0,0,0,0.9);
+    }
+
+[data-composition-id="act1-hook"] #cut-8 .stamp em { color: #C8261E; font-style: italic; }
+
+/* ============================================================
+       CUT 9 — HERE'S WHY (dark slam)
+       ============================================================ */
+    [data-composition-id="act1-hook"] #cut-9 .badge-container {
+      position: absolute; left: 50%; top: 340px; transform: translateX(-50%);
+      width: 200px; height: 200px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+[data-composition-id="act1-hook"] #cut-9 .badge-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+    }
+
+[data-composition-id="act1-hook"] #cut-9 .badge-num {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700; font-style: italic;
+      font-size: 80px; color: #f0c14b;
+      letter-spacing: -0.04em;
+      position: relative; top: -4px;
+    }
+
+[data-composition-id="act1-hook"] #cut-9 .badge-eyebrow {
+      position: absolute; left: 0; right: 0; top: 580px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(245,241,236,0.78);
+    }
+
+[data-composition-id="act1-hook"] #cut-9 .badge-rule {
+      position: absolute; left: 50%; top: 650px; transform: translateX(-50%);
+      width: 80px; height: 2px;
+      background: rgba(240,193,75,0.6);
+    }
+
+[data-composition-id="act1-hook"] #cut-9 .stamp {
+      position: absolute; left: 0; right: 0; top: 780px;
+      text-align: center;
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700; font-style: italic;
+      font-size: 240px; line-height: 0.92;
+      letter-spacing: -0.04em;
+      color: #F5F1EC;
+    }
+
+[data-composition-id="act1-hook"] #cut-9 .stamp .accent { color: #f0c14b; }
+
+[data-composition-id="act1-hook"] #cut-9 .arrow {
+      position: absolute; left: 0; right: 0; bottom: 280px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(245,241,236,0.5);
+    }
+
+/* ============================================================
+       CUT 10 — "I'm Jae" (cream ground, magazine editorial)
+       ============================================================ */
+    [data-composition-id="act1-hook"] #cut-10 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+[data-composition-id="act1-hook"] #cut-10 .jae-portrait-container {
+      position: absolute;
+      left: 50%;
+      top: 360px;
+      transform: translateX(-50%);
+      perspective: 1000px;
+    }
+
+[data-composition-id="act1-hook"] #cut-10 .jae-portrait-border {
+      width: 580px;
+      height: 740px;
+      background: #FFFFFF;
+      border: 1px solid rgba(14, 9, 5, 0.12);
+      border-radius: 32px;
+      padding: 16px;
+      box-shadow: 
+        0 30px 80px rgba(14, 9, 5, 0.08),
+        0 10px 30px rgba(14, 9, 5, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+/* Elegant double border */
+    [data-composition-id="act1-hook"] #cut-10 .jae-portrait-border::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 2px solid #f0c14b;
+      border-radius: 24px;
+      pointer-events: none;
+    }
+
+[data-composition-id="act1-hook"] #cut-10 .jae-portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+[data-composition-id="act1-hook"] #cut-10 .jae-typography {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+[data-composition-id="act1-hook"] #cut-10 .im-text {
+      font-family: "Inter Tight", "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 54px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(14, 9, 5, 0.6);
+      margin-bottom: 12px;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+[data-composition-id="act1-hook"] #cut-10 .jae-text {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-style: italic;
+      font-size: 150px;
+      color: #1658FF; /* Bloom blue */
+      text-shadow: 0 4px 12px rgba(22, 88, 255, 0.12);
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+/* ============================================================
+       CUT 10b — "founder of Bloom" (cream ground, brand card)
+       ============================================================ */
+    [data-composition-id="act1-hook"] #cut-10b {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+[data-composition-id="act1-hook"] #cut-10b .bg-blobs {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+[data-composition-id="act1-hook"] #cut-10b .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(160px);
+      opacity: 0.8;
+      will-change: transform;
+    }
+
+[data-composition-id="act1-hook"] #cut-10b .blob-blue {
+      width: 600px;
+      height: 600px;
+      left: -100px;
+      top: 200px;
+      background: rgba(22, 88, 255, 0.12);
+    }
+
+[data-composition-id="act1-hook"] #cut-10b .blob-gold {
+      width: 500px;
+      height: 500px;
+      right: -100px;
+      bottom: 300px;
+      background: rgba(240, 193, 75, 0.15);
+    }
+
+[data-composition-id="act1-hook"] #cut-10b .founder-typography {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 500px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+[data-composition-id="act1-hook"] #cut-10b .founder-eyebrow {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700;
+      font-size: 40px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(14, 9, 5, 0.65);
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+[data-composition-id="act1-hook"] #cut-10b .of-word {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      text-transform: lowercase;
+      letter-spacing: 0.02em;
+      font-size: 54px;
+      color: #1658FF; /* Elegant Bloom Blue */
+      margin: 0 8px;
+    }
+
+[data-composition-id="act1-hook"] #cut-10b .bloom-logo-container {
+      position: absolute;
+      left: 50%;
+      top: 760px;
+      transform: translateX(-50%);
+      width: 720px;
+      height: 380px;
+      z-index: 2;
+    }
+
+[data-composition-id="act1-hook"] #cut-10b .bloom-glass-card {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      box-shadow: none;
+      opacity: 0;
+      transform: scale(0.9) translateY(40px);
+    }
+
+[data-composition-id="act1-hook"] #cut-10b .bloom-logo-svg {
+      width: 660px;
+      height: auto;
+      filter: drop-shadow(0 12px 30px rgba(22, 88, 255, 0.18));
+    }
+
+/* ============================================================
+       CUT 11 — "We've taught 1M+" (cream, two-stage editorial card)
+       ============================================================ */
+    [data-composition-id="act1-hook"] #cut-11 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+/* CUT 11 — iPhone Bloom two-stage mockup */
+    [data-composition-id="act1-hook"] #cut-11 #c11-phone {
+      position: absolute;
+      left: 50%;
+      top: 60px;
+      transform: translateX(-50%);
+      width: 680px;
+      height: 1430px;
+      z-index: 2;
+    }
+
+[data-composition-id="act1-hook"] #cut-11 .c11-bezel {
+      width: 100%;
+      height: 100%;
+      border-radius: 76px;
+      background: #0e0905;
+      padding: 14px;
+      box-shadow:
+        0 60px 140px rgba(14,9,5,0.35),
+        0 16px 40px rgba(14,9,5,0.18),
+        inset 0 0 0 1px rgba(255,255,255,0.09);
+      position: relative;
+    }
+
+[data-composition-id="act1-hook"] #cut-11 .c11-notch {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 160px;
+      height: 38px;
+      background: #0e0905;
+      border-radius: 0 0 26px 26px;
+      z-index: 5;
+    }
+
+[data-composition-id="act1-hook"] #cut-11 .c11-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 64px;
+      background-color: #F5F1EC;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 64px 40px 44px;
+    }
+
+[data-composition-id="act1-hook"] #cut-11 .c11-app-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 8px;
+      padding-top: 18px;
+      flex-shrink: 0;
+    }
+
+[data-composition-id="act1-hook"] #cut-11 .c11-app-logo { flex-shrink: 0; }
+
+[data-composition-id="act1-hook"] #cut-11 .c11-app-logo svg { width: 44px; height: 44px; display: block; }
+
+[data-composition-id="act1-hook"] #cut-11 .c11-app-name {
+      font-family: "Inter", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      color: #0e0905;
+      letter-spacing: -0.02em;
+      flex: 1;
+    }
+
+[data-composition-id="act1-hook"] #cut-11 .c11-app-time {
+      font-family: "Inter", system-ui, sans-serif;
+      font-weight: 500;
+      font-size: 20px;
+      color: #5A5652;
+    }
+
+/* Screen body — two stages absolutely stacked */
+    [data-composition-id="act1-hook"] #cut-11 .c11-screen-body {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+/* Stage 1: big counter centered */
+    [data-composition-id="act1-hook"] #cut-11 #c11-stage1 {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+[data-composition-id="act1-hook"] #cut-11 .c11-screen-counter {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 900;
+      font-size: 98px;
+      color: #1658FF;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+      text-align: center;
+    }
+
+[data-composition-id="act1-hook"] #cut-11 .c11-screen-counter-sub {
+      font-family: "Inter", sans-serif;
+      font-weight: 600;
+      font-size: 22px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(14,9,5,0.7);
+      text-align: center;
+    }
+
+/* Stage 2: compact stat + AI chat */
+    [data-composition-id="act1-hook"] #cut-11 #c11-stage2 {
+      position: absolute;
+      inset: 0;
+      margin: -64px -40px -44px -40px;
+      border-radius: 64px;
+      overflow: hidden;
+      background: #0b0c10;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      z-index: 10;
+    }
+    [data-composition-id="act1-hook"] #cut-11 .bl-glow {
+      position: absolute; top: 0; left: 0; right: 0; height: 440px;
+      background:
+        radial-gradient(120% 80% at 18% 0%, rgba(124,77,255,0.6) 0%, rgba(124,77,255,0) 60%),
+        radial-gradient(120% 80% at 55% 0%, rgba(0,190,130,0.5) 0%, rgba(0,190,130,0) 55%),
+        radial-gradient(120% 80% at 92% 0%, rgba(255,70,90,0.5) 0%, rgba(255,70,90,0) 60%);
+      filter: blur(26px); opacity: 0.9; pointer-events: none;
+    }
+    [data-composition-id="act1-hook"] #cut-11 .bl-statusbar {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 92px 72px 0;
+      font-family: "Inter", system-ui, sans-serif; font-weight: 600; font-size: 32px; color: #fff;
+    }
+    [data-composition-id="act1-hook"] #cut-11 .bl-status-icons { display: flex; align-items: center; gap: 12px; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-status-icons svg { display: block; transform: scale(1.25); transform-origin: center; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-header {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+      padding: 30px 24px 24px; min-height: 76px;
+    }
+    [data-composition-id="act1-hook"] #cut-11 .bl-back {
+      position: absolute; left: 40px; top: 50%; transform: translateY(-50%);
+      width: 72px; height: 72px; border-radius: 50%;
+      background: #1658FF; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 46px; font-weight: 700; line-height: 1; padding-bottom: 6px;
+    }
+    [data-composition-id="act1-hook"] #cut-11 .bl-title {
+      font-family: "Inter Tight", sans-serif; font-weight: 700; font-size: 44px; color: #fff;
+      letter-spacing: -0.01em;
+    }
+    [data-composition-id="act1-hook"] #cut-11 .bl-body {
+      position: relative; z-index: 2; flex: 1;
+      padding: 12px 38px 0; display: flex; flex-direction: column; gap: 30px; overflow: hidden;
+    }
+    [data-composition-id="act1-hook"] #cut-11 .bl-userbubble {
+      align-self: flex-end; max-width: 82%;
+      background: #1e7d3c; color: #fff;
+      font-family: "Inter", sans-serif; font-weight: 500; font-size: 30px; line-height: 1.4;
+      padding: 22px 30px; border-radius: 30px; border-bottom-right-radius: 9px;
+      box-shadow: 0 10px 26px rgba(30,125,60,0.32);
+    }
+    [data-composition-id="act1-hook"] #cut-11 .bl-card {
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 32px; padding: 32px 30px 28px;
+      display: flex; flex-direction: column; gap: 22px;
+    }
+    [data-composition-id="act1-hook"] #cut-11 .bl-card-title {
+      font-family: "Inter Tight", sans-serif; font-weight: 700; font-size: 38px; color: #F5F1EC;
+    }
+    [data-composition-id="act1-hook"] #cut-11 .bl-chart { width: 100%; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-chart svg { width: 100%; height: 280px; display: block; overflow: visible; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-chart-path { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-legend {
+      display: flex; gap: 24px; flex-wrap: nowrap; white-space: nowrap;
+      font-family: "Inter", sans-serif; font-size: 20px; color: rgba(245,241,236,0.7);
+    }
+    [data-composition-id="act1-hook"] #cut-11 .bl-leg { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-logo-dark { background: #16181d; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-leg i { width: 15px; height: 15px; border-radius: 4px; flex-shrink: 0; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-leg b { font-weight: 700; color: #35d07f; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-stocks { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 6px; border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    [data-composition-id="act1-hook"] #cut-11 .bl-row:first-child { border-top: none; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-row-l { display: flex; align-items: center; gap: 20px; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-logo {
+      width: 80px; height: 80px; border-radius: 50%; flex-shrink: 0;
+      background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    [data-composition-id="act1-hook"] #cut-11 .bl-logo img { width: 54px; height: 54px; object-fit: contain; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-tick { display: flex; flex-direction: column; gap: 5px; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-tick-sym { font-family: "Inter Tight", sans-serif; font-weight: 700; font-size: 36px; color: #fff; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-tick-perf { font-family: "Inter", sans-serif; font-weight: 500; font-size: 25px; color: #35d07f; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-row-r { display: flex; align-items: center; gap: 18px; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-alloc { font-family: "Inter Tight", sans-serif; font-weight: 600; font-size: 30px; color: rgba(245,241,236,0.9); }
+    [data-composition-id="act1-hook"] #cut-11 .bl-ring { width: 58px; height: 58px; transform: rotate(-90deg); }
+    [data-composition-id="act1-hook"] #cut-11 .bl-ring-bg { fill: none; stroke: rgba(255,255,255,0.14); stroke-width: 3.2; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-ring-fill { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+    [data-composition-id="act1-hook"] #cut-11 .bl-inputbar {
+      position: relative; z-index: 2; margin: 16px 38px 44px;
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px; padding: 28px 34px;
+      font-family: "Inter", sans-serif; font-size: 28px; color: rgba(245,241,236,0.55);
+    }
+    [data-composition-id="act1-hook"] #cut-11 .bl-inputbar .bl-spark { color: #7c4dff; font-size: 28px; }
+
+[data-composition-id="act1-hook"] #cut-5 .c5-spotlight {
+      position: absolute;
+      top: -50%;
+      left: -400px;
+      width: 350px;
+      height: 200%;
+      background: linear-gradient(105deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.28) 50%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+      z-index: 2;
+      transform: skewX(-15deg);
+    }
+    </style>
+    <div id="cut-0a" class="scene bg-blue clip" data-start="0.0" data-duration="2.25" data-track-index="1">
+      <div class="drift">
+      </div>
+    </div>
+
+    <!-- CUT 0b — Hook line 2 -->
+    <div id="cut-0b" class="scene bg-dark clip" data-start="2.26" data-duration="1.23" data-track-index="1">
+      <div class="drift">
+      </div>
+    </div>
+
+    <!-- CUT 1 — NVDA up 18% (cream) -->
+    <div id="cut-1" class="scene bg-cream clip" data-start="3.5" data-duration="2.21" data-track-index="1">
+      <div class="drift">
+        <div class="chart-card">
+          <div class="card-header" style="display: flex; align-items: center; gap: 20px;">
+            <img src="../assets/NVDA.png" style="width: 72px; height: 72px; border-radius: 12px; box-shadow: 0 8px 24px rgba(118, 185, 0, 0.15); border: 2px solid rgba(118, 185, 0, 0.3);" alt="">
+            <span class="ticker">NVDA</span>
+            <span class="pct-val" style="margin-left: auto;">+18.4%</span>
+          </div>
+          <div class="card-subheader">YTD Performance · 2026</div>
+          <div class="chart-container">
+            <svg class="c1-svg" viewBox="0 0 800 450">
+              <defs>
+                <lineargradient id="nvdaGlow" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#76B900" stop-opacity="0.25" />
+                  <stop offset="100%" stop-color="#76B900" stop-opacity="0.0" />
+                </lineargradient>
+              </defs>
+              <!-- Gridlines -->
+              <line x1="50" y1="100" x2="750" y2="100" stroke="rgba(14,9,5,0.06)" stroke-width="2" />
+              <line x1="50" y1="200" x2="750" y2="200" stroke="rgba(14,9,5,0.06)" stroke-width="2" />
+              <line x1="50" y1="300" x2="750" y2="300" stroke="rgba(14,9,5,0.06)" stroke-width="2" />
+              <line x1="50" y1="400" x2="750" y2="400" stroke="rgba(14,9,5,0.06)" stroke-width="2" />
+              <!-- Dotted Benchmark Line -->
+              <line x1="50" y1="290" x2="750" y2="290" stroke="#bdb097" stroke-width="3" stroke-dasharray="8 8" opacity="0.6" />
+              <!-- Chart Path Area -->
+              <path d="M 50 380 L 90 365 L 130 375 L 170 350 L 210 358 L 250 335 L 290 342 L 330 320 L 370 328 L 410 310 L 450 315 L 490 295 L 530 305 L 570 285 L 610 292 L 650 280 L 700 290 L 700 400 L 50 400 Z" fill="url(#nvdaGlow)" />
+              <!-- Chart Line Path -->
+              <path id="nvda-spark" d="M 50 380 L 90 365 L 130 375 L 170 350 L 210 358 L 250 335 L 290 342 L 330 320 L 370 328 L 410 310 L 450 315 L 490 295 L 530 305 L 570 285 L 610 292 L 650 280 L 700 290" fill="none" stroke="#76B900" stroke-width="10" stroke-linecap="round" />
+              <!-- Glowing Dot -->
+              <circle id="nvda-dot" cx="700" cy="290" r="10" fill="#76B900" opacity="0" />
+              <circle id="nvda-dot-glow" cx="700" cy="290" r="22" fill="#76B900" opacity="0" />
+              <!-- Moving NVDA Logo -->
+              <image id="nvda-icon-c1" href="assets/NVDA.png" x="0" y="0" width="36" height="36" opacity="0" />
+            </svg>
+            <div class="benchmark-pill">CNBC · S&amp;P Baseline</div>
+          </div>
+          <div class="card-footer">
+            <span class="label">STATUS</span>
+            <span class="value dec-badge">DECENT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUT 2 — DECENT (dark, rapid) -->
+    <div id="cut-2" class="scene bg-dark clip" data-start="5.72" data-duration="1.01" data-track-index="1">
+      <div class="drift">
+        <div class="stamp-border">
+          <div class="stamp-text">Decent.</div>
+          <div class="stamp-sub">Wall Street Baseline</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUT 3 — NOT THE BEST (cream) -->
+    <div id="cut-3" class="scene bg-cream clip" data-start="6.74" data-duration="1.03" data-track-index="1">
+      <div class="drift">
+        <div class="stamp">
+          Not<br>
+          <span class="red strike-wrap">
+            the best.
+            <svg class="strike-svg" viewBox="0 0 600 150">
+              <path id="strike-line" d="M 10 70 Q 300 90 590 60" fill="none" stroke="#C8261E" stroke-width="16" stroke-linecap="round" stroke-dasharray="600" stroke-dashoffset="600" />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUT 4 — Lisa Su + AMD chip (dark, photo) -->
+    <div id="cut-4" class="scene bg-dark clip" data-start="7.78" data-duration="3.15" data-track-index="1">
+      <div class="drift">
+        <img class="photo" src="../assets/lisa-su.png" alt="" onerror="this.style.display='none'">
+        <div class="veil veil-bot"></div>
+        <div class="name-tag">
+          <div class="n">Lisa Su</div>
+          <div class="r"><span class="role-pill">CEO · AMD</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUT 5 — +115% giant gold (blue) -->
+    <div id="cut-5" class="scene bg-blue clip" data-start="10.94" data-duration="1.83" data-track-index="1">
+      <div class="drift">
+        <!-- Ambient moving blur blobs underneath glass -->
+        <div class="c5-blob c5-b1"></div>
+        <div class="c5-blob c5-b2"></div>
+        <div class="c5-blob c5-b3"></div>
+        
+        <div class="amd-hero-card">
+          <div class="c5-spotlight"></div>
+          <!-- Price Header Row (combines circular brand badge, price, and growth badge) -->
+          <div class="price-header-row">
+            <div class="logo-circle">
+              <img src="../assets/AMD.svg" class="amd-logo-circle" alt="AMD">
+            </div>
+            <div class="price-info-column">
+              <div class="price-row-main">
+                <span class="price-value">$162.50</span>
+                <span class="price-growth"><span class="arrow">↑</span> 115.0%</span>
+              </div>
+              <div class="price-currency-sub">USD · Advanced Micro Devices</div>
+            </div>
+          </div>
+
+          <!-- SaaS Chart Container -->
+          <div class="saas-chart-container">
+            <svg class="saas-svg" viewBox="0 0 740 250">
+              <defs>
+                <lineargradient id="saasGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#00e676" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#00e676" stop-opacity="0.0" />
+                </lineargradient>
+              </defs>
+              <!-- Gridlines -->
+              <line x1="20" y1="50" x2="720" y2="50" stroke="rgba(255,255,255,0.05)" stroke-width="1.5" stroke-dasharray="4 4" />
+              <line x1="20" y1="110" x2="720" y2="110" stroke="rgba(255,255,255,0.05)" stroke-width="1.5" stroke-dasharray="4 4" />
+              <line x1="20" y1="170" x2="720" y2="170" stroke="rgba(255,255,255,0.05)" stroke-width="1.5" stroke-dasharray="4 4" />
+              <line x1="20" y1="230" x2="720" y2="230" stroke="rgba(255,255,255,0.05)" stroke-width="1.5" stroke-dasharray="4 4" />
+              
+              <!-- Area Chart Path -->
+              <path d="M 20 230 L 100 210 L 180 240 L 260 150 L 340 195 L 420 110 L 500 140 L 580 75 L 660 95 L 740 30 L 740 250 L 20 250 Z" fill="url(#saasGrad)" />
+              
+              <!-- Chart Line Path -->
+              <path id="c5-saas-spark" d="M 20 230 L 100 210 L 180 240 L 260 150 L 340 195 L 420 110 L 500 140 L 580 75 L 660 95 L 740 30" fill="none" stroke="#00e676" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- End Dots -->
+              <circle id="c5-saas-dot" cx="740" cy="30" r="8" fill="#00e676" opacity="0" />
+              <circle id="c5-saas-dot-glow" cx="740" cy="30" r="18" fill="#00e676" opacity="0" />
+            </svg>
+            <div class="axis-labels">
+              <span>JAN</span>
+              <span>FEB</span>
+              <span>MAR</span>
+              <span>APR</span>
+              <span>MAY 6</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUT 6 — 6× hero + dual chart (cream) -->
+    <div id="cut-6" class="scene bg-cream clip" data-start="12.78" data-duration="1.61" data-track-index="1">
+      <div class="drift">
+        <div class="hero-stats">
+          <span class="val">6×</span>
+          <span class="lbl">OUTPERFORMANCE</span>
+        </div>
+        
+        <div class="dual-chart-card">
+          <div class="chart-header">
+            <span class="title">AMD vs. NVIDIA YTD</span>
+            <span class="subtitle">Same AI Boom, Different Trajectory</span>
+          </div>
+          
+          <div class="chart-body">
+            <svg class="c6-svg" viewBox="0 0 800 450">
+              <defs>
+                <lineargradient id="amdGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#f0c14b" stop-opacity="0.3" />
+                  <stop offset="100%" stop-color="#ED1C24" stop-opacity="1" />
+                </lineargradient>
+                <lineargradient id="nvdaGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#76B900" stop-opacity="0.2" />
+                  <stop offset="100%" stop-color="#76B900" stop-opacity="0.8" />
+                </lineargradient>
+              </defs>
+              
+              <!-- Gridlines -->
+              <line x1="50" y1="100" x2="750" y2="100" stroke="rgba(14,9,5,0.06)" stroke-width="2" />
+              <line x1="50" y1="200" x2="750" y2="200" stroke="rgba(14,9,5,0.06)" stroke-width="2" />
+              <line x1="50" y1="300" x2="750" y2="300" stroke="rgba(14,9,5,0.06)" stroke-width="2" />
+              <line x1="50" y1="400" x2="750" y2="400" stroke="rgba(14,9,5,0.06)" stroke-width="2" />
+              
+              <!-- NVDA Line Path (decresing rate compared to AMD) -->
+              <path id="nvda-chart-path" d="M 50 380 L 90 365 L 130 375 L 170 350 L 210 360 L 250 340 L 290 355 L 330 330 L 370 345 L 410 325 L 450 335 L 490 315 L 530 325 L 570 305 L 610 315 L 650 300 L 700 310" fill="none" stroke="url(#nvdaGrad)" stroke-width="6" stroke-linecap="round" opacity="0.6" />
+              <!-- NVDA End Dot -->
+              <circle id="nvda-dot-c6" cx="700" cy="310" r="8" fill="#76B900" opacity="0.8" />
+              
+              <!-- AMD Line Path (rocketing YTD) -->
+              <path id="amd-chart-path" d="M 50 380 L 90 370 L 130 378 L 170 355 L 210 362 L 250 345 L 290 358 L 330 332 L 370 344 L 410 330 L 450 260 L 490 220 L 530 240 L 570 170 L 610 140 L 650 155 L 700 120" fill="none" stroke="url(#amdGrad)" stroke-width="12" stroke-linecap="round" />
+              <!-- AMD End Dot -->
+              <circle id="amd-dot-c6" cx="700" cy="120" r="12" fill="#ED1C24" opacity="0" />
+              <circle id="amd-dot-c6-glow" cx="700" cy="120" r="24" fill="#ED1C24" opacity="0" />
+              
+              <!-- Dotted Break Line (May 6 Earnings) -->
+              <line id="break-line" x1="430" y1="50" x2="430" y2="400" stroke="#C8261E" stroke-width="3" stroke-dasharray="8 8" opacity="0" />
+              <!-- Moving NVDA Logo -->
+              <image id="nvda-icon-c6" href="assets/NVDA.png" x="0" y="0" width="32" height="32" opacity="0" />
+              <!-- Moving AMD Logo -->
+              <image id="amd-icon-c6" href="assets/AMD.svg" x="0" y="0" width="32" height="32" opacity="0" />
+            </svg>
+            
+            <!-- Floating May 6 tag -->
+            <div id="break-pill-c6" class="break-tag" style="opacity: 0;">
+              MAY 6
+            </div>
+            
+            <!-- Legend Tags -->
+            <div class="legend-tags">
+              <span class="legend-item"><span class="leg-dot amd-dot">●</span> AMD (YTD): <span class="leg-val">+115%</span></span>
+              <span class="legend-item"><span class="leg-dot nvda-dot">●</span> NVIDIA (YTD): <span class="leg-val">+18.4%</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUT 7 — NYSE floor (dark, rapid) -->
+    <div id="cut-7" class="scene bg-dark clip" data-start="14.4" data-duration="0.99" data-track-index="1">
+      <div class="drift">
+        <img class="photo" src="../assets/nyse-floor.png" alt="" onerror="this.style.display='none'">
+        <div class="veil veil-full"></div>
+        <div class="stamp">Same AI<br>boom.</div>
+      </div>
+    </div>
+
+    <!-- CUT 8 — Bloomberg tablets (Jae full shot talking head) -->
+    <div id="cut-8" class="scene bg-dark clip" data-start="15.4" data-duration="0.95" data-track-index="1">
+      <div class="drift"></div>
+    </div>
+
+    <!-- CUT 9 — HERE'S WHY (Jae full shot talking head) -->
+    <div id="cut-9" class="scene bg-dark clip" data-start="16.36" data-duration="1.1" data-track-index="1">
+      <div class="drift"></div>
+    </div>
+
+    <!-- ============================================================
+         CUT 10 — "I'm Jae" authority screen (cream, editorial image card)
+         ============================================================ -->
+    <div id="cut-10" class="scene bg-cream clip" data-start="17.46" data-duration="0.68" data-track-index="1">
+      <div class="drift">
+        <!-- Center-aligned magazine-style portrait card -->
+        <div class="jae-portrait-container">
+          <div class="jae-portrait-border">
+            <img class="jae-portrait-img" src="../assets/jae.jpg" alt="Jae">
+          </div>
+        </div>
+        <!-- Beautiful kinetic editorial typography -->
+        <div class="jae-typography">
+          <span class="im-text">I'm</span>
+          <span class="jae-text">Jae</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         CUT 10b — "founder of Bloom" authority screen (cream, brand SVG card)
+         ============================================================ -->
+    <div id="cut-10b" class="scene bg-cream clip" data-start="18.14" data-duration="1.03" data-track-index="1">
+      <div class="drift">
+        <!-- Ambient drifting color blobs behind glass card -->
+        <div class="bg-blobs">
+          <div class="blob blob-blue"></div>
+          <div class="blob blob-gold"></div>
+        </div>
+        <!-- Typeset "Founder of" -->
+        <div class="founder-typography">
+          <span class="founder-eyebrow">Founder<span class="of-word">of</span></span>
+        </div>
+        <!-- Bloom Logo Glass Card -->
+        <div class="bloom-logo-container">
+          <div class="bloom-glass-card">
+            <!-- Inline bloom-logo-with-name.svg -->
+            <svg class="bloom-logo-svg" viewBox="0 0 154 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="46" height="46" rx="12.9375" fill="#1658FF" />
+              <mask id="mask0_15045_44960" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="7" y="8" width="32" height="31">
+                <path d="M38.3977 14.2822V23.0706C38.3977 32.7786 29.5751 40.097 20.0343 38.3032C16.9777 27.1981 24.5044 15.9715 35.9383 14.5813L38.3977 14.2822Z" fill="url(#paint0_linear_15045_44960)" />
+                <path d="M31.6193 13.7008L32.0812 13.5468C29.9136 11.4753 27.2945 9.90826 24.4421 8.98438L23.8103 9.19254C21.4093 9.98362 19.1629 11.1833 17.1702 12.7388L19.1327 13.0738C21.7921 13.5279 24.2833 14.6798 26.3519 16.4117C27.9583 15.2433 29.7349 14.329 31.6193 13.7008L32.0812 13.5468Z" fill="url(#paint1_linear_15045_44960)" />
+                <path d="M7.54712 15.1625L12.1723 14.5438C16.6164 13.9493 21.1224 15.0343 24.8087 17.5866C19.1706 22.6387 16.5787 30.3767 18.1244 37.7878L17.5837 37.6027C12.7149 35.937 9.05647 31.8679 7.91611 26.85C7.67089 25.7709 7.54712 24.6678 7.54712 23.5612V15.1625Z" fill="url(#paint2_linear_15045_44960)" />
+              </mask>
+              <g mask="url(#mask0_15045_44960)">
+                <path d="M24.4793 9.51492C25.4755 9.6395 31.4432 12.7238 31.8215 15.7269C32.1998 18.7301 28.7042 34.6234 21.2418 37.9079C13.7049 31.514 13.9096 17.3342 17.5757 13.5491C21.2419 9.76395 23.4831 9.39035 24.4793 9.51492Z" fill="url(#paint3_linear_15045_44960)" fill-opacity="0.3" />
+                <path d="M24.4793 9.51492C25.4755 9.6395 31.4432 12.7238 31.8215 15.7269C32.1998 18.7301 28.7042 34.6234 21.2418 37.9079C13.7049 31.514 13.9096 17.3342 17.5757 13.5491C21.2419 9.76395 23.4831 9.39035 24.4793 9.51492Z" fill="white" fill-opacity="0.2" />
+                <path d="M16.0086 12.0309C19.8742 8.03988 22.7569 7.10045 24.7501 7.34966C25.1676 7.40186 25.5889 7.55524 25.8649 7.66398C26.1983 7.79531 26.5752 7.96641 26.971 8.16482C27.7631 8.5618 28.7065 9.1055 29.6316 9.75164C30.5482 10.3918 31.5101 11.1767 32.2923 12.065C33.0467 12.9217 33.8133 14.0764 33.9868 15.4537C34.13 16.5901 33.9097 18.4574 33.518 20.4236C33.1061 22.4917 32.441 24.9737 31.5189 27.468C30.5997 29.9545 29.4001 32.5197 27.8954 34.713C26.4052 36.8854 24.5039 38.8559 22.1211 39.9048C21.3568 40.2412 20.4674 40.1113 19.8306 39.5711C15.4673 35.8694 13.4965 30.0861 13.0347 24.9448C12.8011 22.3436 12.9407 19.7962 13.4078 17.5988C13.8621 15.4616 14.6806 13.4021 16.0086 12.0309ZM24.4793 9.51492C23.483 9.3904 21.2416 9.76381 17.5756 13.5487C13.9096 17.3341 13.7048 31.5142 21.2417 37.908C28.4709 34.726 31.9775 19.7103 31.8455 16.045L31.8214 15.7268C31.455 12.8176 25.8435 9.83252 24.5872 9.5353L24.4793 9.51492Z" fill="url(#paint4_linear_15045_44960)" fill-opacity="0.3" />
+                <path d="M16.0086 12.0309C19.8742 8.03988 22.7569 7.10045 24.7501 7.34966C25.1676 7.40186 25.5889 7.55524 25.8649 7.66398C26.1983 7.79531 26.5752 7.96641 26.971 8.16482C27.7631 8.5618 28.7065 9.1055 29.6316 9.75164C30.5482 10.3918 31.5101 11.1767 32.2923 12.065C33.0467 12.9217 33.8133 14.0764 33.9868 15.4537C34.13 16.5901 33.9097 18.4574 33.518 20.4236C33.1061 22.4917 32.441 24.9737 31.5189 27.468C30.5997 29.9545 29.4001 32.5197 27.8954 34.713C26.4052 36.8854 24.5039 38.8559 22.1211 39.9048C21.3568 40.2412 20.4674 40.1113 19.8306 39.5711C15.4673 35.8694 13.4965 30.0861 13.0347 24.9448C12.8011 22.3436 12.9407 19.7962 13.4078 17.5988C13.8621 15.4616 14.6806 13.4021 16.0086 12.0309ZM24.4793 9.51492C23.483 9.3904 21.2416 9.76381 17.5756 13.5487C13.9096 17.3341 13.7048 31.5142 21.2417 37.908C28.4709 34.726 31.9775 19.7103 31.8455 16.045L31.8214 15.7268C31.455 12.8176 25.8435 9.83252 24.5872 9.5353L24.4793 9.51492Z" fill="white" fill-opacity="0.2" />
+                <path d="M31.6757 37.0843C30.2147 38.3424 26.7812 39.9905 25.1011 40.2988C23.2827 40.2573 21.9077 40.5625 20.2798 39.9905C11.8774 37.038 6.44181 27.6022 8.40366 17.7044C21.3083 14.1985 32.6619 19.5489 33.9404 33.7968C33.9404 33.7968 33.1367 35.8263 31.6757 37.0843Z" fill="url(#paint5_linear_15045_44960)" fill-opacity="0.3" />
+                <path d="M31.6757 37.0843C30.2147 38.3424 26.7812 39.9905 25.1011 40.2988C23.2827 40.2573 21.9077 40.5625 20.2798 39.9905C11.8774 37.038 6.44181 27.6022 8.40366 17.7044C21.3083 14.1985 32.6619 19.5489 33.9404 33.7968C33.9404 33.7968 33.1367 35.8263 31.6757 37.0843Z" fill="white" fill-opacity="0.2" />
+                <path d="M25.1011 40.2988C26.6763 40.0097 29.7925 38.5438 31.3796 37.3251L31.6752 37.0847C33.1362 35.8267 33.9403 33.7967 33.9403 33.7967C32.6616 19.549 21.308 14.199 8.40342 17.7048C6.44165 27.6026 11.8774 37.038 20.2798 39.9905C21.9076 40.5625 23.2828 40.2573 25.1011 40.2988ZM25.0513 42.4809C24.6612 42.472 24.2847 42.4807 23.8827 42.4942C23.4985 42.5072 23.0533 42.5261 22.618 42.5259C21.7084 42.5255 20.6874 42.4473 19.5558 42.0497C10.0611 38.7132 4.10487 28.1706 6.26312 17.2808C6.42421 16.4681 7.03173 15.8167 7.8312 15.5994C14.6819 13.7382 21.3821 14.157 26.6285 17.2066C31.9444 20.2966 35.421 25.887 36.1133 33.6021L36.1211 33.8573C36.1141 34.1114 36.0634 34.3635 35.9693 34.6011L33.9403 33.7967C35.8479 34.5522 35.9617 34.5979 35.9684 34.601L35.9683 34.602L35.9673 34.6039C35.9668 34.6053 35.9669 34.6072 35.9662 34.6088C35.965 34.6119 35.9628 34.6153 35.9611 34.6194C35.9578 34.6277 35.9537 34.6382 35.9487 34.6504C35.9386 34.6749 35.9251 34.7072 35.9084 34.7462C35.875 34.8241 35.8284 34.9303 35.7684 35.0585C35.649 35.3138 35.474 35.6634 35.2454 36.0595C34.803 36.8261 34.0927 37.8827 33.0998 38.7378C32.158 39.5488 30.737 40.373 29.4239 41.0109C28.1213 41.6438 26.6299 42.2367 25.4946 42.4451C25.3484 42.4719 25.1999 42.4842 25.0513 42.4809Z" fill="url(#paint6_linear_15045_44960)" fill-opacity="0.3" />
+                <rect width="46" height="46" rx="12.9375" fill="#1658FF" />
+                <mask id="mask1_15045_44960" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="7" y="8" width="32" height="31">
+                  <path d="M38.3977 14.2822V23.0706C38.3977 32.7786 29.5751 40.097 20.0343 38.3032C16.9777 27.1981 24.5044 15.9715 35.9383 14.5813L38.3977 14.2822Z" fill="url(#paint9_linear_15045_44960)" />
+                  <path d="M31.6193 13.7008L32.0812 13.5468C29.9136 11.4753 27.2945 9.90826 24.4421 8.98438L23.8103 9.19254C21.4093 9.98362 19.1629 11.1833 17.1702 12.7388L19.1327 13.0738C21.7921 13.5279 24.2833 14.6798 26.3519 16.4117C27.9583 15.2433 29.7349 14.329 31.6193 13.7008Z" fill="url(#paint10_linear_15045_44960)" />
+                  <path d="M7.54712 15.1625L12.1723 14.5438C16.6164 13.9493 21.1224 15.0343 24.8087 17.5866C19.1706 22.6387 16.5787 30.3767 18.1244 37.7878L17.5837 37.6027C12.7149 35.937 9.05647 31.8679 7.91611 26.85C7.67089 25.7709 7.54712 24.6678 7.54712 23.5612V15.1625Z" fill="url(#paint11_linear_15045_44960)" />
+                </mask>
+                <g mask="url(#mask1_15045_44960)">
+                  <path d="M24.4793 9.51492C25.4755 9.6395 31.4432 12.7238 31.8215 15.7269C32.1998 18.7301 28.7042 34.6234 21.2418 37.9079C13.7049 31.514 13.9096 17.3342 17.5757 13.5491C21.2419 9.76395 23.4831 9.39035 24.4793 9.51492Z" fill="url(#paint12_linear_15045_44960)" fill-opacity="0.3" />
+                  <path d="M24.4793 9.51492C25.4755 9.6395 31.4432 12.7238 31.8215 15.7269C32.1998 18.7301 28.7042 34.6234 21.2418 37.9079C13.7049 31.514 13.9096 17.3342 17.5757 13.5491C21.2419 9.76395 23.4831 9.39035 24.4793 9.51492Z" fill="white" fill-opacity="0.2" />
+                  <path d="M16.0086 12.0309C19.8742 8.03988 22.7569 7.10045 24.7501 7.34966C25.1676 7.40186 25.5889 7.55524 25.8649 7.66398C26.1983 7.79531 26.5752 7.96641 26.971 8.16482C27.7631 8.5618 28.7065 9.1055 29.6316 9.75164C30.5482 10.3918 31.5101 11.1767 32.2923 12.065C33.0467 12.9217 33.8133 14.0764 33.9868 15.4537C34.13 16.5901 33.9097 18.4574 33.518 20.4236C33.1061 22.4917 32.441 24.9737 31.5189 27.468C30.5997 29.9545 29.4001 32.5197 27.8954 34.713C26.4052 36.8854 24.5039 38.8559 22.1211 39.9048C21.3568 40.2412 20.4674 40.1113 19.8306 39.5711C15.4673 35.8694 13.4965 30.0861 13.0347 24.9448C12.8011 22.3436 12.9407 19.7962 13.4078 17.5988C13.8621 15.4616 14.6806 13.4021 16.0086 12.0309ZM24.4793 9.51492C23.483 9.3904 21.2416 9.76381 17.5756 13.5487C13.9096 17.3341 13.7048 31.5142 21.2417 37.908C28.4709 34.726 31.9775 19.7103 31.8455 16.045L31.8214 15.7268C31.455 12.8176 25.8435 9.83252 24.5872 9.5353L24.4793 9.51492Z" fill="url(#paint13_linear_15045_44960)" fill-opacity="0.3" />
+                  <path d="M16.0086 12.0309C19.8742 8.03988 22.7569 7.10045 24.7501 7.34966C25.1676 7.40186 25.5889 7.55524 25.8649 7.66398C26.1983 7.79531 26.5752 7.96641 26.971 8.16482C27.7631 8.5618 28.7065 9.1055 29.6316 9.75164C30.5482 10.3918 31.5101 11.1767 32.2923 12.065C33.0467 12.9217 33.8133 14.0764 33.9868 15.4537C34.13 16.5901 33.9097 18.4574 33.518 20.4236C33.1061 22.4917 32.441 24.9737 31.5189 27.468C30.5997 29.9545 29.4001 32.5197 27.8954 34.713C26.4052 36.8854 24.5039 38.8559 22.1211 39.9048C21.3568 40.2412 20.4674 40.1113 19.8306 39.5711C15.4673 35.8694 13.4965 30.0861 13.0347 24.9448C12.8011 22.3436 12.9407 19.7962 13.4078 17.5988C13.8621 15.4616 14.6806 13.4021 16.0086 12.0309ZM24.4793 9.51492C23.483 9.3904 21.2416 9.76381 17.5756 13.5487C13.9096 17.3341 13.7048 31.5142 21.2417 37.908C28.4709 34.726 31.9775 19.7103 31.8455 16.045L31.8214 15.7268C31.455 12.8176 25.8435 9.83252 24.5872 9.5353L24.4793 9.51492Z" fill="white" fill-opacity="0.2" />
+                  <path d="M31.6757 37.0843C30.2147 38.3424 26.7812 39.9905 25.1011 40.2988C23.2827 40.2573 21.9077 40.5625 20.2798 39.9905C11.8774 37.038 6.44181 27.6022 8.40366 17.7044C21.3083 14.1985 32.6619 19.5489 33.9404 33.7968C33.9404 33.7968 33.1367 35.8263 31.6757 37.0843Z" fill="url(#paint14_linear_15045_44960)" fill-opacity="0.3" />
+                  <path d="M31.6757 37.0843C30.2147 38.3424 26.7812 39.9905 25.1011 40.2988C23.2827 40.2573 21.9077 40.5625 20.2798 39.9905C11.8774 37.038 6.44181 27.6022 8.40366 17.7044C21.3083 14.1985 32.6619 19.5489 33.9404 33.7968C33.9404 33.7968 33.1367 35.8263 31.6757 37.0843Z" fill="white" fill-opacity="0.2" />
+                  <path d="M25.1011 40.2988C26.6763 40.0097 29.7925 38.5438 31.3796 37.3251L31.6752 37.0847C33.1362 35.8267 33.9403 33.7967 33.9403 33.7967C32.6616 19.549 21.308 14.199 8.40342 17.7048C6.44165 27.6026 11.8774 37.038 20.2798 39.9905C21.9076 40.5625 23.2828 40.2573 25.1011 40.2988ZM25.0513 42.4809C24.6612 42.472 24.2847 42.4807 23.8827 42.4942C23.4985 42.5072 23.0533 42.5261 22.618 42.5259C21.7084 42.5255 20.6874 42.4473 19.5558 42.0497C10.0611 38.7132 4.10487 28.1706 6.26312 17.2808C6.42421 16.4681 7.03173 15.8167 7.8312 15.5994C14.6819 13.7382 21.3821 14.157 26.6285 17.2066C31.9444 20.2966 35.421 25.887 36.1133 33.6021L36.1211 33.8573C36.1141 34.1114 36.0634 34.3635 35.9693 34.6011L33.9403 33.7967C35.8479 34.5522 35.9617 34.5979 35.9684 34.601L35.9683 34.602L35.9673 34.6039C35.9668 34.6053 35.9669 34.6072 35.9662 34.6088C35.965 34.6119 35.9628 34.6153 35.9611 34.6194C35.9578 34.6277 35.9537 34.6382 35.9487 34.6504C35.9386 34.6749 35.9251 34.7072 35.9084 34.7462C35.875 34.8241 35.8284 34.9303 35.7684 35.0585C35.649 35.3138 35.474 35.6634 35.2454 36.0595C34.803 36.8261 34.0927 37.8827 33.0998 38.7378C32.158 39.5488 30.737 40.373 29.4239 41.0109C28.1213 41.6438 26.6299 42.2367 25.4946 42.4451C25.3484 42.4719 25.1999 42.4842 25.0513 42.4809Z" fill="white" fill-opacity="0.2" />
+                  <path d="M38.4478 15.6055V23.9965C38.4478 33.2671 30.1075 40.2589 21.0836 38.5451C18.1941 27.939 25.313 17.2189 36.1234 15.8926L38.4478 15.6055Z" fill="url(#paint16_linear_15045_44960)" fill-opacity="0.3" />
+                  <path d="M38.4478 15.6055V23.9965C38.4478 33.2671 30.1075 40.2589 21.0836 38.5451C18.1941 27.939 25.313 17.2189 36.1234 15.8926L38.4478 15.6055Z" fill="white" fill-opacity="0.2" />
+                  <path d="M38.4484 15.6062L36.1232 15.8933C25.313 17.2199 18.1947 27.9397 21.0841 38.5457C29.9668 40.2324 38.1866 33.4843 38.4415 24.4304L38.4484 23.9969V15.6062ZM40.63 23.9969C40.63 34.6087 31.0715 42.6632 20.6769 40.6892C19.8574 40.5336 19.1981 39.9247 18.9787 39.1199C15.746 27.2541 23.7037 15.2206 35.8556 13.7283L38.1808 13.4402C38.8012 13.3637 39.4244 13.5575 39.8927 13.9715C40.3612 14.3856 40.63 14.9809 40.63 15.6062V23.9969Z" fill="url(#paint17_linear_15045_44960)" fill-opacity="0.3" />
+                  <path d="M38.4484 15.6062L36.1232 15.8933C25.313 17.2199 18.1947 27.9397 21.0841 38.5457C29.9668 40.2324 38.1866 33.4843 38.4415 24.4304L38.4484 23.9969V15.6062ZM40.63 23.9969C40.63 34.6087 31.0715 42.6632 20.6769 40.6892C19.8574 40.5336 19.1981 39.9247 18.9787 39.1199C15.746 27.2541 23.7037 15.2206 35.8556 13.7283L38.1808 13.4402C38.8012 13.4402 39.4244 13.5575 39.8927 13.9715C40.3612 14.3856 40.63 14.9809 40.63 15.6062V23.9969Z" fill="white" fill-opacity="0.2" />
+                </g>
+              </g>
+              <path d="M126.926 36.3599C125.578 36.3599 124.697 35.4969 124.697 34.0045V18.847C124.697 17.3906 125.578 16.5635 126.836 16.5635C128.095 16.5635 128.994 17.3906 128.994 18.847V20.2495H129.084C129.911 18.0379 131.925 16.5815 134.514 16.5815C137.211 16.5815 139.135 17.9659 139.836 20.4113H139.944C140.861 18.0559 143.126 16.5815 145.877 16.5815C149.635 16.5815 152.099 19.1167 152.099 22.9285V34.0045C152.099 35.4969 151.2 36.3599 149.869 36.3599C148.521 36.3599 147.622 35.4969 147.622 34.0045V24.0254C147.622 21.6879 146.399 20.3573 144.205 20.3573C142.048 20.3573 140.573 21.9396 140.573 24.2231V34.0045C140.573 35.4969 139.728 36.3599 138.398 36.3599C137.049 36.3599 136.222 35.4969 136.222 34.0045V23.7916C136.222 21.6699 134.927 20.3573 132.842 20.3573C130.684 20.3573 129.174 22.0295 129.174 24.331V34.0045C129.174 35.4969 128.257 36.3599 126.926 36.3599Z" fill="black" />
+              <path d="M112.596 36.3773C107.004 36.3773 103.372 32.6554 103.372 26.4701C103.372 20.3208 107.04 16.5449 112.596 16.5449C118.152 16.5449 121.82 20.3028 121.82 26.4701C121.82 32.6554 118.188 36.3773 112.596 36.3773ZM112.596 32.8352C115.437 32.8352 117.271 30.5337 117.271 26.4701C117.271 22.4245 115.437 20.105 112.596 20.105C109.773 20.105 107.921 22.4245 107.921 26.4701C107.921 30.5337 109.755 32.8352 112.596 32.8352Z" fill="black" />
+              <path d="M92.0621 36.3773C86.4702 36.3773 82.8381 32.6554 82.8381 26.4701C82.8381 20.3208 86.5061 16.5449 92.0621 16.5449C97.618 16.5449 101.286 20.3028 101.286 26.4701C101.286 32.6554 97.654 36.3773 92.0621 36.3773ZM92.0621 32.8352C94.903 32.8352 96.737 30.5337 96.737 26.4701C96.737 22.4245 94.903 20.105 92.0621 20.105C89.2392 20.105 87.3872 22.4245 87.3872 26.4701C87.3872 30.5337 89.2212 32.8352 92.0621 32.8352Z" fill="black" />
+              <path d="M77.5879 36.3593C76.2753 36.3593 75.3403 35.5142 75.3403 34.0039V12.0498C75.3403 10.5394 76.2753 9.69434 77.5879 9.69434C78.9005 9.69434 79.8175 10.5394 79.8175 12.0498V34.0039C79.8175 35.5142 78.9005 36.3593 77.5879 36.3593Z" fill="black" />
+              <path d="M56.0833 36.3593C54.7888 36.3593 53.9077 35.5682 53.9077 34.1118V12.0498C53.9077 10.5394 54.8427 9.69434 56.1553 9.69434C57.4678 9.69434 58.3848 10.5394 58.3848 12.0498V20.2129H58.4927C59.5895 17.9833 61.7472 16.6168 64.4622 16.6168C69.263 16.6168 72.3197 20.3747 72.3197 26.4701C72.3197 32.5654 69.281 36.3054 64.4442 36.3054C61.6573 36.3054 59.5176 34.9568 58.3848 32.7452H58.2949V34.1118C58.2949 35.5502 57.3779 36.3593 56.0833 36.3593ZM63.0777 32.6374C65.9366 32.6374 67.7347 30.2639 67.7347 26.4701C67.7347 22.6942 65.9366 20.3028 63.0777 20.3028C60.3087 20.3028 58.3669 22.7661 58.3669 26.4701C58.3669 30.21 60.3087 32.6374 63.0777 32.6374Z" fill="black" />
+              <defs>
+                <lineargradient id="paint0_linear_15045_44960" x1="38.4043" y1="14.3684" x2="17.3838" y2="35.8423" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="white" stop-opacity="0.9" />
+                  <stop offset="1" stop-color="white" stop-opacity="0.4" />
+                </lineargradient>
+                <lineargradient id="paint1_linear_15045_44960" x1="22.9221" y1="8.15379" x2="29.1605" y2="11.7727" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="white" stop-opacity="0.9" />
+                  <stop offset="1" stop-color="white" stop-opacity="0.4" />
+                </lineargradient>
+                <lineargradient id="paint2_linear_15045_44960" x1="18.1001" y1="37.8141" x2="7.57933" y2="14.583" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="white" stop-opacity="0.9" />
+                  <stop offset="1" stop-color="white" stop-opacity="0.4" />
+                </lineargradient>
+                <lineargradient id="paint3_linear_15045_44960" x1="22.9292" y1="38.3101" x2="28.25" y2="5.09244" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#BDBDBD" />
+                  <stop offset="1" stop-color="white" />
+                </lineargradient>
+                <lineargradient id="paint4_linear_15045_44960" x1="22.7663" y1="41.3426" x2="29.0391" y2="1.6539" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#BDBDBD" />
+                  <stop offset="1" stop-color="white" />
+                </lineargradient>
+                <lineargradient id="paint5_linear_15045_44960" x1="6.7584" y1="18.1955" x2="31.9485" y2="45.6275" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#BDBDBD" />
+                  <stop offset="1" stop-color="white" />
+                </lineargradient>
+                <lineargradient id="paint6_linear_15045_44960" x1="4.40032" y1="16.2834" x2="34.2892" y2="48.3091" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#BDBDBD" />
+                  <stop offset="1" stop-color="white" />
+                </lineargradient>
+                <lineargradient id="paint7_linear_15045_44960" x1="21.7727" y1="39.9728" x2="45.1559" y2="20.5328" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#BDBDBD" />
+                  <stop offset="1" stop-color="white" />
+                </lineargradient>
+                <lineargradient id="paint8_linear_15045_44960" x1="19.9143" y1="42.3762" x2="47.8975" y2="18.0517" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#BDBDBD" />
+                  <stop offset="1" stop-color="white" />
+                </lineargradient>
+                <lineargradient id="paint9_linear_15045_44960" x1="38.4043" y1="14.3684" x2="17.3838" y2="35.8423" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="white" stop-opacity="0.9" />
+                  <stop offset="1" stop-color="white" stop-opacity="0.4" />
+                </lineargradient>
+                <lineargradient id="paint10_linear_15045_44960" x1="22.9221" y1="8.15379" x2="29.1605" y2="11.7727" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="white" stop-opacity="0.9" />
+                  <stop offset="1" stop-color="white" stop-opacity="0.4" />
+                </lineargradient>
+                <lineargradient id="paint11_linear_15045_44960" x1="18.1001" y1="37.8141" x2="7.57933" y2="14.583" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="white" stop-opacity="0.9" />
+                  <stop offset="1" stop-color="white" stop-opacity="0.4" />
+                </lineargradient>
+                <lineargradient id="paint12_linear_15045_44960" x1="22.9292" y1="38.3101" x2="28.25" y2="5.09244" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#BDBDBD" />
+                  <stop offset="1" stop-color="white" />
+                </lineargradient>
+                <lineargradient id="paint13_linear_15045_44960" x1="22.7663" y1="41.3426" x2="29.0391" y2="1.6539" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#BDBDBD" />
+                  <stop offset="1" stop-color="white" />
+                </lineargradient>
+                <lineargradient id="paint14_linear_15045_44960" x1="6.7584" y1="18.1955" x2="31.9485" y2="45.6275" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#BDBDBD" />
+                  <stop offset="1" stop-color="white" />
+                </lineargradient>
+                <lineargradient id="paint15_linear_15045_44960" x1="4.40032" y1="16.2834" x2="34.2892" y2="48.3091" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#BDBDBD" />
+                  <stop offset="1" stop-color="white" />
+                </lineargradient>
+                <lineargradient id="paint16_linear_15045_44960" x1="21.7727" y1="39.9728" x2="45.1559" y2="20.5328" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#BDBDBD" />
+                  <stop offset="1" stop-color="white" />
+                </lineargradient>
+                <lineargradient id="paint17_linear_15045_44960" x1="19.9143" y1="42.3762" x2="47.8975" y2="18.0517" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#BDBDBD" />
+                  <stop offset="1" stop-color="white" />
+                </lineargradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         CUT 11 — "We've taught 1M+ Gen-Z investors" (cream, two-stage interactive card)
+         ============================================================ -->
+    <div id="cut-11" class="scene bg-cream clip" data-start="19.17" data-duration="5.02" data-track-index="1">
+      <div class="drift">
+        <!-- Drifting background blobs -->
+        <div class="bg-blobs">
+          <div class="blob blob-blue" style="top: 100px; left: -100px; opacity: 0.15;"></div>
+          <div class="blob blob-gold" style="bottom: 100px; right: -100px; opacity: 0.18;"></div>
+        </div>
+
+        <!-- iPhone Bloom — two-stage: counter → AI chat -->
+        <div id="c11-phone">
+          <div class="c11-bezel">
+            <div class="c11-notch"></div>
+            <div class="c11-screen">
+              <!-- App header (always visible) -->
+              <div class="c11-app-header">
+                <div class="c11-app-logo">
+                  <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="38" height="38" rx="11" fill="#1658FF" />
+                    <path d="M20.3 8C21 8.1 25.8 10.4 26.1 12.7C26.4 15 23.5 28 18 30.7C12.4 25.8 12.6 14.1 15.3 11.2C18 8.3 19.6 7.9 20.3 8Z" fill="white" fill-opacity="0.4" />
+                  </svg>
+                </div>
+                <div class="c11-app-name">bloom</div>
+                <div class="c11-app-time">9:41</div>
+              </div>
+
+              <!-- Screen body: stages stacked -->
+              <div class="c11-screen-body">
+
+                <!-- Stage 1: animated counter -->
+                <div id="c11-stage1">
+                  <div class="c11-screen-counter"><span id="c11ScreenCount">0</span><span style="color:#f0c14b">+</span></div>
+                  <div class="c11-screen-counter-sub">Gen-Z investors learning</div>
+                </div>
+
+              </div>
+
+              <!-- Stage 2: Bloomie AI chat (full-bleed dark Bloomie screen) -->
+              <div id="c11-stage2">
+                <div class="bl-glow"></div>
+                <div class="bl-statusbar">
+                  <span>9:47</span>
+                  <span class="bl-status-icons">
+                    <svg width="26" height="16" viewBox="0 0 26 16"><rect x="0" y="9" width="4" height="7" rx="1" fill="#fff"/><rect x="6" y="6" width="4" height="10" rx="1" fill="#fff"/><rect x="12" y="3" width="4" height="13" rx="1" fill="#fff"/><rect x="18" y="0" width="4" height="16" rx="1" fill="#fff"/></svg>
+                    <svg width="22" height="16" viewBox="0 0 22 16"><path d="M11 3.5c3 0 5.7 1.1 7.7 3l-2 2c-1.5-1.4-3.5-2.2-5.7-2.2S6.8 7.1 5.3 8.5l-2-2C5.3 4.6 8 3.5 11 3.5z" fill="#fff"/><circle cx="11" cy="12.5" r="2.4" fill="#fff"/></svg>
+                    <svg width="30" height="16" viewBox="0 0 30 16"><rect x="0.5" y="1.5" width="25" height="13" rx="3.5" fill="none" stroke="#fff" stroke-opacity="0.6"/><rect x="2.5" y="3.5" width="19" height="9" rx="1.5" fill="#fff"/><rect x="27" y="5" width="2.5" height="6" rx="1.2" fill="#fff" fill-opacity="0.6"/></svg>
+                  </span>
+                </div>
+                <div class="bl-header">
+                  <div class="bl-back">&#8249;</div>
+                  <div class="bl-title">Bloomie</div>
+                </div>
+                <div class="bl-body">
+                  <div class="bl-userbubble" id="c11-user-bubble">Build me a beginner-friendly tech portfolio</div>
+                  <div class="bl-card" id="c11-card">
+                    <div class="bl-card-title">Chill Tech Starter Pack</div>
+                    <div class="bl-chart">
+                      <svg viewBox="0 0 460 180" fill="none">
+                        <path class="bl-chart-path" id="c11-chart-sp" d="M 12 162 C 110 156, 220 148, 330 130 S 410 110, 448 96" stroke="#3b82f6" />
+                        <path class="bl-chart-path" id="c11-chart-cc" d="M 12 158 C 90 150, 150 128, 210 118 S 330 76, 448 22" stroke="#8b5cf6" />
+                      </svg>
+                    </div>
+                    <div class="bl-legend">
+                      <span class="bl-leg"><i style="background:#8b5cf6"></i>CC Playlist (5Y) <b>+238.42%</b></span>
+                      <span class="bl-leg"><i style="background:#3b82f6"></i>S&amp;P 500 (5Y) <b>+96.18%</b></span>
+                    </div>
+                  </div>
+                  <div class="bl-stocks" id="c11-stocks">
+                  <div class="bl-row">
+                    <div class="bl-row-l">
+                      <div class="bl-logo"><img src="../assets/MSFT.png" alt="MSFT"></div>
+                      <div class="bl-tick">
+                        <span class="bl-tick-sym">MSFT</span>
+                        <span class="bl-tick-perf">&#8593; 137.79% past 5Y</span>
+                      </div>
+                    </div>
+                    <div class="bl-row-r">
+                      <span class="bl-alloc">20%</span>
+                      <svg class="bl-ring" viewBox="0 0 36 36">
+                        <path class="bl-ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="bl-ring-fill" id="c11-ring-1" style="stroke:#4f8ef7" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="bl-row">
+                    <div class="bl-row-l">
+                      <div class="bl-logo"><img src="../assets/GOOGL.png" alt="GOOG"></div>
+                      <div class="bl-tick">
+                        <span class="bl-tick-sym">GOOG</span>
+                        <span class="bl-tick-perf">&#8593; 229.97% past 5Y</span>
+                      </div>
+                    </div>
+                    <div class="bl-row-r">
+                      <span class="bl-alloc">20%</span>
+                      <svg class="bl-ring" viewBox="0 0 36 36">
+                        <path class="bl-ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="bl-ring-fill" id="c11-ring-2" style="stroke:#34a853" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="bl-row">
+                    <div class="bl-row-l">
+                      <div class="bl-logo bl-logo-dark"><img src="../assets/AAPL.png" alt="AAPL"></div>
+                      <div class="bl-tick">
+                        <span class="bl-tick-sym">AAPL</span>
+                        <span class="bl-tick-perf">&#8593; 369.37% past 5Y</span>
+                      </div>
+                    </div>
+                    <div class="bl-row-r">
+                      <span class="bl-alloc">20%</span>
+                      <svg class="bl-ring" viewBox="0 0 36 36">
+                        <path class="bl-ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="bl-ring-fill" id="c11-ring-3" style="stroke:#c9ccce" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="bl-row">
+                    <div class="bl-row-l">
+                      <div class="bl-logo bl-logo-dark"><img src="../assets/AMZN.png" alt="AMZN"></div>
+                      <div class="bl-tick">
+                        <span class="bl-tick-sym">AMZN</span>
+                        <span class="bl-tick-perf">&#8593; 40.67% past 5Y</span>
+                      </div>
+                    </div>
+                    <div class="bl-row-r">
+                      <span class="bl-alloc">20%</span>
+                      <svg class="bl-ring" viewBox="0 0 36 36">
+                        <path class="bl-ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="bl-ring-fill" id="c11-ring-4" style="stroke:#ff9900" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      </svg>
+                    </div>
+                  </div>
+                  </div>
+                </div>
+                <div class="bl-inputbar"><span class="bl-spark">&#10022;</span><span>Ask Bloomie anything&#8230;</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Jae Talking Head Overlay (video muted per HyperFrames rules, audio separated) -->
+    <div id="jae-overlay-wrapper">
+      <video id="jae-overlay" class="clip" src="../jae-muted.mp4" muted playsinline preload="auto" data-start="0" data-duration="17.46" data-media-start="0" data-track-index="9"></video>
+    </div>
+
+    <!-- Grid Pixelate Wipe Transition Overlay -->
+    <div id="grid-pixelate-overlay"></div>
+
+    <!-- Act 1 Voiceover & Narrative Audio -->
+    <audio id="jae-audio" class="clip" data-start="0" data-duration="17.46" data-track-index="8" src="../assets/voiceover/scene-01.mp3"></audio>
+    <audio id="scene-02-vo-pt1" class="clip" data-start="17.46" data-duration="6.73" data-track-index="8" src="../assets/voiceover/scene-02.mp3" data-volume="1"></audio>
+    
+    <!-- Act 1 Base Atmospheric SFX -->
+    <audio id="sfx-subdrop" class="clip" data-start="0" data-duration="7.50" data-track-index="3" src="../assets/sfx/Subdrop Low 02.wav" data-volume="0.4"></audio>
+    <audio id="sfx-riser" class="clip" data-start="1.50" data-duration="2.00" data-track-index="6" src="../assets/sfx/Riser.wav" data-volume="0.4"></audio>
+
+    <!-- Act 1 Cut-by-Cut Transition SFX -->
+    <audio id="sfx-whoosh-c1" class="clip" data-start="3.30" data-duration="0.64" data-track-index="4" src="../assets/sfx/Whoosh Fast 01.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c3" class="clip" data-start="6.60" data-duration="0.66" data-track-index="4" src="../assets/sfx/Whoosh Fast 02.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c7" class="clip" data-start="14.25" data-duration="0.64" data-track-index="4" src="../assets/sfx/Whoosh Fast 01.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c8" class="clip" data-start="15.25" data-duration="0.66" data-track-index="4" src="../assets/sfx/Whoosh Fast 02.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c9" class="clip" data-start="16.20" data-duration="0.64" data-track-index="4" src="../assets/sfx/Whoosh Fast 01.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c10" class="clip" data-start="17.46" data-duration="0.66" data-track-index="4" src="../assets/sfx/Whoosh Fast 02.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c11" class="clip" data-start="19.20" data-duration="0.64" data-track-index="4" src="../assets/sfx/Whoosh Fast 01.wav" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh-c12" class="clip" data-start="24.00" data-duration="0.64" data-track-index="4" src="../assets/sfx/Whoosh Fast 01.wav" data-volume="0.5"></audio>
+    
+    <!-- Act 1 Animation & Interaction SFX Highlights -->
+    <audio id="sfx-bell-c1" class="clip" data-start="4.70" data-duration="1.10" data-track-index="5" src="../assets/sfx/digital-bell-ding-demo-309885.mp3" data-volume="0.35"></audio>
+    <audio id="sfx-stamp-decent" class="clip" data-start="5.75" data-duration="1.02" data-track-index="7" src="../assets/sfx/bounce.mp3" data-volume="0.6"></audio>
+    <audio id="sfx-glass-c5" class="clip" data-start="10.94" data-duration="1.65" data-track-index="7" src="../assets/sfx/glass-macos-sound-fx-glass.wav" data-volume="0.6"></audio>
+    <audio id="sfx-data-c6" class="clip" data-start="13.00" data-duration="2.38" data-track-index="5" src="../assets/sfx/data-reveal-sound-6460.mp3" data-volume="0.4"></audio>
+    <audio id="sfx-glass-c10b" class="clip" data-start="18.568" data-duration="1.65" data-track-index="7" src="../assets/sfx/glass-macos-sound-fx-glass.wav" data-volume="0.6"></audio>
+    <audio id="sfx-data-c11" class="clip" data-start="20.074" data-duration="2.38" data-track-index="5" src="../assets/sfx/data-reveal-sound-6460.mp3" data-volume="0.4"></audio>
+    <audio id="sfx-bell-c11" class="clip" data-start="21.32" data-duration="1.10" data-track-index="6" src="../assets/sfx/digital-bell-ding-demo-309885.mp3" data-volume="0.35"></audio>
+    <audio id="sfx-stamp-c11" class="clip" data-start="23.25" data-duration="1.02" data-track-index="7" src="../assets/sfx/bounce.mp3" data-volume="0.6"></audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/CustomEase.min.js"></script>
+    <script>
+      (function () {
+        var S = '[data-composition-id="act1-hook"] ';
+
+        // Initialize Grid Pixelate Wipe cells programmatically
+        var overlay = document.querySelector(S + "#grid-pixelate-overlay");
+        if (overlay) {
+          for (var gi = 0; gi < 16 * 9; gi++) {
+            var cell = document.createElement("div");
+            cell.className = "grid-cell";
+            overlay.appendChild(cell);
+          }
+        }
+        // Allow intentional camera drift overflow to satisfy the linter's layout inspector
+        var drifts = document.querySelectorAll(S + ".drift");
+        for (var dj = 0; dj < drifts.length; dj++) {
+          drifts[dj].setAttribute("data-layout-allow-overflow", "true");
+        }
+
+        gsap.registerPlugin(CustomEase);
+        CustomEase.create("snapIn", "0.22, 1, 0.36, 1");
+        CustomEase.create("settle", "0.16, 1, 0.3, 1");
+        CustomEase.create("hardIn", "0.6, 0, 0.1, 1");
+        CustomEase.create("springSettle", "0.175, 0.885, 0.32, 1.15");
+        CustomEase.create("softSettle", "0.25, 1, 0.5, 1");
+
+        window.__timelines = window.__timelines || {};
+        var tl = gsap.timeline({ paused: true });
+
+        var CUTS = [
+          { id: "#cut-0a", start: 0.00, dur: 2.25 },
+          { id: "#cut-0b", start: 2.26, dur: 1.23 },
+          { id: "#cut-1", start: 3.50, dur: 2.21 },
+          { id: "#cut-2", start: 5.72, dur: 1.01 },
+          { id: "#cut-3", start: 6.74, dur: 1.03 },
+          { id: "#cut-4", start: 7.78, dur: 3.15 },
+          { id: "#cut-5", start: 10.94, dur: 1.83 },
+          { id: "#cut-6", start: 12.78, dur: 1.61 },
+          { id: "#cut-7", start: 14.40, dur: 0.99 },
+          { id: "#cut-8", start: 15.40, dur: 0.95 },
+          { id: "#cut-9", start: 16.36, dur: 1.1 },
+          { id: "#cut-10", start: 17.46, dur: 0.68 },
+          { id: "#cut-10b", start: 18.14, dur: 1.03 },
+          { id: "#cut-11", start: 19.17, dur: 5.03 }
+        ];
+
+        // ── Path-length setup (Act 1 SVG draw-on elements) ──
+        var nvdaSpark = document.querySelector(S + "#nvda-spark");
+        var nvdaChartPath = document.querySelector(S + "#nvda-chart-path");
+        var amdChartPath = document.querySelector(S + "#amd-chart-path");
+        var c5SaasSpark = document.querySelector(S + "#c5-saas-spark");
+
+        var nvdaSparkLength = nvdaSpark.getTotalLength();
+        var nvdaChartLength = nvdaChartPath.getTotalLength();
+        var amdChartLength = amdChartPath.getTotalLength();
+        var c5SaasSparkLength = c5SaasSpark.getTotalLength();
+
+        gsap.set(S + "#nvda-spark", { strokeDasharray: nvdaSparkLength, strokeDashoffset: nvdaSparkLength });
+        gsap.set(S + "#nvda-chart-path", { strokeDasharray: nvdaChartLength, strokeDashoffset: nvdaChartLength });
+        gsap.set(S + "#amd-chart-path", { strokeDasharray: amdChartLength, strokeDashoffset: amdChartLength });
+        gsap.set(S + "#c5-saas-spark", { strokeDasharray: c5SaasSparkLength, strokeDashoffset: c5SaasSparkLength });
+
+        // ── Cut visibility + camera drift ──
+        CUTS.forEach(function (c, i) {
+          tl.set(S + c.id, { display: "block", opacity: 1 }, c.start);
+          var others = CUTS.filter(function (_, j) { return j !== i; }).map(function (o) { return S + o.id; });
+          tl.set(others, { display: "none", opacity: 0 }, c.start);
+          var dir = (i % 2 === 0) ? 1 : -1;
+          tl.fromTo(S + c.id + " .drift",
+            { scale: 1.00, x: 0 },
+            { scale: 1.03, x: 10 * dir, duration: c.dur, ease: "none", overwrite: "auto" },
+            c.start);
+        });
+
+        // Jae talking head video entrance
+        tl.fromTo(S + "#jae-overlay-wrapper", { scale: 1.05, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.6, ease: "power2.out" }, 0.20);
+        // At 2.26s, Jae zooms in instantly (slight jump-cut camera zoom)
+        tl.set(S + "#jae-overlay-wrapper", { scale: 1.18 }, 2.26);
+
+        // Grid Pixelate Wipe transition between Cut 0b and Cut 1 — cover then reveal
+        tl.to(S + "#grid-pixelate-overlay .grid-cell", { scale: 1, duration: 0.25, stagger: { amount: 0.25, from: "center" }, ease: "power2.in" }, 3.00);
+        tl.to(S + "#grid-pixelate-overlay .grid-cell", { scale: 0, duration: 0.25, stagger: { amount: 0.25, from: "edges" }, ease: "power2.out" }, 3.50);
+
+        // Jae talking head video shrink down to portrait card on Cut 1
+        tl.to(S + "#jae-overlay-wrapper", {
+          left: 60, top: 100, width: 260, height: 330, scale: 1.0,
+          borderRadius: 24, borderWidth: 3, borderColor: "#f0c14b",
+          boxShadow: "0 20px 50px rgba(0, 0, 0, 0.5)", duration: 0.7, ease: "springSettle"
+        }, 3.50);
+
+        // 1 — NVDA up 18% (cream chart)
+        tl.from(S + "#cut-1 .chart-card", { y: 100, scale: 0.95, opacity: 0, duration: 0.7, ease: "springSettle" }, 3.60);
+
+        var nvdaIconC1 = document.querySelector(S + "#nvda-icon-c1");
+        tl.to(S + "#nvda-spark", {
+          strokeDashoffset: 0, duration: 1.0, ease: "softSettle",
+          onUpdate: function () {
+            var dashoffset = parseFloat(gsap.getProperty(S + "#nvda-spark", "strokeDashoffset"));
+            var L = nvdaSparkLength;
+            var fraction = (L - dashoffset) / L;
+            if (fraction < 0) fraction = 0;
+            if (fraction > 1) fraction = 1;
+            var p = nvdaSpark.getPointAtLength(fraction * L);
+            var scale = fraction < 0.1 ? (fraction / 0.1) : 1;
+            nvdaIconC1.setAttribute("transform", "translate(" + p.x + ", " + p.y + ") scale(" + scale + ") translate(-18, -18)");
+            nvdaIconC1.setAttribute("opacity", fraction > 0.02 ? 1 : 0);
+          }
+        }, 3.90);
+
+        tl.fromTo(S + "#nvda-dot", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "springSettle" }, 4.70);
+        tl.fromTo(S + "#nvda-dot-glow", { scale: 0, opacity: 0 }, { scale: 1, opacity: 0.6, duration: 0.5, ease: "springSettle" }, 4.75);
+        tl.to(S + "#nvda-dot-glow", { scale: 1.3, opacity: 0.2, duration: 0.4, repeat: 2, yoyo: true, ease: "sine.inOut" }, 5.25);
+
+        tl.from(S + "#cut-1 .benchmark-pill", { x: -30, opacity: 0, duration: 0.5, ease: "softSettle" }, 4.20);
+        tl.from(S + "#cut-1 .card-footer", { y: 30, opacity: 0, duration: 0.5, ease: "softSettle" }, 4.40);
+
+        // 2 — DECENT (rapid, heavy editorial stamp)
+        gsap.set(S + "#cut-2 .stamp-border", { xPercent: -50, yPercent: -50 });
+        tl.from(S + "#cut-2 .stamp-border", { scale: 3.5, rotate: -25, opacity: 0, xPercent: -50, yPercent: -50, duration: 0.45, ease: "springSettle" }, 5.75);
+        tl.from(S + "#cut-2 .stamp-text", { letterSpacing: "0.3em", duration: 0.5, ease: "softSettle" }, 5.80);
+
+        // 3 — NOT THE BEST (strike-through SVG line path drawing)
+        tl.from(S + "#cut-3 .stamp", { scale: 0.9, opacity: 0, duration: 0.4, ease: "springSettle" }, 6.78);
+        tl.to(S + "#strike-line", { strokeDashoffset: 0, duration: 0.45, ease: "softSettle" }, 7.15);
+
+        // 4 — Lisa Su AMD CEO (dark photo, Ken Burns drift)
+        tl.fromTo(S + "#cut-4 .photo", { scale: 1.15, y: 15 }, { scale: 1.0, y: 0, duration: 3.15, ease: "power1.out" }, 7.78);
+        tl.from(S + "#cut-4 .name-tag", { x: -80, opacity: 0, duration: 0.6, ease: "springSettle" }, 8.04);
+
+        // 5 — +115% AMD giant glass card
+        tl.fromTo(S + "#cut-5 .c5-b1", { x: -30, y: -20 }, { x: 30, y: 20, duration: 1.83, ease: "none" }, 10.94);
+        tl.fromTo(S + "#cut-5 .c5-b2", { x: 20, y: 30 }, { x: -20, y: -30, duration: 1.83, ease: "none" }, 10.94);
+        tl.fromTo(S + "#cut-5 .c5-b3", { x: -10, y: -30 }, { x: 20, y: 20, duration: 1.83, ease: "none" }, 10.94);
+        tl.from(S + "#cut-5 .amd-hero-card", { y: 100, scale: 0.9, opacity: 0, duration: 0.65, ease: "springSettle" }, 11.02);
+        tl.fromTo(S + "#cut-5 .c5-spotlight", { left: -400 }, { left: 900, duration: 1.1, ease: "power2.inOut" }, 11.20);
+        tl.from(S + "#cut-5 .price-header-row", { x: -30, opacity: 0, duration: 0.5, ease: "springSettle" }, 11.10);
+        tl.from(S + "#cut-5 .saas-chart-container", { scale: 0.95, opacity: 0, duration: 0.5, ease: "springSettle" }, 11.20);
+        tl.to(S + "#c5-saas-spark", { strokeDashoffset: 0, duration: 0.8, ease: "softSettle" }, 11.35);
+        tl.fromTo(S + "#c5-saas-dot", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "springSettle" }, 12.10);
+        tl.fromTo(S + "#c5-saas-dot-glow", { scale: 0, opacity: 0 }, { scale: 1, opacity: 0.6, duration: 0.4, ease: "springSettle" }, 12.15);
+
+        // 6 — 6x OUTPERFORMANCE comparative dual line chart
+        tl.from(S + "#cut-6 .hero-stats", { scale: 0.8, opacity: 0, duration: 0.5, ease: "springSettle" }, 12.82);
+        tl.from(S + "#cut-6 .dual-chart-card", { y: 80, opacity: 0, duration: 0.6, ease: "springSettle" }, 12.90);
+
+        var nvdaIconC6 = document.querySelector(S + "#nvda-icon-c6");
+        tl.to(S + "#nvda-chart-path", {
+          strokeDashoffset: 0, duration: 0.7, ease: "softSettle",
+          onUpdate: function () {
+            var dashoffset = parseFloat(gsap.getProperty(S + "#nvda-chart-path", "strokeDashoffset"));
+            var L = nvdaChartLength;
+            var fraction = (L - dashoffset) / L;
+            if (fraction < 0) fraction = 0;
+            if (fraction > 1) fraction = 1;
+            var p = nvdaChartPath.getPointAtLength(fraction * L);
+            var scale = fraction < 0.1 ? (fraction / 0.1) : 1;
+            nvdaIconC6.setAttribute("transform", "translate(" + p.x + ", " + p.y + ") scale(" + scale + ") translate(-16, -16)");
+            nvdaIconC6.setAttribute("opacity", fraction > 0.02 ? 1 : 0);
+          }
+        }, 13.00);
+
+        var amdIconC6 = document.querySelector(S + "#amd-icon-c6");
+        tl.to(S + "#amd-chart-path", {
+          strokeDashoffset: 0, duration: 0.9, ease: "softSettle",
+          onUpdate: function () {
+            var dashoffset = parseFloat(gsap.getProperty(S + "#amd-chart-path", "strokeDashoffset"));
+            var L = amdChartLength;
+            var fraction = (L - dashoffset) / L;
+            if (fraction < 0) fraction = 0;
+            if (fraction > 1) fraction = 1;
+            var p = amdChartPath.getPointAtLength(fraction * L);
+            var scale = fraction < 0.1 ? (fraction / 0.1) : 1;
+            amdIconC6.setAttribute("transform", "translate(" + p.x + ", " + p.y + ") scale(" + scale + ") translate(-16, -16)");
+            amdIconC6.setAttribute("opacity", fraction > 0.02 ? 1 : 0);
+          }
+        }, 13.05);
+
+        tl.fromTo(S + "#amd-dot-c6", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "springSettle" }, 13.75);
+        tl.fromTo(S + "#amd-dot-c6-glow", { scale: 0, opacity: 0 }, { scale: 1, opacity: 0.8, duration: 0.5, ease: "springSettle" }, 13.80);
+        tl.to(S + "#break-line", { opacity: 1, duration: 0.3, ease: "springSettle" }, 13.50);
+        tl.to(S + "#break-pill-c6", { opacity: 1, scale: 1, duration: 0.35, ease: "springSettle" }, 13.58);
+        tl.from(S + "#cut-6 .legend-item", { y: 15, opacity: 0, duration: 0.4, stagger: 0.1, ease: "softSettle" }, 13.70);
+
+        // 7 — Same AI boom (NYSE floor, Ken Burns drift)
+        tl.fromTo(S + "#cut-7 .photo", { scale: 1.15 }, { scale: 1.0, duration: 0.99, ease: "power1.out" }, 14.40);
+        tl.from(S + "#cut-7 .stamp", { scale: 1.25, opacity: 0, duration: 0.4, ease: "springSettle" }, 14.44);
+
+        // 8 & 9 — Jae full screen talking head expansion
+        tl.to(S + "#jae-overlay-wrapper", {
+          left: 0, top: 0, width: 1080, height: 1920, borderRadius: 0, borderWidth: 0, boxShadow: "none",
+          duration: 0.45, ease: "power2.out"
+        }, 15.40);
+
+        // 10 — "I'm Jae" authority screen
+        tl.set(S + "#jae-overlay-wrapper", { autoAlpha: 0 }, 17.46);
+        tl.fromTo(S + "#cut-10 .jae-portrait-border", { scale: 0.88, rotate: -2, opacity: 0 }, { scale: 1.0, rotate: 0, opacity: 1, duration: 0.6, ease: "springSettle" }, 17.46);
+        tl.to(S + "#cut-10 .im-text", { opacity: 1, y: 0, duration: 0.4, ease: "snapIn" }, 17.46);
+        tl.to(S + "#cut-10 .jae-text", { opacity: 1, y: 0, duration: 0.5, ease: "springSettle" }, 17.70);
+
+        // 10b — "founder of Bloom" authority screen
+        tl.fromTo(S + "#cut-10b .blob-blue", { x: -40, y: -30 }, { x: 40, y: 30, duration: 1.03, ease: "none" }, 18.14);
+        tl.fromTo(S + "#cut-10b .blob-gold", { x: 30, y: 40 }, { x: -30, y: -40, duration: 1.03, ease: "none" }, 18.14);
+        tl.to(S + "#cut-10b .founder-eyebrow", { opacity: 1, y: 0, duration: 0.45, ease: "snapIn" }, 18.14);
+        tl.to(S + "#cut-10b .bloom-glass-card", { opacity: 1, scale: 1.0, y: 0, duration: 0.6, ease: "springSettle" }, 18.568);
+        tl.fromTo(S + "#cut-10b .bloom-logo-svg", { filter: "drop-shadow(0 0px 0px rgba(22, 88, 255, 0))" }, { filter: "drop-shadow(0 15px 35px rgba(22, 88, 255, 0.18))", duration: 0.6, ease: "softSettle" }, 18.70);
+
+        // 11 — iPhone: stage 1 (counter) -> stage 2 (AI chat)
+        tl.fromTo(S + "#cut-11 .blob-blue", { x: -30, y: -20 }, { x: 30, y: 20, duration: 5.02, ease: "none" }, 19.17);
+        tl.fromTo(S + "#cut-11 .blob-gold", { x: 20, y: 30 }, { x: -20, y: -30, duration: 5.02, ease: "none" }, 19.17);
+        tl.fromTo(S + "#c11-phone", { y: 220, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1.0, duration: 0.80, ease: "springSettle" }, 19.20);
+
+        var c11Obj = { val: 0 };
+        var c11El = document.querySelector(S + "#c11ScreenCount");
+        tl.to(c11Obj, {
+          val: 1000000, duration: 1.1, ease: "power2.out",
+          onUpdate: function () {
+            if (c11El) c11El.textContent = Math.floor(c11Obj.val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+          }
+        }, 20.074);
+
+        tl.to(S + "#c11-stage1", { y: -80, autoAlpha: 0, duration: 0.38, ease: "power2.in" }, 21.1);
+        tl.to(S + "#c11-stage2", { autoAlpha: 1, duration: 0.30, ease: "power1.out" }, 21.32);
+        // ── Bloomie chat reveal (stage 2) ──
+        var spPath = document.querySelector(S + "#c11-chart-sp");
+        var ccPath = document.querySelector(S + "#c11-chart-cc");
+        gsap.set(S + "#c11-chart-sp", { strokeDasharray: spPath.getTotalLength(), strokeDashoffset: spPath.getTotalLength() });
+        gsap.set(S + "#c11-chart-cc", { strokeDasharray: ccPath.getTotalLength(), strokeDashoffset: ccPath.getTotalLength() });
+        gsap.set([S + "#c11-user-bubble", S + "#c11-card", S + ".bl-row", S + ".bl-inputbar"], { autoAlpha: 0, y: 22 });
+        tl.to(S + "#c11-user-bubble", { autoAlpha: 1, y: 0, duration: 0.4, ease: "springSettle" }, 21.55);
+        tl.to(S + "#c11-card", { autoAlpha: 1, y: 0, duration: 0.45, ease: "springSettle" }, 21.95);
+        tl.to(S + "#c11-chart-sp", { strokeDashoffset: 0, duration: 0.7, ease: "power2.out" }, 22.15);
+        tl.to(S + "#c11-chart-cc", { strokeDashoffset: 0, duration: 0.8, ease: "power2.out" }, 22.20);
+        tl.to(S + ".bl-row", { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.12, ease: "springSettle" }, 22.35);
+        tl.to([S + "#c11-ring-1", S + "#c11-ring-2", S + "#c11-ring-3", S + "#c11-ring-4"], { strokeDashoffset: 80, duration: 0.5, stagger: 0.1, ease: "power2.out" }, 22.60);
+        tl.to(S + ".bl-inputbar", { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 23.00);
+
+        window.__timelines["act1-hook"] = tl;
+      })();
+
+    </script>
+  </div>
+</template>

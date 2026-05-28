@@ -1,0 +1,27 @@
+{
+  "source": "videos/amd-vs-nvidia/assets/layers/kidney-trade.png",
+  "frame": [
+    1152,
+    2048
+  ],
+  "elements": [
+    {
+      "file": "kidney-trade_01.png",
+      "x": 44,
+      "y": 669,
+      "w": 474,
+      "h": 698,
+      "cx": 280,
+      "cy": 1017
+    },
+    {
+      "file": "kidney-trade_02.png",
+      "x": 583,
+      "y": 624,
+      "w": 541,
+      "h": 756,
+      "cx": 853,
+      "cy": 1001
+    }
+  ]
+}

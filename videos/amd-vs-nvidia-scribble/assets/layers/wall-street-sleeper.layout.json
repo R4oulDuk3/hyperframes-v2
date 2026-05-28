@@ -1,0 +1,18 @@
+{
+  "source": "videos/amd-vs-nvidia/assets/layers/wall-street-sleeper.png",
+  "frame": [
+    1152,
+    2048
+  ],
+  "elements": [
+    {
+      "file": "wall-street-sleeper_01.png",
+      "x": 0,
+      "y": 644,
+      "w": 1113,
+      "h": 955,
+      "cx": 556,
+      "cy": 1121
+    }
+  ]
+}

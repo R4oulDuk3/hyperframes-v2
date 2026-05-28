@@ -1,0 +1,449 @@
+    <div id="cut-17" class="scene bg-dark clip" data-start="0" data-duration="3.116" data-track-index="1">
+      <div class="drift">
+        <img class="c17-keynote-photo" src="../assets/lisa-su-keynote.png" alt="Lisa Su Keynote">
+        <div class="veil veil-full"></div>
+        <div class="c17-glass-card" id="c17-glass">
+          <div class="c17-pill" style="background-color: #f0c14b; color: #0e0905;"><span style="color: #0e0905; display: inline-block;">LIVE FROM KEYNOTE</span></div>
+          <div class="c17-eyebrow">AMD KEYNOTE KEY TAKEAWAY</div>
+          <div class="c17-title">BEYOND THE QUARTER</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUT 18 — Twin-Card Comparison Mapping -->
+    <div id="cut-18" class="scene bg-dark-stage clip" data-start="3.116" data-duration="4.057" data-track-index="1">
+      <div class="drift">
+        <!-- Ambient Backlights -->
+        <div class="c18-bg-glow-gold"></div>
+        <div class="c18-bg-glow-blue"></div>
+
+        <div class="c18-twin-container">
+          <div class="c18-card training" id="c18-card-train">
+            <div class="c18-card-content">
+              <div class="c18-text-side">
+                <div class="c18-card-header-row" style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                  <span class="c18-card-eyebrow">COMPUTE ALLOCATION</span>
+                  <span class="c18-tech-badge gold">CAPEX HEAVY</span>
+                </div>
+                <div class="c18-stat-large">90%</div>
+                <div class="c18-card-title">ON TRAINING</div>
+                <div class="c18-details-list" style="margin-top: 15px; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 15px; width: 100%;">
+                  <div class="c18-details-item" style="display: flex; justify-content: space-between; width: 100%; font-size: 14px; margin-bottom: 6px;"><span class="c18-details-label" style="color: rgba(255,255,255,0.4); font-family: 'Inter', sans-serif;">GPU CLUSTERS</span><span class="c18-details-value" style="color: #ffffff; font-weight:700; font-family: 'Inter', sans-serif;">24,000 H100s</span></div>
+                  <div class="c18-details-item" style="display: flex; justify-content: space-between; width: 100%; font-size: 14px; margin-bottom: 6px;"><span class="c18-details-label" style="color: rgba(255,255,255,0.4); font-family: 'Inter', sans-serif;">TRAINING RUN</span><span class="c18-details-value" style="color: #ffffff; font-weight:700; font-family: 'Inter', sans-serif;">84 Days</span></div>
+                  <div class="c18-details-item" style="display: flex; justify-content: space-between; width: 100%; font-size: 14px;"><span class="c18-details-label" style="color: rgba(255,255,255,0.4); font-family: 'Inter', sans-serif;">COST / EPOCH</span><span class="c18-details-value" style="color: #f0c14b; font-weight:700; font-family: 'Inter', sans-serif;">$4.2M USD</span></div>
+                </div>
+              </div>
+              <div class="c18-diagram-side">
+                <svg class="c18-diagram-svg" viewBox="0 0 460 300" width="100%" height="100%">
+                  <!-- Connecting lines background -->
+                  <path d="M 70 140 L 190 140" stroke="rgba(240, 193, 75, 0.12)" stroke-width="4" stroke-linecap="round" fill="none"/>
+                  <path d="M 260 140 L 370 140" stroke="rgba(240, 193, 75, 0.12)" stroke-width="4" stroke-linecap="round" fill="none"/>
+                  
+                  <!-- Flowing active paths -->
+                  <path id="c18-flow-train-1" class="c18-flow-line gold" d="M 70 140 L 190 140" stroke="#f0c14b" stroke-width="4" fill="none"/>
+                  <path id="c18-flow-train-2" class="c18-flow-line gold" d="M 260 140 L 370 140" stroke="#f0c14b" stroke-width="4" fill="none"/>
+
+                  <!-- Data Node (Left) -->
+                  <g transform="translate(10, 80)">
+                    <path d="M 0 40 A 25 10 0 0 0 50 40 V 55 A 25 10 0 0 1 0 55 Z" fill="rgba(240, 193, 75, 0.1)" stroke="#f0c14b" stroke-width="1.5"/>
+                    <ellipse cx="25" cy="40" rx="25" ry="10" fill="rgba(240, 193, 75, 0.15)" stroke="#f0c14b" stroke-width="1.5"/>
+                    <path d="M 0 20 A 25 10 0 0 0 50 20 V 35 A 25 10 0 0 1 0 35 Z" fill="rgba(240, 193, 75, 0.1)" stroke="#f0c14b" stroke-width="1.5"/>
+                    <ellipse cx="25" cy="20" rx="25" ry="10" fill="rgba(240, 193, 75, 0.15)" stroke="#f0c14b" stroke-width="1.5"/>
+                    <path d="M 0 0 A 25 10 0 0 0 50 0 V 15 A 25 10 0 0 1 0 15 Z" fill="rgba(240, 193, 75, 0.15)" stroke="#f0c14b" stroke-width="1.5"/>
+                    <ellipse cx="25" cy="0" rx="25" ry="10" fill="rgba(240, 193, 75, 0.25)" stroke="#f0c14b" stroke-width="2"/>
+                    <text x="25" y="85" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="Inter" font-size="12" font-weight="700" letter-spacing="0.05em">RAW DATA</text>
+                  </g>
+
+                  <!-- GPU Cluster Node (Middle) -->
+                  <g transform="translate(190, 110)">
+                    <!-- Chip outline -->
+                    <rect x="0" y="0" width="60" height="60" rx="6" fill="rgba(240, 193, 75, 0.08)" stroke="#f0c14b" stroke-width="2" class="c18-chip-pulse"/>
+                    <rect x="12" y="12" width="36" height="36" rx="3" fill="rgba(240, 193, 75, 0.2)" stroke="#f0c14b" stroke-width="1.5"/>
+                    <circle cx="30" cy="30" r="7" fill="#f0c14b" class="c18-core-glow"/>
+                    <!-- Circuit details -->
+                    <line x1="-8" y1="18" x2="0" y2="18" stroke="#f0c14b" stroke-width="1.5"/>
+                    <line x1="-8" y1="30" x2="0" y2="30" stroke="#f0c14b" stroke-width="1.5"/>
+                    <line x1="-8" y1="42" x2="0" y2="42" stroke="#f0c14b" stroke-width="1.5"/>
+                    <line x1="60" y1="18" x2="68" y2="18" stroke="#f0c14b" stroke-width="1.5"/>
+                    <line x1="60" y1="30" x2="68" y2="30" stroke="#f0c14b" stroke-width="1.5"/>
+                    <line x1="60" y1="42" x2="68" y2="42" stroke="#f0c14b" stroke-width="1.5"/>
+                    <text x="30" y="85" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="Inter" font-size="12" font-weight="700" letter-spacing="0.05em">GPU CLUSTER</text>
+                  </g>
+
+                  <!-- Model Node (Right) -->
+                  <g transform="translate(370, 110)">
+                    <!-- Top Face -->
+                    <polygon points="30,0 60,12 30,24 0,12" fill="rgba(240, 193, 75, 0.3)" stroke="#f0c14b" stroke-width="1.5"/>
+                    <!-- Left Face -->
+                    <polygon points="0,12 30,24 30,55 0,43" fill="rgba(240, 193, 75, 0.1)" stroke="#f0c14b" stroke-width="1.5"/>
+                    <!-- Right Face -->
+                    <polygon points="30,24 60,12 60,43 30,55" fill="rgba(240, 193, 75, 0.2)" stroke="#f0c14b" stroke-width="1.5"/>
+                    <circle cx="30" cy="27" r="9" fill="rgba(255,255,255,0.95)" class="c18-model-pulse"/>
+                    <text x="30" y="85" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="Inter" font-size="12" font-weight="700" letter-spacing="0.05em">LLM MODEL</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="c18-card inference" id="c18-card-infer">
+            <div class="c18-card-content">
+              <div class="c18-text-side">
+                <div class="c18-card-header-row" style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                  <span class="c18-card-eyebrow" style="color: #1658FF;">THE SHIFT</span>
+                  <span class="c18-tech-badge blue">ACTIVE SCALING</span>
+                </div>
+                <div class="c18-card-title" style="color: #1658FF;">INFERENCE</div>
+                <div class="c18-inference-sub">SAAS RUN-RATE</div>
+                <div class="c18-details-list" style="margin-top: 15px; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 15px; width: 100%;">
+                  <div class="c18-details-item" style="display: flex; justify-content: space-between; width: 100%; font-size: 14px; margin-bottom: 6px;"><span class="c18-details-label" style="color: rgba(255,255,255,0.4); font-family: 'Inter', sans-serif;">API QUERIES</span><span class="c18-details-value" style="color: #ffffff; font-weight:700; font-family: 'Inter', sans-serif;">1.2B / Day</span></div>
+                  <div class="c18-details-item" style="display: flex; justify-content: space-between; width: 100%; font-size: 14px; margin-bottom: 6px;"><span class="c18-details-label" style="color: rgba(255,255,255,0.4); font-family: 'Inter', sans-serif;">TARGET LATENCY</span><span class="c18-details-value" style="color: #ffffff; font-weight:700; font-family: 'Inter', sans-serif;">&lt; 15ms</span></div>
+                  <div class="c18-details-item" style="display: flex; justify-content: space-between; width: 100%; font-size: 14px;"><span class="c18-details-label" style="color: rgba(255,255,255,0.4); font-family: 'Inter', sans-serif;">REVENUE MULT.</span><span class="c18-details-value" style="color: #1658FF; font-weight:700; font-family: 'Inter', sans-serif;">24x SaaS</span></div>
+                </div>
+              </div>
+              <div class="c18-diagram-side">
+                <svg class="c18-diagram-svg" viewBox="0 0 460 300" width="100%" height="100%">
+                  <!-- Converging background lines -->
+                  <path d="M 66 58 L 370 140" stroke="rgba(22, 88, 255, 0.1)" stroke-width="4" stroke-linecap="round" fill="none"/>
+                  <path d="M 66 140 L 370 140" stroke="rgba(22, 88, 255, 0.1)" stroke-width="4" stroke-linecap="round" fill="none"/>
+                  <path d="M 66 222 L 370 140" stroke="rgba(22, 88, 255, 0.1)" stroke-width="4" stroke-linecap="round" fill="none"/>
+                  
+                  <!-- Flowing active paths -->
+                  <path id="c18-flow-infer-1" class="c18-flow-line blue" d="M 66 58 L 370 140" stroke="#1658FF" stroke-width="4" fill="none"/>
+                  <path id="c18-flow-infer-2" class="c18-flow-line blue" d="M 66 140 L 370 140" stroke="#1658FF" stroke-width="4" fill="none"/>
+                  <path id="c18-flow-infer-3" class="c18-flow-line blue" d="M 66 222 L 370 140" stroke="#1658FF" stroke-width="4" fill="none"/>
+
+                  <!-- Clients Stack (Left) -->
+                  <!-- Client 1 -->
+                  <g transform="translate(30, 30)">
+                    <rect x="0" y="0" width="36" height="24" rx="3" fill="rgba(22, 88, 255, 0.08)" stroke="#1658FF" stroke-width="1.5"/>
+                    <line x1="8" y1="24" x2="28" y2="24" stroke="#1658FF" stroke-width="1.5"/>
+                    <line x1="18" y1="24" x2="18" y2="30" stroke="#1658FF" stroke-width="1.5"/>
+                    <line x1="12" y1="30" x2="24" y2="30" stroke="#1658FF" stroke-width="1.5"/>
+                    <text x="18" y="42" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-family="Inter" font-size="9" font-weight="700" letter-spacing="0.05em">CLIENT</text>
+                  </g>
+                  <!-- Client 2 -->
+                  <g transform="translate(30, 112)">
+                    <rect x="0" y="0" width="36" height="24" rx="3" fill="rgba(22, 88, 255, 0.08)" stroke="#1658FF" stroke-width="1.5"/>
+                    <line x1="8" y1="24" x2="28" y2="24" stroke="#1658FF" stroke-width="1.5"/>
+                    <line x1="18" y1="24" x2="18" y2="30" stroke="#1658FF" stroke-width="1.5"/>
+                    <line x1="12" y1="30" x2="24" y2="30" stroke="#1658FF" stroke-width="1.5"/>
+                    <text x="18" y="42" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-family="Inter" font-size="9" font-weight="700" letter-spacing="0.05em">CLIENT</text>
+                  </g>
+                  <!-- Client 3 -->
+                  <g transform="translate(30, 194)">
+                    <rect x="0" y="0" width="36" height="24" rx="3" fill="rgba(22, 88, 255, 0.08)" stroke="#1658FF" stroke-width="1.5"/>
+                    <line x1="8" y1="24" x2="28" y2="24" stroke="#1658FF" stroke-width="1.5"/>
+                    <line x1="18" y1="24" x2="18" y2="30" stroke="#1658FF" stroke-width="1.5"/>
+                    <line x1="12" y1="30" x2="24" y2="30" stroke="#1658FF" stroke-width="1.5"/>
+                    <text x="18" y="42" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-family="Inter" font-size="9" font-weight="700" letter-spacing="0.05em">CLIENT</text>
+                  </g>
+
+                  <!-- Central Model Server Node (Right) -->
+                  <g transform="translate(370, 110)">
+                    <!-- Top Face -->
+                    <polygon points="30,0 60,12 30,24 0,12" fill="rgba(22, 88, 255, 0.3)" stroke="#1658FF" stroke-width="1.5"/>
+                    <!-- Left Face -->
+                    <polygon points="0,12 30,24 30,55 0,43" fill="rgba(22, 88, 255, 0.1)" stroke="#1658FF" stroke-width="1.5"/>
+                    <!-- Right Face -->
+                    <polygon points="30,24 60,12 60,43 30,55" fill="rgba(22, 88, 255, 0.2)" stroke="#1658FF" stroke-width="1.5"/>
+                    <circle cx="30" cy="27" r="9" fill="rgba(255,255,255,0.95)" class="c18-model-pulse-blue"/>
+                    <text x="30" y="85" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="Inter" font-size="12" font-weight="700" letter-spacing="0.05em">LLM MODEL</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <svg class="c18-arrow-svg" viewBox="0 0 1080 1920">
+          <defs>
+            <marker id="c18-arrowhead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1658FF" />
+            </marker>
+          </defs>
+          <path id="c18-shift-arrow" class="c18-arrow-path" d="M 540 835 L 540 915" marker-end="url(#c18-arrowhead)" />
+        </svg>
+
+        <svg class="c18-lasso-svg" viewBox="0 0 1080 1920">
+          <path id="c18-lasso" class="c18-lasso-path" d="M 45 915 h 990 v 530 h -990 z" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- CUT 19 — Dynamic Donut Spend Chart -->
+    <div id="cut-19" class="scene bg-dark-stage clip" data-start="7.173" data-duration="4.445" data-track-index="1">
+      <div class="drift">
+        <div class="c19-donut-card" id="c19-donut-card-container">
+          <div class="c19-card-header">
+            <div class="c19-chart-title">AI SPEND SPLIT</div>
+            <div class="c19-chart-subtitle">UP UNTIL NOW</div>
+          </div>
+          
+          <div class="c19-donut-wrapper">
+            <svg class="c19-donut-svg" viewBox="0 0 340 340">
+              <circle class="c19-donut-bg-circle" cx="170" cy="170" r="150" />
+              <circle class="c19-donut-active-circle" id="c19-donut-active" cx="170" cy="170" r="150" />
+            </svg>
+            <div class="c19-center-stat">
+              <div class="c19-big-percent" id="c19-percentage-stat">
+                <span class="pct">0%</span>
+                <svg class="c19-underline-svg" viewBox="0 0 300 20" preserveAspectRatio="none">
+                  <path class="c19-underline-path" id="c19-underline" d="M 10 10 L 290 10" />
+                </svg>
+              </div>
+              <div class="c19-stat-label">TRAINING</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUT 20 — Donut Morph & Inference Growth Bars -->
+    <div id="cut-20" class="scene bg-dark-stage clip" data-start="11.618" data-duration="5.629" data-track-index="1">
+      <div class="drift">
+        <div class="c20-bars-card" id="c20-bars-card-container">
+          <div class="c19-card-header">
+            <div class="c19-chart-title">GLOBAL INFERENCE MARKET</div>
+            <div class="c19-chart-subtitle" style="color: #1658FF;">MASSIVE SHIFT INCOMING</div>
+          </div>
+          
+          <div class="c20-chart-area">
+            <div class="c20-gridlines">
+              <div class="c20-gridline"></div>
+              <div class="c20-gridline"></div>
+              <div class="c20-gridline"></div>
+              <div class="c20-gridline"></div>
+            </div>
+            
+            <div class="c20-bar-group">
+              <div class="c20-bar exp" id="c20-bar-exp">
+                <div class="c20-bar-val">$12B</div>
+              </div>
+              <div class="c20-bar-label">2024</div>
+            </div>
+            
+            <div class="c20-bar-group">
+              <div class="c20-bar proj" id="c20-bar-proj">
+                <div class="c20-bar-val">$180B</div>
+              </div>
+              <div class="c20-bar-label">2028</div>
+            </div>
+          </div>
+          
+          <div class="c20-growth-tag" id="c20-growth-tag-stamp">15× GROWTH</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUT 21 — Woven Phone Device & Margin Squeeze -->
+    <div id="cut-21" class="scene bg-dark-stage clip" data-start="17.247" data-duration="3.110" data-track-index="1">
+      <div class="drift">
+        <div class="c21-flash-overlay" id="c21-impact-flash"></div>
+        
+        <div class="c21-crush-container" id="c21-crush-container-wrapper">
+          <!-- TOP SLAB (REVENUE) -->
+          <div class="c21-slab top-revenue" id="c21-slab-top">
+            <div class="c21-slab-label">REVENUE LIMIT</div>
+          </div>
+          
+          <!-- MIDDLE DYNAMIC GAP (MARGINS) -->
+          <div class="c21-margin-gap" id="c21-margin-gap">
+            <div class="c21-laser-core" id="c21-laser"></div>
+            
+            <!-- Metric Display 1: 78% Peak (Green) -->
+            <div class="c21-display-metric peak" id="c21-metric-peak">
+              <div class="c21-eyebrow">Q1 2026 PEAK</div>
+              <div class="c21-number">78%</div>
+              <div class="c21-sub">GROSS MARGIN</div>
+            </div>
+            
+            <!-- Metric Display 2: 64% Squeeze (Red Warning) -->
+            <div class="c21-display-metric squeeze" id="c21-metric-squeeze" style="opacity: 0; transform: scale(1.6);">
+              <div class="c21-eyebrow-red">✦ SQUEEZE WARNING ✦</div>
+              <div class="c21-number-red">64%</div>
+              <div class="c21-sub-red">PROJECTED LIMIT</div>
+            </div>
+          </div>
+          
+          <!-- BOTTOM SLAB (COSTS) -->
+          <div class="c21-slab bottom-costs" id="c21-slab-bottom">
+            <div class="c21-slab-label">PRODUCTION COSTS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUT 22 — AMD Performance Card Climax -->
+    <div id="cut-22" class="scene bg-dark-stage clip" data-start="20.357" data-duration="3.676" data-track-index="1">
+      <div class="drift">
+        <img class="c17-keynote-photo" src="../assets/lisa-su-keynote.png" style="opacity: 0.12;" alt="Lisa Su Keynote">
+        <div class="veil veil-full"></div>
+        
+        <div class="c22-amd-card" id="c22-winner-card">
+          <div class="c22-card-header">
+            <div class="c22-logo-circle">
+              <svg class="c22-amd-logo" viewBox="0 0 100 100">
+                <path d="M80 20 L20 80 H60 L90 50 Z" fill="#ffffff" />
+                <path d="M20 20 L50 50 H80 L50 20 Z" fill="#ffffff" />
+              </svg>
+            </div>
+            <div class="c22-header-text">
+              <div class="c22-eyebrow">THE CHIP</div>
+              <div class="c22-title">AMD MI300X PLATFORM</div>
+            </div>
+          </div>
+          
+          <img class="c22-chip-image" id="c22-chip-render" src="../assets/chip-hero.png" alt="AMD MI300X Chip">
+          
+          <div class="c22-perf-box">
+            <div class="c22-perf-stat">2.4×</div>
+            <div class="c22-perf-label">PRICE-PERFORMANCE ADVANTAGE</div>
+          </div>
+        </div>
+        
+        <div class="c22-stamp-wrapper" id="c22-stamp">
+          <div class="c22-winner-stamp">
+            <div class="c22-stamp-text">WINNER</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMBINED OUTRO — Fractional Trading, Bite-Sized Learning, Wealth Outro -->
+    <div id="cut-23" class="scene bg-dark-stage clip" data-start="24.033" data-duration="16.09" data-track-index="1">
+      <div class="drift">
+        
+        <!-- Static Top Header (Unified logo and eyebrows) -->
+        <div class="c25-header" id="c25-logo">
+          <img class="c25-logo-small" src="../assets/bloom-logo-with-name-white.svg" alt="Bloom Logo">
+        </div>
+        
+        <!-- Eyebrows that fade in/out during each part of the outro -->
+        <div class="c25-eyebrow-top" id="eyebrow-fractional">FRACTIONAL TRADING</div>
+        <div class="c25-eyebrow-top" id="eyebrow-learning">BITE-SIZED LEARNING</div>
+        <div class="c25-eyebrow-top" id="eyebrow-wealth">BUILD YOUR WEALTH</div>
+
+        <!-- Center Content 1: Fractional Trading (Cut 23 content) -->
+        <div class="c23-card-wrapper" id="c23-brokerage-card">
+          <div class="c23-mag7-container" id="c23-mag7-grid">
+            <div class="c23-mag7-row row-1">
+              <div class="c23-stock-circle" id="c23-aapl">
+                <img src="../assets/AAPL.png" alt="Apple">
+              </div>
+              <div class="c23-stock-circle" id="c23-msft">
+                <img src="../assets/MSFT.png" alt="Microsoft">
+              </div>
+              <div class="c23-stock-circle" id="c23-googl">
+                <img src="../assets/GOOGL.png" alt="Google">
+              </div>
+            </div>
+            <div class="c23-mag7-row row-2">
+              <div class="c23-stock-circle" id="c23-amzn">
+                <img src="../assets/AMZN.png" alt="Amazon">
+              </div>
+              <div class="c23-stock-circle" id="c23-nvda">
+                <img src="../assets/NVDA.png" alt="NVIDIA">
+              </div>
+              <div class="c23-stock-circle" id="c23-meta">
+                <img src="../assets/META.png" alt="Meta">
+              </div>
+              <div class="c23-stock-circle" id="c23-tsla">
+                <img src="../assets/TSLA.png" alt="Tesla">
+              </div>
+            </div>
+          </div>
+          
+          <div class="c23-divider" id="c23-divider">
+            <span class="c23-divider-line"></span>
+            <span class="c23-divider-text">MAGNIFICENT SEVEN CO-INVESTING</span>
+            <span class="c23-divider-line"></span>
+          </div>
+          
+          <div class="c23-dollar-badge" id="c23-dollar-card">
+            <span class="c23-dollar-label">START WITH</span>
+            <div class="c23-dollar-amount" style="height: 180px; display: flex; justify-content: center; align-items: center; perspective: 1000px; margin: 15px 0;">
+              <img id="c23-dollar-coin" src="../assets/dollar-coin.png" alt="Gold Dollar Coin" style="height: 160px; width: 160px; border-radius: 50%; object-fit: contain; transform-style: preserve-3d; filter: drop-shadow(0 10px 25px rgba(240, 193, 75, 0.35));">
+            </div>
+            <span class="c23-dollar-sub">Own a piece of the world's most valuable companies with zero account minimums.</span>
+          </div>
+        </div>
+
+        <!-- Center Content 2: Bite-Sized Learning (Cut 24 content) -->
+        <div class="c24-bg-card" id="c24-bg-card"></div>
+        <div class="c24-chat-container" id="c24-chat-thread">
+          <div class="c24-chat-message user" id="c24-msg-user">
+            <div class="c24-chat-avatar user-avatar">U</div>
+            <div class="c24-chat-bubble user-bubble">
+              "Explain me AMD price jump in 2026"
+            </div>
+          </div>
+          <div class="c24-chat-message bloomie" id="c24-msg-bloomie">
+            <div class="c24-chat-avatar bloomie-avatar">
+              <img src="../assets/icon-bloomie.png" alt="Bloomie AI">
+            </div>
+            <div class="c24-chat-bubble bloomie-bubble">
+              <div class="c24-chat-title">BLOOMIE AI</div>
+              <div class="c24-chat-text">"Translate complex jargon into simple, 5-minute lessons!"</div>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="c24-checklist-card" id="c24-checklist">
+          <div class="c24-checklist-header">WHAT YOU'LL MASTER:</div>
+          <div class="c24-checklist-row">
+            <span class="c24-check">
+              <svg class="c24-check-svg" viewBox="0 0 24 24">
+                <path class="c24-check-path" d="M4.5 12.75l4.25 4.25 10.75-11" />
+              </svg>
+            </span>
+            <div class="c24-text-group">
+              <span class="c24-text">300+ LESSONS</span>
+              <span class="c24-desc">Bite-sized, jargon-free visual modules</span>
+            </div>
+          </div>
+          <div class="c24-checklist-row">
+            <span class="c24-check">
+              <svg class="c24-check-svg" viewBox="0 0 24 24">
+                <path class="c24-check-path" d="M4.5 12.75l4.25 4.25 10.75-11" />
+              </svg>
+            </span>
+            <div class="c24-text-group">
+              <span class="c24-text">EARNINGS FRAMEWORK</span>
+              <span class="c24-desc">The exact system used by Wall Street pros</span>
+            </div>
+          </div>
+          <div class="c24-checklist-row">
+            <span class="c24-check">
+              <svg class="c24-check-svg" viewBox="0 0 24 24">
+                <path class="c24-check-path" d="M4.5 12.75l4.25 4.25 10.75-11" />
+              </svg>
+            </span>
+            <div class="c24-text-group">
+              <span class="c24-text">GAMIFIED PRACTICE</span>
+              <span class="c24-desc">Interactive challenges to lock in knowledge</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Content 3: Wealth Outro (Cut 25 content) -->
+        <div class="c25-mobile-showcase" id="c25-mobile-showcase">
+          <div class="c25-phone-mock c25-phone-left">
+            <img src="../assets/mockup-safe.png" alt="Bloom Safe Mockup">
+          </div>
+          <div class="c25-phone-mock c25-phone-right">
+            <img src="../assets/ask-screen-2.png" alt="Bloom AI Mentor Showcase">
+          </div>
+        </div>
+ 
+        <div class="c25-cta-container" id="c25-cta">
+          <div class="c25-cta-button">
+            <span class="c25-cta-action">COMMENT "AMD"</span>
+            <span class="c25-cta-sub">TO GET THE PLAYBOOK</span>
+          </div>
+          <div class="c25-cta-secondary">
+            <span>GET THE APP</span>
+          </div>
+        </div>
+
+      </div>
+    </div>

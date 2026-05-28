@@ -1,0 +1,657 @@
+[data-composition-id="act2-checklist"] * { margin: 0; padding: 0; box-sizing: border-box; }
+
+[data-composition-id="act2-checklist"] html,
+[data-composition-id="act2-checklist"] body {
+      width: 1080px; height: 1920px; overflow: hidden;
+      background: #0e0905;
+      font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+      color: #F5F1EC;
+    }
+
+[data-composition-id="act2-checklist"] #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+[data-composition-id="act2-checklist"] #grain {
+      position: absolute; inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      mix-blend-mode: soft-light;
+      z-index: 9999;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    }
+
+[data-composition-id="act2-checklist"] .scene { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; opacity: 0; display: none; }
+
+[data-composition-id="act2-checklist"] .clip { position: absolute; inset: 0; }
+
+[data-composition-id="act2-checklist"] .drift { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: center; will-change: transform; }
+
+[data-composition-id="act2-checklist"] .bg-blue { background: #1658FF; }
+
+[data-composition-id="act2-checklist"] .bg-cream { background: #F5F1EC; color: #0e0905; }
+
+[data-composition-id="act2-checklist"] .bg-dark { background: #0e0905; color: #F5F1EC; }
+
+[data-composition-id="act2-checklist"] .img-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+[data-composition-id="act2-checklist"] .veil { position: absolute; inset: 0; }
+
+[data-composition-id="act2-checklist"] .veil-bot { background: linear-gradient(180deg, rgba(14,9,5,0.10) 50%, rgba(14,9,5,0.85) 100%); }
+
+[data-composition-id="act2-checklist"] .veil-full { background: linear-gradient(180deg, rgba(14,9,5,0.4) 0%, rgba(14,9,5,0.78) 100%); }
+
+/* Editorial-emphasis caption stage (centered, bottom band) */
+    [data-composition-id="act2-checklist"] #caption-stage {
+      position: absolute;
+      left: 40px; right: 40px;
+      bottom: 100px;
+      z-index: 2500;
+      pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 260px;
+    }
+
+[data-composition-id="act2-checklist"] .caption-block {
+      position: absolute;
+      left: 0; right: 0;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+[data-composition-id="act2-checklist"] .caption-line {
+      display: flex; align-items: baseline; justify-content: center;
+      gap: 10px 14px;
+      line-height: 1.05;
+      flex-wrap: wrap;
+      white-space: normal;
+      text-align: center;
+      max-width: 1000px;
+      overflow: visible;
+    }
+
+[data-composition-id="act2-checklist"] .caption-line + .caption-line { margin-top: 6px; }
+
+[data-composition-id="act2-checklist"] .cap-word {
+      display: inline-block;
+      will-change: opacity, transform;
+      color: #F5F1EC;
+      text-shadow: 0 3px 14px rgba(0,0,0,0.65), 0 6px 30px rgba(0,0,0,0.4);
+    }
+
+[data-composition-id="act2-checklist"] .cap-word.n {
+      font-family: "Inter", system-ui, sans-serif;
+      font-weight: 400; font-style: normal;
+      font-size: 54px;
+      letter-spacing: -0.01em;
+    }
+
+[data-composition-id="act2-checklist"] .cap-word.e {
+      font-family: "Playfair Display", "Inter Tight", serif;
+      font-weight: 800; font-style: italic;
+      font-size: clamp(55px, 8.2vw, 115px);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: #f0c14b;
+      word-break: break-word;
+    }
+
+[data-composition-id="act2-checklist"] #caption-stage.on-cream .cap-word { color: #0e0905; text-shadow: 0 2px 8px rgba(255,241,229,0.4); }
+
+[data-composition-id="act2-checklist"] #caption-stage.on-cream .cap-word.e { color: #1658FF; }
+
+[data-composition-id="act2-checklist"] .stat,
+[data-composition-id="act2-checklist"] .pct,
+[data-composition-id="act2-checklist"] .num,
+[data-composition-id="act2-checklist"] [data-num] { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+[data-composition-id="act2-checklist"] .hero-text {
+      position: absolute;
+      left: 80px;
+      top: 15%;
+      width: 600px;
+      text-align: left;
+      font-family: "Inter Tight", "Inter", sans-serif;
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #F5F1EC;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+      z-index: 10;
+    }
+
+[data-composition-id="act2-checklist"] .hero-text em {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-style: italic;
+      color: #f0c14b;
+    }
+
+[data-composition-id="act2-checklist"] .hero-text .red {
+      color: #C8261E;
+    }
+
+[data-composition-id="act2-checklist"] #jae-overlay-wrapper {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      border-radius: 0;
+      border: 0px solid #f0c14b;
+      box-shadow: none;
+      z-index: 2000;
+      opacity: 1;
+      will-change: transform, opacity;
+      overflow: hidden;
+    }
+
+[data-composition-id="act2-checklist"] #jae-overlay {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+/* Grid Pixelate Wipe Transition Overlay */
+    [data-composition-id="act2-checklist"] #grid-pixelate-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 990;
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      grid-template-rows: repeat(9, 1fr);
+    }
+
+[data-composition-id="act2-checklist"] #grid-pixelate-overlay .grid-cell {
+      background: #0e0905;
+      transform: scale(0);
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+/* ========================================== */
+    /* ACT 2: THE WALL STREET CHECKLIST (Cuts 12-16) */
+    /* ========================================== */
+    [data-composition-id="act2-checklist"] .bg-paper {
+      background: #F5F1EC;
+    }
+
+[data-composition-id="act2-checklist"] .legal-pad-ground {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #F5F1EC;
+      background-image: 
+        /* Red vertical margin line */
+        linear-gradient(90deg, transparent 89px, #C8261E 89px, #C8261E 91px, transparent 91px),
+        /* Blue horizontal ruled lines spaced by 75px */
+        linear-gradient(rgba(14, 9, 5, 0.06) 1.5px, transparent 1.5px);
+      background-size: 100% 100%, 100% 75px;
+      box-shadow: inset 0 0 100px rgba(14,9,5,0.03);
+    }
+
+[data-composition-id="act2-checklist"] .act2-eyebrow {
+      position: absolute;
+      left: 140px;
+      top: 100px;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.08em;
+      color: rgba(14, 9, 5, 0.45);
+      text-transform: uppercase;
+      opacity: 0;
+    }
+
+/* Frost comparison cards for Cuts 13, 14, 15 */
+    [data-composition-id="act2-checklist"] .act2-card {
+      position: absolute;
+      left: 140px;
+      top: 720px;
+      width: 800px;
+      height: 740px;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 3px solid rgba(255, 255, 255, 0.6);
+      border-radius: 36px;
+      box-shadow: 0 30px 70px rgba(14, 9, 5, 0.08);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(80px);
+    }
+
+[data-composition-id="act2-checklist"] .act2-card-content {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+[data-composition-id="act2-checklist"] .approved-stamp {
+      border: 8px double #0c8a3b;
+      border-radius: 16px;
+      padding: 16px 44px;
+      background: rgba(245, 241, 236, 0.95);
+      box-shadow: 0 12px 35px rgba(12,138,59,0.18);
+    }
+
+[data-composition-id="act2-checklist"] .stamp-text {
+      font-family: "Inter Tight", "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 64px; /* scaled down from 96px to fit beautifully in 9:16 portrait viewports */
+      letter-spacing: 0.08em;
+      color: #0c8a3b;
+      text-align: center;
+    }
+
+[data-composition-id="act2-checklist"] .lisa-su-bg-photo {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      background-image: url('../assets/lisa-su.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      mix-blend-mode: luminosity;
+    }
+
+/* CUT 21: Cinematic Margin Crush Slabs & Act 3 Elevates */
+    [data-composition-id="act2-checklist"] .bg-dark-stage {
+      background: #000000;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 60px 60px;
+      background-position: center center;
+      position: relative;
+    }
+
+[data-composition-id="act2-checklist"] .c12-checklist {
+      position: absolute;
+      left: 140px;
+      top: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+      width: 800px;
+    }
+
+[data-composition-id="act2-checklist"] .c12-row {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      height: 80px;
+      opacity: 0;
+    }
+
+[data-composition-id="act2-checklist"] .c12-checkbox-container {
+      position: relative;
+      width: 70px;
+      height: 70px;
+      border: 4px solid #0e0905;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.6);
+      flex-shrink: 0;
+    }
+
+[data-composition-id="act2-checklist"] .c12-checkbox-svg {
+      position: absolute;
+      width: 80%;
+      height: 80%;
+      left: 10%;
+      top: 10%;
+    }
+
+[data-composition-id="act2-checklist"] .c12-check-path {
+      stroke: #0c8a3b;
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100; /* Animated */
+    }
+
+[data-composition-id="act2-checklist"] .c12-row-text {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700;
+      font-size: 48px;
+      color: #0e0905;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+/* Green hand-drawn underline */
+    [data-composition-id="act2-checklist"] .c13-underline-svg {
+      position: absolute;
+      left: -10px;
+      bottom: -15px;
+      width: 110%;
+      height: 20px;
+      pointer-events: none;
+    }
+
+[data-composition-id="act2-checklist"] .c13-underline-path {
+      stroke: #0c8a3b;
+      stroke-width: 5;
+      stroke-linecap: round;
+      fill: none;
+      stroke-dasharray: 400;
+      stroke-dashoffset: 400; /* Animated */
+    }
+
+/* Gold lasso SVG */
+    [data-composition-id="act2-checklist"] .c14-lasso-svg {
+      position: absolute;
+      left: -20px;
+      top: -15px;
+      width: calc(100% + 40px);
+      height: calc(100% + 30px);
+      pointer-events: none;
+    }
+
+[data-composition-id="act2-checklist"] .c14-lasso-path {
+      stroke: #f0c14b;
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200; /* Animated */
+    }
+
+/* Cut 13 Chart: Numbers Beat */
+    [data-composition-id="act2-checklist"] .c13-chart-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+[data-composition-id="act2-checklist"] .c13-chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+[data-composition-id="act2-checklist"] .c13-chart-title {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700;
+      font-size: 38px;
+      color: #0e0905;
+    }
+
+[data-composition-id="act2-checklist"] .c13-beat-pill {
+      background: #1658FF;
+      color: #ffffff;
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(22,88,255,0.25);
+    }
+
+[data-composition-id="act2-checklist"] .c13-bars-wrapper {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      height: 380px;
+      margin-top: 30px;
+      position: relative;
+    }
+
+[data-composition-id="act2-checklist"] .c13-chart-line {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      border-top: 2px dashed rgba(14,9,5,0.1);
+    }
+
+[data-composition-id="act2-checklist"] .c13-bar-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      width: 240px;
+    }
+
+[data-composition-id="act2-checklist"] .c13-bar {
+      width: 140px;
+      border-radius: 20px 20px 0 0;
+      position: relative;
+      transform-origin: bottom;
+      transform: scaleY(0); /* Animated */
+    }
+
+[data-composition-id="act2-checklist"] .c13-bar.expected {
+      height: 200px;
+      background: rgba(14, 9, 5, 0.15);
+    }
+
+[data-composition-id="act2-checklist"] .c13-bar.actual {
+      height: 300px;
+      background: #1658FF;
+      box-shadow: 0 15px 35px rgba(22,88,255,0.2);
+    }
+
+[data-composition-id="act2-checklist"] .c13-bar-value {
+      position: absolute;
+      top: -50px;
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700;
+      font-size: 36px;
+      color: #0e0905;
+      font-variant-numeric: tabular-nums;
+    }
+
+[data-composition-id="act2-checklist"] .c13-bar-label {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+      color: rgba(14, 9, 5, 0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+/* Cut 14 Chart: Forecast Doubled */
+    [data-composition-id="act2-checklist"] .c14-chart-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+[data-composition-id="act2-checklist"] .c14-chart-svg {
+      width: 100%;
+      height: 400px;
+      margin-top: 40px;
+      overflow: visible;
+    }
+
+[data-composition-id="act2-checklist"] .c14-trend-path {
+      stroke: #0e0905;
+      stroke-width: 5;
+      fill: none;
+      stroke-dasharray: 600;
+      stroke-dashoffset: 600; /* Animated */
+    }
+
+[data-composition-id="act2-checklist"] .c14-breakout-path {
+      stroke: #f0c14b;
+      stroke-dasharray: 8 8;
+      stroke-width: 6;
+      fill: none;
+      stroke-dasharray: 600;
+      stroke-dashoffset: 600; /* Animated */
+    }
+
+[data-composition-id="act2-checklist"] .c14-forecast-value {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 64px;
+      color: #f0c14b;
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+/* Cut 15 Morph: Discount Option vs AI Engine */
+    [data-composition-id="act2-checklist"] .c15-morph-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      padding: 50px;
+      gap: 40px;
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+
+[data-composition-id="act2-checklist"] .c15-morph-card {
+      flex: 1;
+      height: 520px;
+      border-radius: 28px;
+      padding: 45px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      opacity: 0;
+      transform: translateY(40px);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      overflow: hidden; /* clips the background image */
+    }
+
+[data-composition-id="act2-checklist"] .c15-badge {
+      align-self: flex-start;
+      font-family: "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      border-radius: 20px;
+      z-index: 2;
+    }
+
+[data-composition-id="act2-checklist"] .c15-morph-card.discount .c15-badge {
+      background: rgba(14, 9, 5, 0.08);
+      color: rgba(14, 9, 5, 0.6);
+    }
+
+[data-composition-id="act2-checklist"] .c15-morph-card.ai-engine .c15-badge {
+      background: rgba(22, 88, 255, 0.22);
+      color: #1658FF;
+      border: 1.5px solid rgba(22, 88, 255, 0.45);
+      box-shadow: 0 0 20px rgba(22, 88, 255, 0.35);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+
+[data-composition-id="act2-checklist"] .c15-morph-card.discount {
+      background: rgba(14, 9, 5, 0.05);
+      border: 3px dashed rgba(14, 9, 5, 0.2);
+    }
+
+[data-composition-id="act2-checklist"] .c15-morph-card.ai-engine {
+      background: linear-gradient(135deg, rgba(22, 88, 255, 0.25) 0%, rgba(14, 9, 5, 0.92) 100%), url('../assets/microchip-cyan.png') center/cover;
+      border: 4px solid #1658FF;
+      box-shadow: 0 0 50px rgba(22, 88, 255, 0.35);
+    }
+
+[data-composition-id="act2-checklist"] .c15-card-eyebrow {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(14, 9, 5, 0.4);
+      z-index: 2;
+    }
+
+[data-composition-id="act2-checklist"] .c15-morph-card.ai-engine .c15-card-eyebrow {
+      color: #1658FF;
+      text-shadow: 0 0 10px rgba(22, 88, 255, 0.3);
+    }
+
+[data-composition-id="act2-checklist"] .c15-card-title {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 850;
+      font-size: 54px;
+      line-height: 1.05;
+      color: #0e0905;
+      letter-spacing: -0.02em;
+      margin-top: 15px;
+      z-index: 2;
+    }
+
+[data-composition-id="act2-checklist"] .c15-morph-card.ai-engine .c15-card-title {
+      color: #ffffff;
+    }
+
+[data-composition-id="act2-checklist"] .c15-strike-svg {
+      position: absolute;
+      left: -10px;
+      top: 0;
+      width: calc(100% + 20px);
+      height: 100%;
+      pointer-events: none;
+      z-index: 3; /* sits above text content */
+    }
+
+[data-composition-id="act2-checklist"] .c15-strike-path {
+      stroke: #C8261E;
+      stroke-width: 14;
+      stroke-linecap: round;
+      fill: none;
+      stroke-dasharray: 800;
+      stroke-dashoffset: 800; /* Animated */
+    }
+
+/* Cut 16 Stamp and Climax */
+    [data-composition-id="act2-checklist"] .c16-stamp-wrapper {
+      position: absolute;
+      left: 725px; /* Centered over the new AI Engine #2 card to prevent overflow clipping */
+      top: 50%;
+      transform: translate(-50%, -50%) scale(2) rotate(-15deg);
+      width: max-content; /* prevents browser width constraints on absolute positioning */
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+[data-composition-id="act2-checklist"] .c16-hero-title {
+      position: absolute;
+      left: 140px;
+      bottom: 120px;
+      width: 800px;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 110px;
+      line-height: 1.1;
+      color: #1658FF;
+      opacity: 0;
+    }

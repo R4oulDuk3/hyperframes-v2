@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"f=\\\"C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-User-git-bloom-hyperframes-v2\\\\8bd91ece-2437-453c-813b-d91a924c01b0\\\\tasks\\\\bk98cmzhj.output\\\"; echo \\\"size:\\\"; wc -c \\\"$f\\\" 2>/...",
+  "error": "Exit code 2\nsize:\n0 C:\\Users\\User\\AppData\\Local\\Temp\\claude\\C--Users-User-git-bloom-hyperframes-v2\\8bd91ece-2437-453c-813b-d91a924c01b0\\tasks\\bk98cmzhj.output\n---content---\n---pngs anywhere recent---\n./assets/AAPL.png\n./assets/ai-bubble-tablets.png\n./assets/amd-mascot-cyan.png\n./assets/AMZN.png\n./assets/ask-screen-2.png\n./assets/ask-screen.png\n./assets/chip-hero.png\n./assets/dollar-coin.png\n./assets/GOOGL.png\n./assets/icon-bloomie.png",
+  "timestamp": "2026-05-25T21:56:03.553Z",
+  "retry_count": 1
+}

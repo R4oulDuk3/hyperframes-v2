@@ -1,0 +1,1032 @@
+<template id="act2-checklist-template">
+  <div data-composition-id="act2-checklist" data-width="1080" data-height="1920" data-duration="12.494">
+    <style>
+[data-composition-id="act2-checklist"] * { margin: 0; padding: 0; box-sizing: border-box; }
+
+[data-composition-id="act2-checklist"] html,
+[data-composition-id="act2-checklist"] body {
+      width: 1080px; height: 1920px; overflow: hidden;
+      background: #0e0905;
+      font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+      color: #F5F1EC;
+    }
+
+[data-composition-id="act2-checklist"] #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+[data-composition-id="act2-checklist"] #grain {
+      position: absolute; inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      mix-blend-mode: soft-light;
+      z-index: 9999;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    }
+
+[data-composition-id="act2-checklist"] .scene { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; opacity: 0; display: none; }
+
+[data-composition-id="act2-checklist"] .clip { position: absolute; inset: 0; }
+
+[data-composition-id="act2-checklist"] .drift { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: center; will-change: transform; }
+
+[data-composition-id="act2-checklist"] .bg-blue { background: #1658FF; }
+
+[data-composition-id="act2-checklist"] .bg-cream { background: #F5F1EC; color: #0e0905; }
+
+[data-composition-id="act2-checklist"] .bg-dark { background: #0e0905; color: #F5F1EC; }
+
+[data-composition-id="act2-checklist"] .img-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+[data-composition-id="act2-checklist"] .veil { position: absolute; inset: 0; }
+
+[data-composition-id="act2-checklist"] .veil-bot { background: linear-gradient(180deg, rgba(14,9,5,0.10) 50%, rgba(14,9,5,0.85) 100%); }
+
+[data-composition-id="act2-checklist"] .veil-full { background: linear-gradient(180deg, rgba(14,9,5,0.4) 0%, rgba(14,9,5,0.78) 100%); }
+
+/* Editorial-emphasis caption stage (centered, bottom band) */
+    [data-composition-id="act2-checklist"] #caption-stage {
+      position: absolute;
+      left: 40px; right: 40px;
+      bottom: 100px;
+      z-index: 2500;
+      pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 260px;
+    }
+
+[data-composition-id="act2-checklist"] .caption-block {
+      position: absolute;
+      left: 0; right: 0;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+[data-composition-id="act2-checklist"] .caption-line {
+      display: flex; align-items: baseline; justify-content: center;
+      gap: 10px 14px;
+      line-height: 1.05;
+      flex-wrap: wrap;
+      white-space: normal;
+      text-align: center;
+      max-width: 1000px;
+      overflow: visible;
+    }
+
+[data-composition-id="act2-checklist"] .caption-line + .caption-line { margin-top: 6px; }
+
+[data-composition-id="act2-checklist"] .cap-word {
+      display: inline-block;
+      will-change: opacity, transform;
+      color: #F5F1EC;
+      text-shadow: 0 3px 14px rgba(0,0,0,0.65), 0 6px 30px rgba(0,0,0,0.4);
+    }
+
+[data-composition-id="act2-checklist"] .cap-word.n {
+      font-family: "Inter", system-ui, sans-serif;
+      font-weight: 400; font-style: normal;
+      font-size: 54px;
+      letter-spacing: -0.01em;
+    }
+
+[data-composition-id="act2-checklist"] .cap-word.e {
+      font-family: "Playfair Display", "Inter Tight", serif;
+      font-weight: 800; font-style: italic;
+      font-size: clamp(55px, 8.2vw, 115px);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: #f0c14b;
+      word-break: break-word;
+    }
+
+[data-composition-id="act2-checklist"] #caption-stage.on-cream .cap-word { color: #0e0905; text-shadow: 0 2px 8px rgba(255,241,229,0.4); }
+
+[data-composition-id="act2-checklist"] #caption-stage.on-cream .cap-word.e { color: #1658FF; }
+
+[data-composition-id="act2-checklist"] .stat,
+[data-composition-id="act2-checklist"] .pct,
+[data-composition-id="act2-checklist"] .num,
+[data-composition-id="act2-checklist"] [data-num] { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+[data-composition-id="act2-checklist"] .hero-text {
+      position: absolute;
+      left: 80px;
+      top: 15%;
+      width: 600px;
+      text-align: left;
+      font-family: "Inter Tight", "Inter", sans-serif;
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #F5F1EC;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+      z-index: 10;
+    }
+
+[data-composition-id="act2-checklist"] .hero-text em {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-style: italic;
+      color: #f0c14b;
+    }
+
+[data-composition-id="act2-checklist"] .hero-text .red {
+      color: #C8261E;
+    }
+
+[data-composition-id="act2-checklist"] #jae-overlay-wrapper {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      border-radius: 0;
+      border: 0px solid #f0c14b;
+      box-shadow: none;
+      z-index: 2000;
+      opacity: 1;
+      will-change: transform, opacity;
+      overflow: hidden;
+    }
+
+[data-composition-id="act2-checklist"] #jae-overlay {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+/* Grid Pixelate Wipe Transition Overlay */
+    [data-composition-id="act2-checklist"] #grid-pixelate-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 990;
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      grid-template-rows: repeat(9, 1fr);
+    }
+
+[data-composition-id="act2-checklist"] #grid-pixelate-overlay .grid-cell {
+      background: #0e0905;
+      transform: scale(0);
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+/* ========================================== */
+    /* ACT 2: THE WALL STREET CHECKLIST (Cuts 12-16) */
+    /* ========================================== */
+    [data-composition-id="act2-checklist"] .bg-paper {
+      background: #F5F1EC;
+    }
+
+[data-composition-id="act2-checklist"] .legal-pad-ground {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #F5F1EC;
+      background-image: 
+        /* Red vertical margin line */
+        linear-gradient(90deg, transparent 89px, #C8261E 89px, #C8261E 91px, transparent 91px),
+        /* Blue horizontal ruled lines spaced by 75px */
+        linear-gradient(rgba(14, 9, 5, 0.06) 1.5px, transparent 1.5px);
+      background-size: 100% 100%, 100% 75px;
+      box-shadow: inset 0 0 100px rgba(14,9,5,0.03);
+    }
+
+[data-composition-id="act2-checklist"] .act2-eyebrow {
+      position: absolute;
+      left: 140px;
+      top: 100px;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.08em;
+      color: rgba(14, 9, 5, 0.45);
+      text-transform: uppercase;
+      opacity: 0;
+    }
+
+/* Frost comparison cards for Cuts 13, 14, 15 */
+    [data-composition-id="act2-checklist"] .act2-card {
+      position: absolute;
+      left: 140px;
+      top: 720px;
+      width: 800px;
+      height: 740px;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 3px solid rgba(255, 255, 255, 0.6);
+      border-radius: 36px;
+      box-shadow: 0 30px 70px rgba(14, 9, 5, 0.08);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(80px);
+    }
+
+[data-composition-id="act2-checklist"] .act2-card-content {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+[data-composition-id="act2-checklist"] .approved-stamp {
+      border: 8px double #0c8a3b;
+      border-radius: 16px;
+      padding: 16px 44px;
+      background: rgba(245, 241, 236, 0.95);
+      box-shadow: 0 12px 35px rgba(12,138,59,0.18);
+    }
+
+[data-composition-id="act2-checklist"] .stamp-text {
+      font-family: "Inter Tight", "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 64px; /* scaled down from 96px to fit beautifully in 9:16 portrait viewports */
+      letter-spacing: 0.08em;
+      color: #0c8a3b;
+      text-align: center;
+    }
+
+[data-composition-id="act2-checklist"] .lisa-su-bg-photo {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      background-image: url('../assets/lisa-su.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      mix-blend-mode: luminosity;
+    }
+
+/* CUT 21: Cinematic Margin Crush Slabs & Act 3 Elevates */
+    [data-composition-id="act2-checklist"] .bg-dark-stage {
+      background: #000000;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 60px 60px;
+      background-position: center center;
+      position: relative;
+    }
+
+[data-composition-id="act2-checklist"] .c12-checklist {
+      position: absolute;
+      left: 140px;
+      top: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+      width: 800px;
+    }
+
+[data-composition-id="act2-checklist"] .c12-row {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      height: 80px;
+      opacity: 0;
+    }
+
+[data-composition-id="act2-checklist"] .c12-checkbox-container {
+      position: relative;
+      width: 70px;
+      height: 70px;
+      border: 4px solid #0e0905;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.6);
+      flex-shrink: 0;
+    }
+
+[data-composition-id="act2-checklist"] .c12-checkbox-svg {
+      position: absolute;
+      width: 80%;
+      height: 80%;
+      left: 10%;
+      top: 10%;
+    }
+
+[data-composition-id="act2-checklist"] .c12-check-path {
+      stroke: #0c8a3b;
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100; /* Animated */
+    }
+
+[data-composition-id="act2-checklist"] .c12-row-text {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700;
+      font-size: 48px;
+      color: #0e0905;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+/* Green hand-drawn underline */
+    [data-composition-id="act2-checklist"] .c13-underline-svg {
+      position: absolute;
+      left: -10px;
+      bottom: -15px;
+      width: 110%;
+      height: 20px;
+      pointer-events: none;
+    }
+
+[data-composition-id="act2-checklist"] .c13-underline-path {
+      stroke: #0c8a3b;
+      stroke-width: 5;
+      stroke-linecap: round;
+      fill: none;
+      stroke-dasharray: 400;
+      stroke-dashoffset: 400; /* Animated */
+    }
+
+/* Gold lasso SVG */
+    [data-composition-id="act2-checklist"] .c14-lasso-svg {
+      position: absolute;
+      left: -20px;
+      top: -15px;
+      width: calc(100% + 40px);
+      height: calc(100% + 30px);
+      pointer-events: none;
+    }
+
+[data-composition-id="act2-checklist"] .c14-lasso-path {
+      stroke: #f0c14b;
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200; /* Animated */
+    }
+
+/* Cut 13 Chart: Numbers Beat */
+    [data-composition-id="act2-checklist"] .c13-chart-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+[data-composition-id="act2-checklist"] .c13-chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+[data-composition-id="act2-checklist"] .c13-chart-title {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700;
+      font-size: 38px;
+      color: #0e0905;
+    }
+
+[data-composition-id="act2-checklist"] .c13-beat-pill {
+      background: #1658FF;
+      color: #ffffff;
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(22,88,255,0.25);
+    }
+
+[data-composition-id="act2-checklist"] .c13-bars-wrapper {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      height: 380px;
+      margin-top: 30px;
+      position: relative;
+    }
+
+[data-composition-id="act2-checklist"] .c13-chart-line {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      border-top: 2px dashed rgba(14,9,5,0.1);
+    }
+
+[data-composition-id="act2-checklist"] .c13-bar-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      width: 240px;
+    }
+
+[data-composition-id="act2-checklist"] .c13-bar {
+      width: 140px;
+      border-radius: 20px 20px 0 0;
+      position: relative;
+      transform-origin: bottom;
+      transform: scaleY(0); /* Animated */
+    }
+
+[data-composition-id="act2-checklist"] .c13-bar.expected {
+      height: 200px;
+      background: rgba(14, 9, 5, 0.15);
+    }
+
+[data-composition-id="act2-checklist"] .c13-bar.actual {
+      height: 300px;
+      background: #1658FF;
+      box-shadow: 0 15px 35px rgba(22,88,255,0.2);
+    }
+
+[data-composition-id="act2-checklist"] .c13-bar-value {
+      position: absolute;
+      top: -50px;
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 700;
+      font-size: 36px;
+      color: #0e0905;
+      font-variant-numeric: tabular-nums;
+    }
+
+[data-composition-id="act2-checklist"] .c13-bar-label {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+      color: rgba(14, 9, 5, 0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+/* Cut 14 Chart: Forecast Doubled */
+    [data-composition-id="act2-checklist"] .c14-chart-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+[data-composition-id="act2-checklist"] .c14-chart-svg {
+      width: 100%;
+      height: 400px;
+      margin-top: 40px;
+      overflow: visible;
+    }
+
+[data-composition-id="act2-checklist"] .c14-trend-path {
+      stroke: #0e0905;
+      stroke-width: 5;
+      fill: none;
+      stroke-dasharray: 600;
+      stroke-dashoffset: 600; /* Animated */
+    }
+
+[data-composition-id="act2-checklist"] .c14-breakout-path {
+      stroke: #f0c14b;
+      stroke-dasharray: 8 8;
+      stroke-width: 6;
+      fill: none;
+      stroke-dasharray: 600;
+      stroke-dashoffset: 600; /* Animated */
+    }
+
+[data-composition-id="act2-checklist"] .c14-forecast-value {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 64px;
+      color: #f0c14b;
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+/* Cut 15 Morph: Discount Option vs AI Engine */
+    [data-composition-id="act2-checklist"] .c15-morph-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      padding: 50px;
+      gap: 40px;
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+
+[data-composition-id="act2-checklist"] .c15-morph-card {
+      flex: 1;
+      height: 520px;
+      border-radius: 28px;
+      padding: 45px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      opacity: 0;
+      transform: translateY(40px);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      overflow: hidden; /* clips the background image */
+    }
+
+[data-composition-id="act2-checklist"] .c15-badge {
+      align-self: flex-start;
+      font-family: "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      border-radius: 20px;
+      z-index: 2;
+    }
+
+[data-composition-id="act2-checklist"] .c15-morph-card.discount .c15-badge {
+      background: rgba(14, 9, 5, 0.08);
+      color: rgba(14, 9, 5, 0.6);
+    }
+
+[data-composition-id="act2-checklist"] .c15-morph-card.ai-engine .c15-badge {
+      background: rgba(22, 88, 255, 0.22);
+      color: #1658FF;
+      border: 1.5px solid rgba(22, 88, 255, 0.45);
+      box-shadow: 0 0 20px rgba(22, 88, 255, 0.35);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+
+[data-composition-id="act2-checklist"] .c15-morph-card.discount {
+      background: rgba(14, 9, 5, 0.05);
+      border: 3px dashed rgba(14, 9, 5, 0.2);
+    }
+
+[data-composition-id="act2-checklist"] .c15-morph-card.ai-engine {
+      background: linear-gradient(135deg, rgba(22, 88, 255, 0.25) 0%, rgba(14, 9, 5, 0.92) 100%), url('../assets/microchip-cyan.png') center/cover;
+      border: 4px solid #1658FF;
+      box-shadow: 0 0 50px rgba(22, 88, 255, 0.35);
+    }
+
+[data-composition-id="act2-checklist"] .c15-card-eyebrow {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(14, 9, 5, 0.4);
+      z-index: 2;
+    }
+
+[data-composition-id="act2-checklist"] .c15-morph-card.ai-engine .c15-card-eyebrow {
+      color: #1658FF;
+      text-shadow: 0 0 10px rgba(22, 88, 255, 0.3);
+    }
+
+[data-composition-id="act2-checklist"] .c15-card-title {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 850;
+      font-size: 54px;
+      line-height: 1.05;
+      color: #0e0905;
+      letter-spacing: -0.02em;
+      margin-top: 15px;
+      z-index: 2;
+    }
+
+[data-composition-id="act2-checklist"] .c15-morph-card.ai-engine .c15-card-title {
+      color: #ffffff;
+    }
+
+[data-composition-id="act2-checklist"] .c15-strike-svg {
+      position: absolute;
+      left: -10px;
+      top: 0;
+      width: calc(100% + 20px);
+      height: 100%;
+      pointer-events: none;
+      z-index: 3; /* sits above text content */
+    }
+
+[data-composition-id="act2-checklist"] .c15-strike-path {
+      stroke: #C8261E;
+      stroke-width: 14;
+      stroke-linecap: round;
+      fill: none;
+      stroke-dasharray: 800;
+      stroke-dashoffset: 800; /* Animated */
+    }
+
+/* Cut 16 Stamp and Climax */
+    [data-composition-id="act2-checklist"] .c16-stamp-wrapper {
+      position: absolute;
+      left: 725px; /* Centered over the new AI Engine #2 card to prevent overflow clipping */
+      top: 50%;
+      transform: translate(-50%, -50%) scale(2) rotate(-15deg);
+      width: max-content; /* prevents browser width constraints on absolute positioning */
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+[data-composition-id="act2-checklist"] .c16-hero-title {
+      position: absolute;
+      left: 140px;
+      bottom: 120px;
+      width: 800px;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 110px;
+      line-height: 1.1;
+      color: #1658FF;
+      opacity: 0;
+    }
+    </style>
+    <div id="cut-12" class="scene bg-paper clip" data-start="0" data-duration="3.63" data-track-index="1">
+      <div class="drift">
+        <div class="legal-pad-ground"></div>
+        <div class="act2-eyebrow">The Wall Street Checklist</div>
+        
+        <div class="c12-checklist">
+          <!-- Row 1: The Numbers -->
+          <div class="c12-row" id="c12-row-1">
+            <div class="c12-checkbox-container">
+              <svg class="c12-checkbox-svg" viewBox="0 0 100 100">
+                <path class="c12-check-path" id="c12-check-1" d="M20 50 L45 75 L80 25" />
+              </svg>
+            </div>
+            <span class="c12-row-text" id="c12-text-1">
+              1. THE NUMBERS
+              <svg class="c13-underline-svg" viewBox="0 0 400 20">
+                <path class="c13-underline-path" id="c13-underline" d="M10 10 Q200 15 390 10" />
+              </svg>
+            </span>
+          </div>
+
+          <!-- Row 2: The Forecast -->
+          <div class="c12-row" id="c12-row-2">
+            <div class="c12-checkbox-container">
+              <svg class="c12-checkbox-svg" viewBox="0 0 100 100">
+                <path class="c12-check-path" id="c12-check-2" d="M20 50 L45 75 L80 25" stroke="#f0c14b" />
+              </svg>
+            </div>
+            <span class="c12-row-text" id="c12-text-2">
+              2. THE FORECAST
+              <svg class="c14-lasso-svg" viewBox="0 0 500 120" preserveAspectRatio="none">
+                <path class="c14-lasso-path" id="c14-lasso" d="M250 10 C380 10 480 30 480 60 C480 90 380 110 250 110 C120 110 20 90 20 60 C20 30 120 10 250 10 Z" />
+              </svg>
+            </span>
+          </div>
+
+          <!-- Row 3: The Story -->
+          <div class="c12-row" id="c12-row-3">
+            <div class="c12-checkbox-container">
+              <svg class="c12-checkbox-svg" viewBox="0 0 100 100">
+                <path class="c12-check-path" id="c12-check-3" d="M20 50 L45 75 L80 25" stroke="#1658FF" />
+              </svg>
+            </div>
+            <span class="c12-row-text" id="c12-text-3">3. THE STORY</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUT 13 — Act 2 Single Cut ("the numbers beat... forecast gets bigger... story changes... AMD hit all three") -->
+    <div id="cut-13" class="scene bg-paper clip" data-start="3.64" data-duration="8.854" data-track-index="1">
+      <div class="drift">
+        <div class="lisa-su-bg-photo" id="c16-lisa-su"></div>
+        <div class="legal-pad-ground"></div>
+
+        <div id="c16-shake-container" style="width:100%; height:100%; position:absolute; left:0; top:0;">
+          <div class="c12-checklist" id="unified-checklist">
+            <!-- Row 1: The Numbers -->
+            <div class="c12-row" id="c13-row-1" style="opacity: 0.35;">
+              <div class="c12-checkbox-container" id="c13-checkbox-1">
+                <svg class="c12-checkbox-svg" viewBox="0 0 100 100">
+                  <path class="c12-check-path" id="c13-check-1" d="M20 50 L45 75 L80 25" />
+                </svg>
+              </div>
+              <span class="c12-row-text" id="c13-row-text-1">
+                1. THE NUMBERS
+                <svg class="c13-underline-svg" viewBox="0 0 400 20">
+                  <path class="c13-underline-path" id="c13-underline-unified" d="M10 10 Q200 15 390 10" />
+                </svg>
+              </span>
+            </div>
+
+            <!-- Row 2: The Forecast -->
+            <div class="c12-row" id="c13-row-2" style="opacity: 0.35;">
+              <div class="c12-checkbox-container" id="c13-checkbox-2">
+                <svg class="c12-checkbox-svg" viewBox="0 0 100 100">
+                  <path class="c12-check-path" id="c13-check-2" d="M20 50 L45 75 L80 25" stroke="#f0c14b" />
+                </svg>
+              </div>
+              <span class="c12-row-text" id="c13-row-text-2">
+                2. THE FORECAST
+                <svg class="c14-lasso-svg" viewBox="0 0 500 120" preserveAspectRatio="none">
+                  <path class="c14-lasso-path" id="c13-lasso-unified" d="M250 10 C380 10 480 30 480 60 C480 90 380 110 250 110 C120 110 20 90 20 60 C20 30 120 10 250 10 Z" />
+                </svg>
+              </span>
+            </div>
+
+            <!-- Row 3: The Story -->
+            <div class="c12-row" id="c13-row-3" style="opacity: 0.35;">
+              <div class="c12-checkbox-container" id="c13-checkbox-3">
+                <svg class="c12-checkbox-svg" viewBox="0 0 100 100">
+                  <path class="c12-check-path" id="c13-check-3" d="M20 50 L45 75 L80 25" stroke="#1658FF" />
+                </svg>
+              </div>
+              <span class="c12-row-text" id="c13-row-text-3">3. THE STORY</span>
+            </div>
+          </div>
+
+          <!-- Unified Frosted Glass Container -->
+          <div class="act2-card" id="unified-card">
+            <!-- Card 13: Numbers Beat -->
+            <div class="act2-card-content" id="c13-card">
+              <div class="c13-chart-container">
+                <div class="c13-chart-header">
+                  <div class="c13-chart-title">Q1 DATA CENTER REVENUE</div>
+                  <div class="c13-beat-pill" id="c13-beat-badge" style="opacity: 0; transform: scale(0.5);">+35% BEAT</div>
+                </div>
+                
+                <div class="c13-bars-wrapper">
+                  <div class="c13-chart-line" style="bottom: 0%;"></div>
+                  <div class="c13-chart-line" style="bottom: 33.3%;"></div>
+                  <div class="c13-chart-line" style="bottom: 66.6%;"></div>
+                  <div class="c13-chart-line" style="bottom: 100%;"></div>
+
+                  <div class="c13-bar-group">
+                    <div class="c13-bar expected" id="c13-bar-exp">
+                      <div class="c13-bar-value">$5.5B</div>
+                    </div>
+                    <div class="c13-bar-label">Expected</div>
+                  </div>
+
+                  <div class="c13-bar-group">
+                    <div class="c13-bar actual" id="c13-bar-act">
+                      <div class="c13-bar-value">$7.4B</div>
+                    </div>
+                    <div class="c13-bar-label" style="color: #1658FF;">Actual</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 14: Forecast gets bigger -->
+            <div class="act2-card-content" id="c14-card">
+              <div class="c14-chart-container">
+                <div class="c13-chart-header">
+                  <div class="c13-chart-title">MI300X REVENUE TARGET</div>
+                  <div class="c14-forecast-value" id="c14-forecast-badge">$4.5B</div>
+                </div>
+
+                <svg class="c14-chart-svg" viewBox="0 0 680 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="50" y1="50" x2="630" y2="50" stroke="rgba(14,9,5,0.06)" stroke-width="2" />
+                  <line x1="50" y1="170" x2="630" y2="170" stroke="rgba(14,9,5,0.06)" stroke-width="2" />
+                  <line x1="50" y1="290" x2="630" y2="290" stroke="rgba(14,9,5,0.06)" stroke-width="2" />
+                  <line x1="50" y1="350" x2="630" y2="350" stroke="rgba(14,9,5,0.1)" stroke-width="3" />
+
+                  <path class="c14-trend-path" id="c14-trend-line" d="M50 350 L240 290 L430 230 L620 170" />
+                  <path class="c14-breakout-path" id="c14-breakout-line" d="M240 290 L430 170 L620 50" stroke="#f0c14b" stroke-width="6" stroke-dasharray="10 10" />
+
+                  <circle cx="240" cy="290" r="8" fill="#0e0905" />
+                  <circle cx="620" cy="170" r="8" fill="#0e0905" />
+                  <circle cx="620" cy="50" r="10" fill="#f0c14b" />
+                  
+                  <text x="50" y="380" fill="rgba(14,9,5,0.45)" font-family="Inter" font-size="24" font-weight="700">Q1</text>
+                  <text x="230" y="380" fill="rgba(14,9,5,0.45)" font-family="Inter" font-size="24" font-weight="700">Q2</text>
+                  <text x="420" y="380" fill="rgba(14,9,5,0.45)" font-family="Inter" font-size="24" font-weight="700">Q3</text>
+                  <text x="610" y="380" fill="rgba(14,9,5,0.45)" font-family="Inter" font-size="24" font-weight="700">Q4</text>
+
+                  <text x="510" y="200" fill="rgba(14,9,5,0.45)" font-family="Inter" font-size="22" font-weight="700">OLD: $3.5B</text>
+                  <text x="450" y="90" fill="#f0c14b" font-family="Inter" font-size="26" font-weight="800">NEW: $4.5B</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Card 15: Story changes -->
+            <div class="act2-card-content" id="c15-card">
+              <div class="c15-morph-container">
+                <div class="c15-morph-card discount" id="c15-card-discount">
+                  <div>
+                    <div class="c15-card-eyebrow">OLD STORY</div>
+                    <div class="c15-card-title">DISCOUNT<br>OPTION</div>
+                  </div>
+                  
+                  <div class="c15-badge">COMMODITY</div>
+                  
+                  <svg class="c15-strike-svg" viewBox="0 0 350 520" preserveAspectRatio="none">
+                    <!-- Diagonal 1: Top-Left to Bottom-Right -->
+                    <path class="c15-strike-path" id="c15-strike-1" d="M30 140 L320 380" />
+                    <!-- Diagonal 2: Bottom-Left to Top-Right -->
+                    <path class="c15-strike-path" id="c15-strike-2" d="M30 380 L320 140" />
+                  </svg>
+                </div>
+
+                <div class="c15-morph-card ai-engine" id="c15-card-engine">
+                  <div>
+                    <div class="c15-card-eyebrow">NEW STORY</div>
+                    <div class="c15-card-title">AI ENGINE<br>#2</div>
+                  </div>
+                  
+                  <div class="c15-badge">✦ 80%+ MARGINS</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- Approved Stamp Wrapper -->
+          <div class="c16-stamp-wrapper" id="c16-stamp">
+            <div class="approved-stamp">
+              <div class="stamp-text">APPROVED</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUT 17 — Lisa Su Keynote Stage Reveal (Act 3) -->
+
+    <!-- Act 2 voiceover (scene-03) lives in root index.html with an absolute data-start (24.19s). -->
+
+    <!-- Act 2 Atmospheric & Riser SFX -->
+
+    <!-- Act 2 Quick Cut & Highlight Whoosh SFX -->
+
+    <!-- Act 2 Stamp, Glass, and Data Reveals -->
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/CustomEase.min.js"></script>
+    <script>
+      (function () {
+        var S = '[data-composition-id="act2-checklist"] ';
+        var T0 = 24.19;
+        var at = function (t) { return Math.round((t - T0) * 1000) / 1000; };
+
+        gsap.registerPlugin(CustomEase);
+        CustomEase.create("snapIn", "0.22, 1, 0.36, 1");
+        CustomEase.create("settle", "0.16, 1, 0.3, 1");
+        CustomEase.create("hardIn", "0.6, 0, 0.1, 1");
+        CustomEase.create("springSettle", "0.175, 0.885, 0.32, 1.15");
+        CustomEase.create("softSettle", "0.25, 1, 0.5, 1");
+
+        window.__timelines = window.__timelines || {};
+        var tl = gsap.timeline({ paused: true });
+
+        var CUTS = [
+          { id: "#cut-12", start: 24.19, dur: 3.63 },
+          { id: "#cut-13", start: 27.83, dur: 8.854 }
+        ];
+
+        // ── Path-length setup (Act 2 SVG draw-on elements) ──
+        var c12Check1 = document.querySelector(S + "#c12-check-1");
+        var c12Check2 = document.querySelector(S + "#c12-check-2");
+        var c12Check3 = document.querySelector(S + "#c12-check-3");
+        var c13Underline = document.querySelector(S + "#c13-underline");
+        var c14Lasso = document.querySelector(S + "#c14-lasso");
+        var c14TrendLine = document.querySelector(S + "#c14-trend-line");
+        var c14BreakoutLine = document.querySelector(S + "#c14-breakout-line");
+        var c15Strike1 = document.querySelector(S + "#c15-strike-1");
+        var c15Strike2 = document.querySelector(S + "#c15-strike-2");
+        var c13Check1 = document.querySelector(S + "#c13-check-1");
+        var c13Check2 = document.querySelector(S + "#c13-check-2");
+        var c13Check3 = document.querySelector(S + "#c13-check-3");
+        var c13UnderlineUnified = document.querySelector(S + "#c13-underline-unified");
+        var c13LassoUnified = document.querySelector(S + "#c13-lasso-unified");
+
+        var c12Check1Len = c12Check1.getTotalLength();
+        var c12Check2Len = c12Check2.getTotalLength();
+        var c12Check3Len = c12Check3.getTotalLength();
+        var c13UnderlineLen = c13Underline.getTotalLength();
+        var c14LassoLen = c14Lasso.getTotalLength();
+        var c14TrendLineLen = c14TrendLine.getTotalLength();
+        var c14BreakoutLineLen = c14BreakoutLine.getTotalLength();
+        var c15Strike1Len = c15Strike1.getTotalLength();
+        var c15Strike2Len = c15Strike2.getTotalLength();
+        var c13Check1Len = c13Check1.getTotalLength();
+        var c13Check2Len = c13Check2.getTotalLength();
+        var c13Check3Len = c13Check3.getTotalLength();
+        var c13UnderlineUnifiedLen = c13UnderlineUnified.getTotalLength();
+        var c13LassoUnifiedLen = c13LassoUnified.getTotalLength();
+
+        gsap.set(S + "#c12-check-1", { strokeDasharray: c12Check1Len, strokeDashoffset: c12Check1Len });
+        gsap.set(S + "#c12-check-2", { strokeDasharray: c12Check2Len, strokeDashoffset: c12Check2Len });
+        gsap.set(S + "#c12-check-3", { strokeDasharray: c12Check3Len, strokeDashoffset: c12Check3Len });
+        gsap.set(S + "#c13-underline", { strokeDasharray: c13UnderlineLen, strokeDashoffset: c13UnderlineLen });
+        gsap.set(S + "#c14-lasso", { strokeDasharray: c14LassoLen, strokeDashoffset: c14LassoLen });
+        gsap.set(S + "#c14-trend-line", { strokeDasharray: c14TrendLineLen, strokeDashoffset: c14TrendLineLen });
+        gsap.set(S + "#c14-breakout-line", { strokeDasharray: c14BreakoutLineLen, strokeDashoffset: c14BreakoutLineLen });
+        gsap.set(S + "#c15-strike-1", { strokeDasharray: c15Strike1Len, strokeDashoffset: c15Strike1Len });
+        gsap.set(S + "#c15-strike-2", { strokeDasharray: c15Strike2Len, strokeDashoffset: c15Strike2Len });
+        gsap.set(S + "#c13-check-1", { strokeDasharray: c13Check1Len, strokeDashoffset: c13Check1Len });
+        gsap.set(S + "#c13-check-2", { strokeDasharray: c13Check2Len, strokeDashoffset: c13Check2Len });
+        gsap.set(S + "#c13-check-3", { strokeDasharray: c13Check3Len, strokeDashoffset: c13Check3Len });
+        gsap.set(S + "#c13-underline-unified", { strokeDasharray: c13UnderlineUnifiedLen, strokeDashoffset: c13UnderlineUnifiedLen });
+        gsap.set(S + "#c13-lasso-unified", { strokeDasharray: c13LassoUnifiedLen, strokeDashoffset: c13LassoUnifiedLen });
+
+        // ── Cut visibility + camera drift ──
+        CUTS.forEach(function (c, i) {
+          tl.set(S + c.id, { display: "block", opacity: 1 }, at(c.start));
+          var others = CUTS.filter(function (_, j) { return j !== i; }).map(function (o) { return S + o.id; });
+          tl.set(others, { display: "none", opacity: 0 }, at(c.start));
+          var dir = (i % 2 === 0) ? 1 : -1;
+          tl.fromTo(S + c.id + " .drift",
+            { scale: 1.00, x: 0 },
+            { scale: 1.03, x: 10 * dir, duration: c.dur, ease: "none", overwrite: "auto" },
+            at(c.start));
+        });
+
+        // 12 — Eyebrow and checklist stagger rise
+        tl.fromTo(S + "#cut-12 .act2-eyebrow", { y: 20, opacity: 0 }, { y: 0, opacity: 0.55, duration: 0.5, ease: "softSettle" }, at(24.60));
+        tl.fromTo(S + "#cut-12 .c12-row", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.18, ease: "springSettle" }, at(25.10));
+
+        // 13 — Row 1 Green checkmark & Underline draws, Expected/Actual Revenue Bars grow
+        tl.to(S + "#c13-row-1", { opacity: 1, duration: 0.3 }, at(27.83));
+        tl.fromTo(S + "#c13-check-1", { strokeDashoffset: c13Check1Len }, { strokeDashoffset: 0, duration: 0.4, ease: "snapIn" }, at(27.83));
+        tl.fromTo(S + "#c13-underline-unified", { strokeDashoffset: c13UnderlineUnifiedLen }, { strokeDashoffset: 0, duration: 0.3, ease: "softSettle" }, at(27.83));
+        tl.fromTo(S + "#unified-card", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "springSettle" }, at(28.10));
+        tl.set(S + "#c13-card", { opacity: 1 }, at(28.10));
+        tl.fromTo(S + "#c13-bar-exp", { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "softSettle" }, at(28.30));
+        tl.fromTo(S + "#c13-bar-act", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "softSettle" }, at(28.50));
+        tl.fromTo(S + "#c13-beat-badge", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "springSettle" }, at(29.00));
+
+        // Animate out visuals of Card 13 graph (frosted card container remains static)
+        tl.to([S + "#c13-bar-exp", S + "#c13-bar-act"], { scaleY: 0, duration: 0.3, ease: "power2.in" }, at(29.35));
+        tl.to([S + "#c13-beat-badge", S + "#c13-card .c13-chart-title", S + "#c13-card .c13-bar-label", S + "#c13-card .c13-chart-line"], { opacity: 0, y: 30, duration: 0.3, ease: "power2.in" }, at(29.35));
+
+        // 14 — Row 2 Gold checkmark & Lasso draws, MI300X standard & gold breakout lines draw
+        tl.to(S + "#c13-row-1", { opacity: 0.35, duration: 0.3 }, at(29.65));
+        tl.to(S + "#c13-row-2", { opacity: 1, duration: 0.3 }, at(29.65));
+        tl.fromTo(S + "#c13-check-2", { strokeDashoffset: c13Check2Len }, { strokeDashoffset: 0, duration: 0.4, ease: "snapIn" }, at(29.65));
+        tl.fromTo(S + "#c13-lasso-unified", { strokeDashoffset: c13LassoUnifiedLen }, { strokeDashoffset: 0, duration: 0.5, ease: "softSettle" }, at(29.65));
+
+        // Swap Card 13 with Card 14 instantly
+        tl.set(S + "#c13-card", { opacity: 0 }, at(29.65));
+        tl.set(S + "#c14-card", { y: 0, opacity: 1 }, at(29.65));
+
+        // Animate in static elements of Card 14 graph
+        tl.fromTo([S + "#c14-card .c13-chart-title", S + "#c14-card svg text", S + "#c14-card svg circle", S + "#c14-card svg line"], { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.4, ease: "softSettle" }, at(29.70));
+        tl.fromTo(S + "#c14-trend-line", { strokeDashoffset: c14TrendLineLen }, { strokeDashoffset: 0, duration: 0.5, ease: "softSettle" }, at(30.10));
+        tl.fromTo(S + "#c14-breakout-line", { strokeDashoffset: c14BreakoutLineLen }, { strokeDashoffset: 0, duration: 0.6, ease: "softSettle" }, at(30.30));
+        tl.fromTo(S + "#c14-forecast-badge", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "springSettle" }, at(30.80));
+
+        // Animate out visuals of Card 14 graph
+        tl.to([S + "#c14-trend-line", S + "#c14-breakout-line"], { opacity: 0, duration: 0.3, ease: "power2.in" }, at(31.00));
+        tl.to([S + "#c14-forecast-badge", S + "#c14-card .c13-chart-title", S + "#c14-card svg text", S + "#c14-card svg circle", S + "#c14-card svg line"], { opacity: 0, y: 30, duration: 0.3, ease: "power2.in" }, at(31.00));
+
+        // 15 — Row 3 Blue checkmark draws, Old story strikethrough, New premium AI card slides in
+        tl.to(S + "#c13-row-2", { opacity: 0.35, duration: 0.3 }, at(31.33));
+        tl.to(S + "#c13-row-3", { opacity: 1, duration: 0.3 }, at(31.33));
+        tl.fromTo(S + "#c13-check-3", { strokeDashoffset: c13Check3Len }, { strokeDashoffset: 0, duration: 0.4, ease: "snapIn" }, at(31.33));
+
+        // Swap Card 14 with Card 15 instantly
+        tl.set(S + "#c14-card", { opacity: 0 }, at(31.33));
+        tl.set(S + "#c15-card", { y: 0, opacity: 1 }, at(31.33));
+
+        tl.fromTo(S + "#c15-card-discount", { y: 60, rotate: -2, opacity: 0, scale: 0.95 }, { y: 0, rotate: -1, opacity: 1, scale: 1, duration: 0.45, ease: "softSettle" }, at(31.65));
+        tl.fromTo(S + "#c15-strike-1", { strokeDashoffset: c15Strike1Len }, { strokeDashoffset: 0, duration: 0.25, ease: "snapIn" }, at(31.85));
+        tl.fromTo(S + "#c15-strike-2", { strokeDashoffset: c15Strike2Len }, { strokeDashoffset: 0, duration: 0.25, ease: "snapIn" }, at(32.00));
+
+        // Slap & crumple physics on stroke 2 impact
+        tl.to(S + "#c15-card-discount", { rotate: -4, y: 15, scale: 0.94, opacity: 0.45, filter: "grayscale(100%)", duration: 0.4, ease: "bounce.out" }, at(32.00));
+
+        // 3D Spring Entrance for AI Engine card
+        tl.fromTo(S + "#c15-card-engine",
+          { opacity: 0, scale: 0.75, z: -250, rotateY: -80, rotateX: 12, rotate: -12, y: 80 },
+          { opacity: 1, scale: 1, z: 0, rotateY: 0, rotateX: 0, rotate: 2, y: 0, duration: 0.8, ease: "springSettle" },
+          at(32.10));
+        tl.fromTo(S + "#c15-card-engine", { boxShadow: "0 0 0px rgba(22, 88, 255, 0)" }, { boxShadow: "0 0 50px rgba(22, 88, 255, 0.45)", duration: 0.6, ease: "softSettle" }, at(32.15));
+        tl.to(S + "#c15-card-engine", { scale: 1.03, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut" }, at(32.15));
+
+        // 16 — Stamp Climax: Lisa Su fades in, Giant APPROVED stamp slams, Canvas Shakes
+        tl.to([S + "#c13-row-1", S + "#c13-row-2", S + "#c13-row-3"], { opacity: 1, duration: 0.4 }, at(33.07));
+        tl.fromTo(S + "#c16-lisa-su", { opacity: 0 }, { opacity: 0.12, duration: 0.5, ease: "softSettle" }, at(33.50));
+        tl.fromTo(S + "#c16-stamp", { scale: 3.5, rotate: -25, opacity: 0, xPercent: -50, yPercent: -50 }, { scale: 1, rotate: -6, opacity: 1, xPercent: -50, yPercent: -50, duration: 0.4, ease: "springSettle" }, at(33.85));
+        tl.fromTo(S + "#c16-shake-container", { x: 0 }, { x: 8, duration: 0.04, repeat: 7, yoyo: true, ease: "sine.inOut" }, at(33.85));
+        tl.set(S + "#c16-shake-container", { x: 0 }, at(34.20));
+
+        window.__timelines["act2-checklist"] = tl;
+      })();
+
+    </script>
+  </div>
+</template>

@@ -1,0 +1,36 @@
+{
+  "source": "videos/amd-vs-nvidia/assets/layers/nvda-hill.png",
+  "frame": [
+    1152,
+    2048
+  ],
+  "elements": [
+    {
+      "file": "nvda-hill_01.png",
+      "x": 0,
+      "y": 694,
+      "w": 882,
+      "h": 752,
+      "cx": 440,
+      "cy": 1069
+    },
+    {
+      "file": "nvda-hill_02.png",
+      "x": 558,
+      "y": 891,
+      "w": 230,
+      "h": 145,
+      "cx": 672,
+      "cy": 963
+    },
+    {
+      "file": "nvda-hill_03.png",
+      "x": 782,
+      "y": 861,
+      "w": 363,
+      "h": 249,
+      "cx": 963,
+      "cy": 985
+    }
+  ]
+}
